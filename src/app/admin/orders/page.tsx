@@ -1,0 +1,937 @@
+"use client";
+
+import * as React from "react";
+import { PageHeader } from "@/components/shared";
+import { BatchesTable, type BatchRow } from "@/components/admin/batches-table";
+import { SingleOrdersTable, type AdminOrderRow } from "@/components/admin/single-orders-table";
+import { ApiOrdersTable } from "@/components/admin/api-orders-table";
+import { StorefrontOrdersTable, type StorefrontOrderRow } from "@/components/admin/storefront-orders-table";
+import { BatchDetailSheet } from "@/components/admin/batch-detail-sheet";
+import { OrderDetailModal } from "@/components/admin/order-detail-modal";
+import { QuickExportPanel } from "@/components/admin/quick-export-panel";
+import { AdminExportExcelButton } from "@/components/admin/admin-export-modal";
+import { TopUpGhQueueBar } from "@/components/admin/topupgh-queue-bar";
+import { Pagination } from "@/components/ui/pagination";
+import { PAGE_SIZE_OPTIONS, formatPageSizeLabel } from "@/lib/pagination";
+import { ScrollableTabs } from "@/components/ui/scrollable-tabs";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/toast";
+import Link from "next/link";
+import { Layers, Search, Store, RefreshCw, Activity, Pause, Play, Clock, Code2, Send, X, Download, LayoutGrid, List } from "lucide-react";
+import { useAutoRefresh } from "@/hooks/use-auto-refresh";
+import { OrderDateFilter, getTodayRange, type DateFilterValue } from "@/components/orders/order-date-filter";
+import { useNavBadges } from "@/components/app-nav";
+
+const NETWORKS = ["MTN", "TELECEL", "AIRTELTIGO", "AIRTELTIGO_BIGTIME"] as const;
+const BATCH_STATUSES = [
+  "PENDING",
+  "PROCESSING",
+  "COMPLETED",
+  "CANCELLED",
+  "FAILED",
+  "REFUNDED",
+  "AWAITING_VERIFICATION",
+  "AWAITING_DELIVERY",
+  "MANUAL_IN_PROGRESS",
+];
+const STOREFRONT_STATUSES = ["PENDING", "PROCESSING", "COMPLETED", "AWAITING_PAYMENT", "FAILED", "REFUNDED"];
+
+const selectCls =
+  "h-9 rounded-xl border border-[#E6E1D8] bg-white px-3 text-sm text-[#14181F] outline-none transition focus:border-[#0B6E4F] placeholder:text-[#5A6270] dark:border-[#2A3441] dark:bg-[#151B23] dark:text-[#F4F6F8] dark:placeholder:text-[#98A2B3] caret-[#0B6E4F] dark:caret-[#10B981] [&>option]:bg-white dark:[&>option]:bg-[#151B23]";
+
+type ViewMode = "batches" | "single" | "storefront" | "api";
+
+export default function AdminOrdersPage() {
+  const { toast } = useToast();
+  const badges = useNavBadges(true);
+  const pendingOrdersCount = badges["/admin/orders"]?.count ?? 0;
+
+  // ── view toggle ─────────────────────────────────────────────
+  const [viewMode, setViewMode] = React.useState<ViewMode>("single");
+
+  // ── shared filters ───────────────────────────────────────────
+  const [network, setNetwork] = React.useState("");
+  const [status, setStatus] = React.useState("");
+  const [q, setQ] = React.useState("");
+  const [dateFilter, setDateFilter] = React.useState<DateFilterValue>(getTodayRange());
+  const [page, setPage] = React.useState(1);
+  const [pageSize, setPageSize] = React.useState(15);
+  const [loading, setLoading] = React.useState(true);
+  const [reconciling, setReconciling] = React.useState(false);
+  const [lastRefreshed, setLastRefreshed] = React.useState<Date | null>(null);
+  const [refreshInterval, setRefreshInterval] = React.useState(30);
+
+  // Load refresh interval from admin settings once on mount
+  React.useEffect(() => {
+    fetch("/api/admin/settings")
+      .then((r) => r.json())
+      .then((d) => {
+        const val = Number(d.settings?.admin_dashboard_refresh_interval ?? 30);
+        setRefreshInterval(Number.isFinite(val) && val >= 0 ? val : 30);
+      })
+      .catch(() => {/* use default */});
+  }, []);
+
+  // auto-switch to single view when a phone number is typed in
+  React.useEffect(() => {
+    if (viewMode !== "storefront" && /\d{3,}/.test(q.trim())) {
+      setViewMode("single");
+      setPageSize(100);
+    }
+  }, [q, viewMode]);
+
+  // ── batches state ────────────────────────────────────────────
+  const [batches, setBatches] = React.useState<BatchRow[]>([]);
+  const [batchTotal, setBatchTotal] = React.useState(0);
+  const [batchPages, setBatchPages] = React.useState(1);
+  const [detailId, setDetailId] = React.useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = React.useState(false);
+  const [detailOrderId, setDetailOrderId] = React.useState<number | null>(null);
+  const [displayStyle, setDisplayStyle] = React.useState<"cards" | "table">("table");
+
+  React.useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("admin_orders_display_style");
+      if (saved === "cards" || saved === "table") setDisplayStyle(saved);
+    } catch {}
+  }, []);
+
+  const changeDisplayStyle = (next: "cards" | "table") => {
+    setDisplayStyle(next);
+    try {
+      window.localStorage.setItem("admin_orders_display_style", next);
+    } catch {}
+  };
+  const [selectedBatchIds, setSelectedBatchIds] = React.useState<Set<string>>(new Set());
+
+  // ── single orders state ──────────────────────────────────────
+  const [singleOrders, setSingleOrders] = React.useState<AdminOrderRow[]>([]);
+  const [singleTotal, setSingleTotal] = React.useState(0);
+  const [singlePages, setSinglePages] = React.useState(1);
+  const [selectedOrderIds, setSelectedOrderIds] = React.useState<Set<number>>(new Set());
+
+  // ── storefront orders state ──────────────────────────────────
+  const [sfOrders, setSfOrders] = React.useState<StorefrontOrderRow[]>([]);
+  const [sfTotal, setSfTotal] = React.useState(0);
+  const [sfPages, setSfPages] = React.useState(1);
+
+  // ── api orders state ─────────────────────────────────────────
+  const [apiOrders, setApiOrders] = React.useState<AdminOrderRow[]>([]);
+  const [apiTotal, setApiTotal] = React.useState(0);
+  const [apiPages, setApiPages] = React.useState(1);
+
+  // ── data fetcher ─────────────────────────────────────────────
+  const load = React.useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
+    try {
+      if (viewMode === "api") {
+        const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize), source: "API" });
+        if (network) params.set("network", network);
+        if (status) params.set("status", status);
+        if (q) params.set("q", q);
+        if (dateFilter.from) params.set("from", dateFilter.from);
+        if (dateFilter.to) params.set("to", dateFilter.to);
+        const res = await fetch(`/api/admin/orders?${params}`, { cache: "no-store" });
+        const json = await res.json();
+        setApiOrders(json.data ?? []);
+        setApiTotal(json.total ?? 0);
+        setApiPages(json.pages ?? 1);
+      } else if (viewMode === "storefront") {
+        const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+        if (network) params.set("network", network);
+        if (status) params.set("status", status);
+        if (q) params.set("q", q);
+        if (dateFilter.from) params.set("from", dateFilter.from);
+        if (dateFilter.to) params.set("to", dateFilter.to);
+        const res = await fetch(`/api/admin/storefront-orders?${params}`, { cache: "no-store" });
+        const json = await res.json();
+        setSfOrders(json.data ?? []);
+        setSfTotal(json.total ?? 0);
+        setSfPages(json.pages ?? 1);
+      } else if (viewMode === "single") {
+        const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+        if (network) params.set("network", network);
+        if (status) params.set("status", status);
+        if (q) params.set("q", q);
+        if (dateFilter.from) params.set("from", dateFilter.from);
+        if (dateFilter.to) params.set("to", dateFilter.to);
+        const res = await fetch(`/api/admin/orders?${params}`, { cache: "no-store" });
+        const json = await res.json();
+        setSingleOrders(json.data ?? []);
+        setSingleTotal(json.total ?? 0);
+        setSinglePages(json.pages ?? 1);
+      } else {
+        // batches
+        const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+        if (network) params.set("network", network);
+        if (status) params.set("status", status);
+        if (q) params.set("q", q);
+        if (dateFilter.from) params.set("from", dateFilter.from);
+        if (dateFilter.to) params.set("to", dateFilter.to);
+        const res = await fetch(`/api/admin/batches?${params}`, { cache: "no-store" });
+        const json = await res.json();
+        setBatches(json.data ?? []);
+        setBatchTotal(json.total ?? 0);
+        setBatchPages(json.pages ?? 1);
+      }
+      setLastRefreshed(new Date());
+      window.dispatchEvent(new CustomEvent("nav-counts-update"));
+    } finally {
+      if (!silent) setLoading(false);
+    }
+  }, [viewMode, page, pageSize, network, status, q, dateFilter]);
+
+  React.useEffect(() => {
+    const t = setTimeout(() => { void load(false); }, 250);
+    return () => clearTimeout(t);
+  }, [load]);
+
+  // Efficient Auto-refresh with tab visibility awareness & silent background refresh
+  const {
+    secondsRemaining,
+    isRefreshing,
+    isPaused,
+    isManuallyPaused,
+    togglePause,
+    triggerRefresh,
+    intervalSeconds,
+    lastRefreshedAt,
+  } = useAutoRefresh({
+    intervalSeconds: refreshInterval,
+    onRefresh: () => load(true),
+    enabled: !sheetOpen,
+    pauseOnHidden: true,
+    refreshOnVisible: true,
+    pauseOnOffline: true,
+  });
+
+  const switchView = (v: ViewMode) => {
+    setViewMode(v);
+    setPage(1);
+    setStatus("");
+    if (v === "single" || v === "api") {
+      setPageSize(100);
+    } else {
+      setPageSize(15);
+    }
+    setSelectedOrderIds(new Set());
+    setSelectedBatchIds(new Set());
+  };
+
+  // ── batch actions ─────────────────────────────────────────────
+  const handleBatchStatusChange = async (batchId: string, action: string) => {
+    try {
+      const res = await fetch(`/api/admin/batches/${batchId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, force: true }),
+      });
+      const json = await res.json();
+      if (!res.ok) return toast(json.error ?? "Failed to update batch status", "error");
+      toast(`Batch status updated (${json.applied ?? 0} orders updated)`, "success");
+      load();
+    } catch {
+      toast("Error updating batch status", "error");
+    }
+  };
+
+  const handleBulkBatchStatus = async (action: string) => {
+    if (selectedBatchIds.size === 0) return;
+    try {
+      const ids = Array.from(selectedBatchIds);
+      toast(`Updating ${ids.length} batch(es)…`, "info");
+      let count = 0;
+      for (const id of ids) {
+        const res = await fetch(`/api/admin/batches/${id}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, force: true }),
+        });
+        if (res.ok) count++;
+      }
+      toast(`✅ Updated ${count} batch(es)!`, "success");
+      setSelectedBatchIds(new Set());
+      load();
+    } catch {
+      toast("Error updating batches in bulk", "error");
+    }
+  };
+
+  // ── single order actions ──────────────────────────────────────
+  const handleBulkExportSelected = async () => {
+    const orderIds = Array.from(selectedOrderIds);
+    if (orderIds.length === 0) return;
+    try {
+      const res = await fetch("/api/admin/orders/export-selected", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderIds }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        toast(d?.error || "Export failed", "error");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `selected-orders-${orderIds.length}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast(`Exported ${orderIds.length} order(s) to Excel`, "success");
+    } catch {
+      toast("Failed to export selected orders", "error");
+    }
+  };
+
+  const handleSingleOrderStatusChange = async (orderId: number, nextStatus: string) => {
+    toast(`Updating order to ${nextStatus}…`, "info");
+    try {
+      const res = await fetch(`/api/admin/orders`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: orderId, status: nextStatus, force: true }),
+      });
+      const json = await res.json();
+      if (!res.ok) return toast(json.error ?? "Failed to update order status", "error");
+      toast(`✅ Order updated to ${nextStatus}!`, "success");
+      load();
+    } catch {
+      toast("Error updating order status", "error");
+    }
+  };
+
+  const handleBulkSingleOrderStatus = async (nextStatus: string) => {
+    if (selectedOrderIds.size === 0) return;
+    toast(`Updating ${selectedOrderIds.size} order(s) to ${nextStatus}…`, "info");
+    try {
+      const res = await fetch(`/api/admin/orders`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderIds: Array.from(selectedOrderIds), status: nextStatus, force: true }),
+      });
+      const json = await res.json();
+      if (!res.ok) return toast(json.error ?? "Failed to bulk update orders", "error");
+      toast(`✅ Updated ${json.updatedCount ?? selectedOrderIds.size} order(s)!`, "success");
+      setSelectedOrderIds(new Set());
+      load();
+    } catch {
+      toast("Error during bulk order update", "error");
+    }
+  };
+
+  const handleBulkDispatchToApi = async () => {
+    if (selectedOrderIds.size === 0) return;
+    toast(`Dispatching ${selectedOrderIds.size} order(s)…`, "info");
+    try {
+      const res = await fetch(`/api/admin/provider-apis/dispatch`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderIds: Array.from(selectedOrderIds) }),
+      });
+      const json = await res.json();
+      if (!res.ok) return toast(json.error ?? "Failed to dispatch orders", "error");
+      toast(
+        `✅ Dispatched: ${json.dispatched} sent, ${json.skippedManual} manual, ${json.failed} failed`,
+        json.failed > 0 ? "error" : "success"
+      );
+      setSelectedOrderIds(new Set());
+      load();
+    } catch {
+      toast("Error during provider API dispatch", "error");
+    }
+  };
+
+  // ── storefront reconciliation action ─────────────────────────
+  const handleReconcileStorefront = async () => {
+    setReconciling(true);
+    try {
+      const res = await fetch("/api/admin/storefront-orders", {
+        method: "POST",
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        toast(json.error ?? "Failed to sync with Paystack", "error");
+        return;
+      }
+      if (json.settledCount > 0) {
+        toast(`Recovered & sent ${json.settledCount} paid storefront order(s) for processing!`, "success");
+      } else {
+        toast("Checked Paystack: all orders are up to date.", "info");
+      }
+      load();
+    } catch {
+      toast("Error checking Paystack orders", "error");
+    } finally {
+      setReconciling(false);
+    }
+  };
+
+  // ── derived ───────────────────────────────────────────────────
+  const pageTitle =
+    viewMode === "storefront"
+      ? "Storefront Orders"
+      : viewMode === "api"
+      ? "API Orders"
+      : viewMode === "single"
+      ? "Order Lookup"
+      : "Batch Ops Center";
+
+  const pageDesc =
+    viewMode === "storefront"
+      ? `${sfTotal} storefront sale${sfTotal === 1 ? "" : "s"} from all public storefronts`
+      : viewMode === "api"
+      ? `${apiTotal} API order${apiTotal === 1 ? "" : "s"} received via Developer API`
+      : viewMode === "single"
+      ? `${singleTotal} order${singleTotal === 1 ? "" : "s"}${q ? ` matching "${q}"` : ""}`
+      : `${batchTotal} batch${batchTotal === 1 ? "" : "es"} — orders grouped per network`;
+
+  const currentTotal =
+    viewMode === "storefront"
+      ? sfTotal
+      : viewMode === "api"
+      ? apiTotal
+      : viewMode === "single"
+      ? singleTotal
+      : batchTotal;
+  const currentPages =
+    viewMode === "storefront"
+      ? sfPages
+      : viewMode === "api"
+      ? apiPages
+      : viewMode === "single"
+      ? singlePages
+      : batchPages;
+
+  const displayTime = lastRefreshed || lastRefreshedAt;
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title={
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span>{pageTitle}</span>
+            {pendingOrdersCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+                <Clock className="h-3.5 w-3.5" />
+                {pendingOrdersCount} Pending
+              </span>
+            )}
+          </div>
+        }
+        description={pageDesc}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {displayTime && (
+              <span className="hidden text-xs text-[#5A6270] dark:text-[#98A2B3] md:inline">
+                Updated {displayTime.toLocaleTimeString()}
+              </span>
+            )}
+            {intervalSeconds > 0 && (
+              <span className="hidden text-xs text-[#5A6270] dark:text-[#98A2B3] sm:flex items-center gap-1 font-mono min-w-[50px]">
+                {isRefreshing ? (
+                  <span className="flex items-center gap-1 text-[#0B6E4F] dark:text-[#10B981] font-medium">
+                    <RefreshCw className="h-3 w-3 animate-spin" />
+                    Updating...
+                  </span>
+                ) : isPaused ? (
+                  <span className="text-[#D97706] dark:text-[#F59E0B] font-medium">Paused</span>
+                ) : (
+                  <>
+                    <Clock className="h-3 w-3 opacity-70" />
+                    {secondsRemaining}s
+                  </>
+                )}
+              </span>
+            )}
+            {intervalSeconds > 0 && (
+              <button
+                type="button"
+                onClick={togglePause}
+                className="rounded-xl border border-[#E6E1D8] bg-white p-1.5 text-xs text-[#5A6270] transition hover:bg-[#F2EFE9] dark:border-[#2A3441] dark:bg-[#151B23] dark:text-[#98A2B3] dark:hover:bg-[#1D2530] cursor-pointer"
+                title={isManuallyPaused ? "Resume auto-refresh" : "Pause auto-refresh"}
+              >
+                {isManuallyPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              </button>
+            )}
+            <AdminExportExcelButton type="orders" />
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                triggerRefresh();
+              }}
+              disabled={loading || isRefreshing}
+              className="gap-1.5"
+              title={displayTime ? `Last updated: ${displayTime.toLocaleTimeString()}` : "Refresh"}
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loading || isRefreshing ? "animate-spin" : ""}`} />
+              <span className="hidden sm:inline">Refresh</span>
+            </Button>
+            <Link
+              href="/admin/order-api-logs"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E6E1D8] bg-white px-3 text-xs font-semibold text-[#14181F] transition hover:bg-[#F2EFE9] dark:border-[#2A3441] dark:bg-[#151B23] dark:text-[#F4F6F8] dark:hover:bg-[#1D2530]"
+              title="View provider API logs"
+            >
+              <Activity className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
+              <span>API Logs</span>
+            </Link>
+            <div className="flex items-center gap-1.5 rounded-xl border border-[#E6E1D8] bg-white p-1 text-xs font-semibold dark:border-[#2A3441] dark:bg-[#151B23]">
+              <button
+                onClick={() => switchView("single")}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
+                  viewMode === "single"
+                    ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] font-bold"
+                    : "text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+                }`}
+              >
+                <Search className="h-3.5 w-3.5" /> Single Orders
+              </button>
+              <button
+                onClick={() => switchView("api")}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
+                  viewMode === "api"
+                    ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] font-bold"
+                    : "text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+                }`}
+              >
+                <Code2 className="h-3.5 w-3.5" /> API Orders
+              </button>
+              <button
+                onClick={() => switchView("storefront")}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
+                  viewMode === "storefront"
+                    ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] font-bold"
+                    : "text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+                }`}
+              >
+                <Store className="h-3.5 w-3.5" /> Shop Orders
+              </button>
+              <button
+                onClick={() => switchView("batches")}
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 transition ${
+                  viewMode === "batches"
+                    ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] font-bold"
+                    : "text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" /> Batches
+              </button>
+            </div>
+          </div>
+        }
+      />
+
+      <TopUpGhQueueBar refreshToken={lastRefreshed} />
+
+      <QuickExportPanel onChanged={load} />
+
+      {/* Filters row */}
+      <div className="flex flex-wrap items-center gap-4">
+        {/* Network tabs — hidden for storefront view (they span all networks) */}
+        {viewMode !== "storefront" && (
+          <ScrollableTabs
+            tabs={[
+              { key: "", label: "All Networks" },
+              ...NETWORKS.map((n) => ({
+                key: n,
+                label: n === "AIRTELTIGO" ? "AT iShare" : n === "AIRTELTIGO_BIGTIME" ? "AT Big Time" : n,
+              })),
+            ]}
+            activeTab={network}
+            onChange={(n) => {
+              setNetwork(n);
+              setPage(1);
+            }}
+          />
+        )}
+
+        <div className={`${viewMode !== "storefront" ? "ml-auto" : ""} flex flex-wrap items-center gap-2`}>
+          {/* Date & Calendar Filter */}
+          <OrderDateFilter
+            value={dateFilter}
+            onChange={(df) => {
+              setDateFilter(df);
+              setPage(1);
+            }}
+          />
+
+          {/* Status filter */}
+          <select
+            className={selectCls}
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All statuses</option>
+            {viewMode === "single"
+              ? [
+                  { value: "PENDING", label: "Undelivered" },
+                  { value: "PROCESSING", label: "Processing" },
+                  { value: "SUCCESS", label: "Delivered" },
+                  { value: "CANCELLED", label: "Cancel and Refund" },
+                  { value: "FAILED", label: "Failed and Refunded" },
+                  { value: "REFUNDED", label: "Refunded and Re-imbursed" },
+                  { value: "AWAITING_VERIFICATION", label: "Awaits Verification" },
+                  { value: "AWAITING_DELIVERY", label: "Awaits Delivery" },
+                  { value: "MANUAL_IN_PROGRESS", label: "Manual In-Progress" },
+                ].map((s) => (
+                  <option key={s.value} value={s.value}>
+                    {s.label}
+                  </option>
+                ))
+              : (viewMode === "storefront" ? STOREFRONT_STATUSES : BATCH_STATUSES).map((s) => (
+                  <option key={s} value={s}>
+                    {s === "PENDING"
+                      ? "Undelivered"
+                      : s === "PROCESSING"
+                        ? "Processing"
+                        : s === "COMPLETED" || s === "SUCCESS" || s === "PROCESSED"
+                          ? "Delivered"
+                          : s === "CANCELLED"
+                            ? "Cancel and Refund"
+                            : s === "FAILED"
+                              ? "Failed and Refunded"
+                              : s === "REFUNDED"
+                                ? "Refunded and Re-imbursed"
+                                : s === "AWAITING_VERIFICATION"
+                                  ? "Awaits Verification"
+                                  : s === "AWAITING_DELIVERY"
+                                    ? "Awaits Delivery"
+                                    : s === "MANUAL_IN_PROGRESS"
+                                      ? "Manual In-Progress"
+                                      : s.replaceAll("_", " ")}
+                  </option>
+                ))}
+          </select>
+
+          {/* Search */}
+          <div className="relative flex items-center gap-1.5">
+            <input
+              className={selectCls + " w-60 pr-8"}
+              placeholder={
+                viewMode === "storefront"
+                  ? "Search phone, reference, store…"
+                  : "Search phone number, code, user…"
+              }
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setPage(1);
+              }}
+            />
+            {q && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQ("");
+                  setPage(1);
+                }}
+                aria-label="Clear search"
+                title="Clear search"
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#F2EFE9] dark:bg-[#1D2530] px-2.5 text-xs font-semibold text-[#5A6270] dark:text-[#98A2B3] hover:bg-[#E6E1D8] dark:hover:bg-[#2A3441] cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+                <span>Clear</span>
+              </button>
+            )}
+          </div>
+
+          {/* Page size select */}
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs text-[#5A6270] dark:text-[#98A2B3]">Show</span>
+            <select
+              className={selectCls}
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setPage(1);
+                setSelectedOrderIds(new Set());
+                setSelectedBatchIds(new Set());
+              }}
+              title="Items per page"
+            >
+              {PAGE_SIZE_OPTIONS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {formatPageSizeLabel(opt)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Grid (Cards) vs Line (Table) Layout Switcher */}
+          <div className="flex items-center gap-1 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-white dark:bg-[#151B23] p-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => changeDisplayStyle("cards")}
+              className={`p-1.5 rounded-lg transition cursor-pointer ${
+                displayStyle === "cards"
+                  ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117]"
+                  : "text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+              }`}
+              title="Grid / Card View"
+              aria-label="Grid / Card View"
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => changeDisplayStyle("table")}
+              className={`p-1.5 rounded-lg transition cursor-pointer ${
+                displayStyle === "table"
+                  ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117]"
+                  : "text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+              }`}
+              title="Line / Table View"
+              aria-label="Line / Table View"
+            >
+              <List className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Sync Paystack button for storefront */}
+          {viewMode === "storefront" && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleReconcileStorefront}
+              disabled={reconciling}
+              className="flex items-center gap-1.5 border-violet-200 text-violet-700 hover:bg-violet-50 dark:border-violet-800 dark:text-violet-300"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${reconciling ? "animate-spin" : ""}`} />
+              {reconciling ? "Checking Paystack…" : "Sync Paystack"}
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Bulk action bar — Batches */}
+      {viewMode === "batches" && selectedBatchIds.size > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
+          <span>{selectedBatchIds.size} batch(es) selected</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("Pending")}>
+              Undelivered
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("Processing")}>
+              Processing
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("Processed")}>
+              Delivered
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("CANCELLED")}>
+              Cancel and Refund
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("FAILED")}>
+              Failed and Refunded
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("REFUNDED")}>
+              Refunded and Re-imbursed
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("AWAITING_VERIFICATION")}>
+              Awaits Verification
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("AWAITING_DELIVERY")}>
+              Awaits Delivery
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkBatchStatus("MANUAL_IN_PROGRESS")}>
+              Manual In-Progress
+            </Button>
+            <button
+              type="button"
+              onClick={() => setSelectedBatchIds(new Set())}
+              className="ml-2 text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Bulk action bar — Single orders & API orders */}
+      {(viewMode === "single" || viewMode === "api") && selectedOrderIds.size > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-500/20 bg-brand-50/70 p-3 text-xs font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-200">
+          <div className="flex items-center gap-2">
+            <span>{selectedOrderIds.size} order(s) selected</span>
+            {(() => {
+              const currentList = viewMode === "api" ? apiOrders : singleOrders;
+              return selectedOrderIds.size < currentList.length ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedOrderIds(new Set(currentList.map((o) => o.id)))}
+                  className="underline hover:text-brand-700 dark:hover:text-brand-300 cursor-pointer"
+                >
+                  (Select all {currentList.length} on this page)
+                </button>
+              ) : null;
+            })()}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("Pending")}>
+              Undelivered
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("Processing")}>
+              Processing
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("Processed")}>
+              Delivered
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("CANCELLED")}>
+              Cancel and Refund
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("FAILED")}>
+              Failed and Refunded
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("REFUNDED")}>
+              Refunded and Re-imbursed
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("AWAITING_VERIFICATION")}>
+              Awaits Verification
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("AWAITING_DELIVERY")}>
+              Awaits Delivery
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => handleBulkSingleOrderStatus("MANUAL_IN_PROGRESS")}>
+              Manual In-Progress
+            </Button>
+            <Button
+              size="sm"
+              variant="default"
+              onClick={handleBulkDispatchToApi}
+              className="bg-brand-600 hover:bg-brand-700 text-white font-medium"
+            >
+              ⚡ Dispatch to API
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleBulkExportSelected}
+              className="gap-1.5"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export
+            </Button>
+            <button
+              type="button"
+              onClick={() => setSelectedOrderIds(new Set())}
+              className="ml-2 text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8] cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      )}
+
+      <Pagination
+        page={page}
+        pages={currentPages}
+        total={currentTotal}
+        onPage={(p) => {
+          setPage(p);
+          setSelectedOrderIds(new Set());
+          setSelectedBatchIds(new Set());
+        }}
+        pageSize={pageSize}
+        onPageSizeChange={(newSize) => {
+          setPageSize(newSize);
+          setPage(1);
+          setSelectedOrderIds(new Set());
+          setSelectedBatchIds(new Set());
+        }}
+      />
+
+      {/* Tables */}
+      {viewMode === "storefront" ? (
+        <StorefrontOrdersTable orders={sfOrders} loading={loading} displayStyle={displayStyle} />
+      ) : viewMode === "api" ? (
+        <ApiOrdersTable
+          orders={apiOrders}
+          loading={loading}
+          displayStyle={displayStyle}
+          selectedIds={selectedOrderIds}
+          onToggleSelectRow={(id) => {
+            setSelectedOrderIds((prev) => {
+              const next = new Set(prev);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            });
+          }}
+          onToggleSelectAll={() => {
+            if (selectedOrderIds.size === apiOrders.length && apiOrders.length > 0) {
+              setSelectedOrderIds(new Set());
+            } else {
+              setSelectedOrderIds(new Set(apiOrders.map((o) => o.id)));
+            }
+          }}
+          onChangeStatus={handleSingleOrderStatusChange}
+        />
+      ) : viewMode === "single" ? (
+        <SingleOrdersTable
+          orders={singleOrders}
+          loading={loading}
+          selectedIds={selectedOrderIds}
+          onToggleSelectRow={(id) => {
+            setSelectedOrderIds((prev) => {
+              const next = new Set(prev);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            });
+          }}
+          onToggleSelectAll={() => {
+            if (selectedOrderIds.size === singleOrders.length && singleOrders.length > 0) {
+              setSelectedOrderIds(new Set());
+            } else {
+              setSelectedOrderIds(new Set(singleOrders.map((o) => o.id)));
+            }
+          }}
+          onChangeStatus={handleSingleOrderStatusChange}
+          onSelectOrder={(id) => setDetailOrderId(id)}
+          displayStyle={displayStyle}
+        />
+      ) : (
+        <BatchesTable
+          data={batches}
+          loading={loading}
+          displayStyle={displayStyle}
+          onOpen={(b) => { setDetailId(b.id); setSheetOpen(true); }}
+          selectedIds={selectedBatchIds}
+          onToggleSelectRow={(id) => {
+            setSelectedBatchIds((prev) => {
+              const next = new Set(prev);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            });
+          }}
+          onToggleSelectAll={() => {
+            if (selectedBatchIds.size === batches.length && batches.length > 0) {
+              setSelectedBatchIds(new Set());
+            } else {
+              setSelectedBatchIds(new Set(batches.map((b) => b.id)));
+            }
+          }}
+          onChangeStatus={handleBatchStatusChange}
+        />
+      )}
+
+      <BatchDetailSheet
+        batchId={detailId}
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        onChanged={load}
+      />
+      <OrderDetailModal
+        orderId={detailOrderId}
+        onClose={() => setDetailOrderId(null)}
+        onStatusChanged={load}
+      />
+    </div>
+  );
+}
