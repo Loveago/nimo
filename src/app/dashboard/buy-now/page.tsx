@@ -636,7 +636,125 @@ export default function BuyNowPage() {
   );
   const gatewayName = paymentConfig.activeGateway === "moolre" ? "Moolre" : "Paystack";
   const modalPrice = modalPkg ? modalPkg.price ?? modalPkg.retailPriceGHS ?? 0 : 0;
+  const modalFeeAmount =
+    paymentMethod === "gateway" && paymentConfig.feePercent > 0
+      ? Math.round(modalPrice * (paymentConfig.feePercent / 100) * 100) / 100
+      : 0;
+  const modalPayableTotal = Math.round((modalPrice + modalFeeAmount) * 100) / 100;
   const modalMeta = modalPkg ? getCarrierMeta(modalPkg.network) : getCarrierMeta(selectedNetwork);
+
+  const handleDirectBuyFromModal = async () => {
+    if (!modalPkg || submitting) return;
+    setModalError(null);
+
+    if (isNetworkOff(modalPkg.network) || modalPkg.available === false) {
+      setModalError(getOffMessage(modalPkg.network));
+      return;
+    }
+
+    const cleanPhone = phone.trim().replace(/\D/g, "").slice(0, 10);
+    if (!cleanPhone || cleanPhone.length !== 10 || !cleanPhone.startsWith("0")) {
+      setModalError("Enter a valid 10-digit Ghanaian phone number (e.g. 0241234567).");
+      return;
+    }
+
+    if (recipientCheck.blockedByLimit) {
+      setModalError(
+        recipientCheck.message ||
+          `Unknown or unverified numbers cannot buy more than ${recipientCheck.maxGb}GB`
+      );
+      return;
+    }
+
+    const check = checkNetworkPrefixMismatch(cleanPhone, modalPkg.network);
+    if (check.mismatch) {
+      setPortedWarning({
+        phone: check.normalized,
+        detected: check.detectedLabel,
+        selected: check.selectedLabel,
+      });
+      return;
+    }
+
+    if (paymentMethod === "wallet") {
+      if (walletBalance !== null && walletBalance < modalPrice) {
+        setModalError(
+          `Insufficient wallet balance (${formatGHS(walletBalance)}). Top up or switch to ${gatewayName}.`
+        );
+        return;
+      }
+      setSubmitting(true);
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orders: [
+              {
+                phoneNumber: cleanPhone,
+                network: modalPkg.network,
+                gbAmount: modalPkg.gbAmount,
+                packageId: modalPkg.id,
+              },
+            ],
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setModalError(data?.error || "Wallet checkout failed");
+          return;
+        }
+        setModalPkg(null);
+        setPhone("");
+        setLastSuccess({
+          reference: data?.batch?.batchCode || `WALLET-${Date.now().toString(36).toUpperCase()}`,
+          count: 1,
+          totalAmount: modalPrice,
+        });
+        if (walletBalance !== null) {
+          setWalletBalance((b) => (b !== null ? Math.max(0, b - modalPrice) : b));
+        }
+        toast("Order placed using your Wallet!", "success");
+      } catch {
+        setModalError("Network error placing wallet order");
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    if (!paymentConfig.ordersEnabled) {
+      setUnavailableOpen(true);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/dashboard/buy-now/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: [
+            {
+              phoneNumber: cleanPhone,
+              packageId: modalPkg.id,
+              expectedPrice: modalPrice,
+            },
+          ],
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.authorizationUrl) {
+        setModalError(data?.error || `Could not start ${gatewayName} checkout`);
+        setSubmitting(false);
+        return;
+      }
+      window.location.href = data.authorizationUrl;
+    } catch {
+      setModalError(`Network error starting ${gatewayName} checkout`);
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div className="space-y-5">
@@ -1001,7 +1119,58 @@ export default function BuyNowPage() {
                 <MomoNameLookup phone={phone} network={modalPkg.network} />
               </div>
 
-              {/* Price Summary */}
+              {/* Payment Method Selector (Wallet vs Paystack) */}
+              <div className="space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
+                  Payment Method
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod("wallet");
+                      setModalError(null);
+                    }}
+                    className={`flex flex-col items-start rounded-xl border px-3 py-2.5 text-left transition cursor-pointer ${
+                      paymentMethod === "wallet"
+                        ? "border-[#0B6E4F] bg-[#0B6E4F]/10 text-[#0B6E4F] dark:border-[#10B981] dark:bg-[#10B981]/15 dark:text-[#34D399]"
+                        : "border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] text-[#5A6270] dark:text-[#98A2B3]"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+                      <Wallet className="h-3.5 w-3.5" /> Wallet Balance
+                    </span>
+                    <span className="mt-0.5 text-[10px] font-mono opacity-85">
+                      {walletBalance !== null ? formatGHS(walletBalance) : "Loading..."}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod("gateway");
+                      setModalError(null);
+                    }}
+                    className={`flex flex-col items-start rounded-xl border px-3 py-2.5 text-left transition cursor-pointer ${
+                      paymentMethod === "gateway"
+                        ? "border-[#0B6E4F] bg-[#0B6E4F]/10 text-[#0B6E4F] dark:border-[#10B981] dark:bg-[#10B981]/15 dark:text-[#34D399]"
+                        : "border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] text-[#5A6270] dark:text-[#98A2B3]"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+                      <CreditCard className="h-3.5 w-3.5" /> {gatewayName}
+                    </span>
+                    <span className="mt-0.5 text-[10px] font-mono opacity-85">
+                      {paymentConfig.ordersEnabled
+                        ? paymentConfig.feePercent > 0
+                          ? `+${paymentConfig.feePercent}% fee`
+                          : "Online MoMo"
+                        : "Disabled"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Price & Fee Summary */}
               <div className="rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] p-3.5 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[#5A6270] dark:text-[#98A2B3]">Bundle Price</span>
@@ -1009,10 +1178,20 @@ export default function BuyNowPage() {
                     {formatGHS(modalPrice)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#5A6270] dark:text-[#98A2B3]">Payment Method</span>
-                  <span className="font-semibold text-[#0B6E4F] dark:text-[#34D399]">
-                    Paystack Checkout
+                {paymentMethod === "gateway" && paymentConfig.feePercent > 0 && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#5A6270] dark:text-[#98A2B3]">
+                      {gatewayName} Fee ({paymentConfig.feePercent}%)
+                    </span>
+                    <span className="font-mono tabular-nums text-[#14181F] dark:text-[#FAF9F6]">
+                      {formatGHS(modalFeeAmount)}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between pt-2 border-t border-[#E6E1D8] dark:border-[#2A3441]">
+                  <span className="font-semibold text-[#14181F] dark:text-[#FAF9F6]">Total to Pay</span>
+                  <span className="font-bold font-mono tabular-nums text-sm text-[#0B6E4F] dark:text-[#34D399]">
+                    {formatGHS(modalPayableTotal)}
                   </span>
                 </div>
               </div>
@@ -1026,14 +1205,38 @@ export default function BuyNowPage() {
               )}
 
               {/* Actions */}
-              <button
-                type="submit"
-                disabled={!submissionEnabled || recipientCheck.blockedByLimit || isNetworkOff(modalPkg.network) || modalPkg.available === false}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#0B6E4F] text-xs font-semibold text-white transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                <Plus className="h-4 w-4" />
-                <span>Add to Cart ({formatGHS(modalPrice)})</span>
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleDirectBuyFromModal}
+                  disabled={submitting || !submissionEnabled || recipientCheck.blockedByLimit || isNetworkOff(modalPkg.network) || modalPkg.available === false}
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-xs font-semibold text-white dark:text-[#042419] transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Processing...</span>
+                    </>
+                  ) : (
+                    <>
+                      {paymentMethod === "wallet" ? (
+                        <Wallet className="h-4 w-4" />
+                      ) : (
+                        <CreditCard className="h-4 w-4" />
+                      )}
+                      <span>Pay ({formatGHS(modalPayableTotal)})</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting || !submissionEnabled || recipientCheck.blockedByLimit || isNetworkOff(modalPkg.network) || modalPkg.available === false}
+                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Add to Cart</span>
+                </button>
+              </div>
             </form>
           </div>
         </div>
