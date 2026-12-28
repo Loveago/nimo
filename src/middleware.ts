@@ -414,12 +414,15 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Root URL redirection: authenticated users go to /dashboard, guests go to /login
+  // Root URL: authenticated users go to /dashboard, guests see the public Buy Now landing page
   if (pathname === "/") {
-    const url = request.nextUrl.clone();
-    url.pathname = role ? "/dashboard" : "/login";
-    url.search = "";
-    return NextResponse.redirect(url);
+    if (role) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/dashboard";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
   }
 
   if (!pathname.startsWith("/admin") && !pathname.startsWith("/api/admin")) {
