@@ -409,17 +409,27 @@ export async function middleware(request: NextRequest) {
       return res;
     }
     const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
+    url.pathname = "/home";
     url.search = "";
     return NextResponse.redirect(url);
   }
 
-  // Root URL: authenticated users go to /dashboard, guests see the public Buy Now landing page
+  // Root URL: authenticated users go to /home, guests see the public Buy Now landing page
   if (pathname === "/") {
     if (role) {
       const url = request.nextUrl.clone();
-      url.pathname = "/dashboard";
+      url.pathname = "/home";
       url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
+
+  if (pathname === "/home" || pathname.startsWith("/home/")) {
+    if (!role) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = `?next=${encodeURIComponent(pathname + search)}`;
       return NextResponse.redirect(url);
     }
     return NextResponse.next();

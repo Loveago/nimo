@@ -30,6 +30,7 @@ export interface PublicBundlePackage {
 
 interface GuestBuyNowProps {
   packages: PublicBundlePackage[];
+  feePercent?: number;
   networkAvailability: {
     mtn: boolean;
     telecel: boolean;
@@ -90,7 +91,7 @@ function normalizeTab(network: string): NetworkTab {
   return "MTN";
 }
 
-export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps) {
+export function GuestBuyNow({ packages, feePercent = 0, networkAvailability }: GuestBuyNowProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -416,16 +417,21 @@ export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps)
       </div>
 
       {/* Guest Checkout Pop-up Modal */}
-      {selectedPkg && (
+      {selectedPkg && (() => {
+        const basePrice = selectedPkg.price;
+        const calcFee =
+          feePercent > 0 ? Math.round(basePrice * (feePercent / 100) * 100) / 100 : 0;
+        const totalToPay = Math.round((basePrice + calcFee) * 100) / 100;
+        return (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="guest-checkout-title"
           onClick={closeCheckoutModal}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] p-6 shadow-xl"
+            className="w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] p-5 sm:p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -442,7 +448,7 @@ export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps)
                   Buy {selectedPkg.gbAmount}GB Data
                 </h3>
                 <p className="text-xs text-[#5A6270] dark:text-[#98A2B3]">
-                  Enter the phone number to receive this bundle. No sign-up needed.
+                  Enter your phone number first, check the total below, and pay.
                 </p>
               </div>
               <button
@@ -455,21 +461,7 @@ export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps)
               </button>
             </div>
 
-            <div className="mt-4 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] px-4 py-3 flex items-center justify-between">
-              <div>
-                <p className="text-xs font-medium text-[#5A6270] dark:text-[#98A2B3]">
-                  {selectedPkg.name}
-                </p>
-                <p className="text-[11px] text-[#7A828F] dark:text-[#6B7585]">
-                  Fast delivery · No expiry
-                </p>
-              </div>
-              <p className="font-mono text-lg font-bold text-[#0B6E4F] dark:text-[#10B981]">
-                GHS {selectedPkg.price.toFixed(2)}
-              </p>
-            </div>
-
-            <form onSubmit={handleCheckout} className="mt-5 space-y-4">
+            <form onSubmit={handleCheckout} className="mt-4 space-y-4">
               <div>
                 <label
                   htmlFor="guest-phone"
@@ -512,6 +504,28 @@ export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps)
                 </div>
               </div>
 
+              {/* Paystack Fee & Total Calculation Below Inputs */}
+              <div className="rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] p-3.5 space-y-2 text-xs">
+                <div className="flex items-center justify-between text-[#5A6270] dark:text-[#98A2B3]">
+                  <span>{selectedPkg.name} ({selectedPkg.gbAmount}GB)</span>
+                  <span className="font-mono font-semibold text-[#14181F] dark:text-[#F4F6F8]">
+                    GHS {basePrice.toFixed(2)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[#5A6270] dark:text-[#98A2B3]">
+                  <span>Paystack Fee ({feePercent > 0 ? `${feePercent}%` : "0%"})</span>
+                  <span className="font-mono font-medium text-[#14181F] dark:text-[#F4F6F8]">
+                    GHS {calcFee.toFixed(2)}
+                  </span>
+                </div>
+                <div className="pt-2 border-t border-[#E6E1D8] dark:border-[#2A3441] flex items-center justify-between">
+                  <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">Total to Pay</span>
+                  <span className="font-mono text-base font-bold text-[#0B6E4F] dark:text-[#10B981]">
+                    GHS {totalToPay.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+
               {errorMsg && (
                 <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300">
                   {errorMsg}
@@ -531,7 +545,7 @@ export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps)
                 ) : (
                   <>
                     <ShieldCheck className="h-4 w-4" />
-                    <span>Pay &amp; Get Data</span>
+                    <span>Pay GHS {totalToPay.toFixed(2)} &amp; Get Data</span>
                   </>
                 )}
               </button>
@@ -548,7 +562,8 @@ export function GuestBuyNow({ packages, networkAvailability }: GuestBuyNowProps)
             </form>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* Payment Return Receipt Modal */}
       {receiptState.open && (

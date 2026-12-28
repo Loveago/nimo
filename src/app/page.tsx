@@ -4,12 +4,12 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getNetworkAvailabilityState, normalizeNetworkKey } from "@/lib/network-availability";
+import { getPaymentGatewayConfig } from "@/lib/payment-gateway";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/app-nav";
 import { GuestBuyNow, type PublicBundlePackage } from "@/components/home/guest-buy-now";
 import {
   ArrowRight,
-  Briefcase,
   CheckCircle2,
   ShieldCheck,
   ShoppingBag,
@@ -45,24 +45,26 @@ const STEPS = [
 export default async function HomePage() {
   const session = await getSession();
   if (session) {
-    redirect("/dashboard");
+    redirect("/home");
   }
 
-  const [rawPackages, { networks: netAvailability, reasons: netReasons }] = await Promise.all([
-    prisma.dataPackage.findMany({
-      where: { active: true, retailPriceGHS: { gt: 0 } },
-      orderBy: [{ network: "asc" }, { gbAmount: "asc" }, { sortOrder: "asc" }],
-      select: {
-        id: true,
-        network: true,
-        name: true,
-        gbAmount: true,
-        description: true,
-        retailPriceGHS: true,
-      },
-    }),
-    getNetworkAvailabilityState(),
-  ]);
+  const [rawPackages, { networks: netAvailability, reasons: netReasons }, paymentCfg] =
+    await Promise.all([
+      prisma.dataPackage.findMany({
+        where: { active: true, retailPriceGHS: { gt: 0 } },
+        orderBy: [{ network: "asc" }, { gbAmount: "asc" }, { sortOrder: "asc" }],
+        select: {
+          id: true,
+          network: true,
+          name: true,
+          gbAmount: true,
+          description: true,
+          retailPriceGHS: true,
+        },
+      }),
+      getNetworkAvailabilityState(),
+      getPaymentGatewayConfig(),
+    ]);
 
   const publicPackages: PublicBundlePackage[] = rawPackages.map((p) => {
     const key = normalizeNetworkKey(p.network);
@@ -88,20 +90,6 @@ export default async function HomePage() {
 
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             <Link
-              href="/agent/register"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] px-3 py-2 text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] transition-colors"
-            >
-              <Briefcase className="h-3.5 w-3.5 text-[#D97706] dark:text-[#F59E0B]" />
-              <span>Agent Account</span>
-            </Link>
-            <Link
-              href="/store"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] px-3 py-2 text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] transition-colors"
-            >
-              <Store className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
-              <span>Browse Shops</span>
-            </Link>
-            <Link
               href="/login"
               className="inline-flex items-center rounded-xl px-3 py-2 text-xs font-semibold text-[#5A6270] dark:text-[#98A2B3] hover:text-[#14181F] dark:hover:text-[#F4F6F8] transition-colors"
             >
@@ -121,9 +109,8 @@ export default async function HomePage() {
 
       <main className="flex-1">
         {/* Centered Warm Alabaster Hero */}
-        <section className="px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-14">
+        <section className="px-4 sm:px-6 pt-10 pb-8 sm:pt-16 sm:pb-12">
           <div className="mx-auto max-w-3xl text-center space-y-5">
-            {/* Can't sign in? Buy now quick banner */}
             <div className="flex flex-wrap items-center justify-center gap-2">
               <a
                 href="#buy-now"
@@ -133,26 +120,19 @@ export default async function HomePage() {
                 <span>Can&apos;t sign in? Buy now</span>
                 <ArrowRight className="h-3 w-3" />
               </a>
-              <Link
-                href="/agent/register"
-                className="md:hidden inline-flex items-center gap-1.5 rounded-full border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FEF3C7] dark:bg-[#1D2530] px-3.5 py-1.5 text-xs font-semibold text-[#92400E] dark:text-[#F59E0B]"
-              >
-                <Briefcase className="h-3 w-3" />
-                <span>Agent Account</span>
-              </Link>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8] leading-[1.08]">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8] leading-[1.08]">
               Fast data for everyone.
             </h1>
 
-            <p className="mx-auto max-w-xl text-base sm:text-lg text-[#5A6270] dark:text-[#98A2B3] leading-relaxed">
+            <p className="mx-auto max-w-xl text-sm sm:text-lg text-[#5A6270] dark:text-[#98A2B3] leading-relaxed">
               Buy MTN, Telecel, or AirtelTigo data right away with no sign-up, or
-              open an account for lower agent prices.
+              open an account for lower prices.
             </p>
 
             {/* Primary CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center justify-center gap-3 pt-1">
               <a
                 href="#buy-now"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] px-6 text-sm font-semibold text-white dark:text-[#042419] transition-colors"
@@ -166,18 +146,11 @@ export default async function HomePage() {
               >
                 <span>Open Account</span>
               </Link>
-              <Link
-                href="/agent/register"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-5 text-sm font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
-              >
-                <Briefcase className="h-4 w-4 text-[#D97706] dark:text-[#F59E0B]" />
-                <span>Sign Up as Agent</span>
-              </Link>
             </div>
           </div>
         </section>
 
-        {/* Live Guest Buy Now Section (MTN pre-selected + Telecel + AirtelTigo + Register underneath) */}
+        {/* Live Guest Buy Now Section */}
         <Suspense
           fallback={
             <div className="border-t border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] px-4 py-16 text-center text-sm text-[#5A6270]">
@@ -187,6 +160,7 @@ export default async function HomePage() {
         >
           <GuestBuyNow
             packages={publicPackages}
+            feePercent={paymentCfg.feePercent}
             networkAvailability={{
               mtn: netAvailability.MTN !== false,
               telecel: netAvailability.TELECEL !== false,
@@ -196,9 +170,9 @@ export default async function HomePage() {
         </Suspense>
 
         {/* 3-Step How It Works */}
-        <section className="border-t border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] px-4 sm:px-6 py-14 sm:py-16">
+        <section className="border-t border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] px-4 sm:px-6 py-12 sm:py-16">
           <div className="mx-auto max-w-5xl">
-            <div className="text-center max-w-xl mx-auto mb-10">
+            <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8]">
                 How it works
               </h2>
@@ -207,13 +181,13 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
               {STEPS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.step}
-                    className="rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] p-6 space-y-3"
+                    className="rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] p-5 sm:p-6 space-y-3"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F5F0] dark:bg-[#1D2530] text-[#0B6E4F] dark:text-[#10B981]">
@@ -235,7 +209,7 @@ export default async function HomePage() {
             </div>
 
             {/* Trust Strip */}
-            <div className="mt-10 grid gap-4 sm:grid-cols-3 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] p-5">
+            <div className="mt-8 sm:mt-10 grid gap-4 sm:grid-cols-3 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] p-5">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-[#0B6E4F] dark:text-[#10B981]" />
                 <div>

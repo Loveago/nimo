@@ -79,7 +79,7 @@ export default function LoginPage() {
       }
 
       toast("Signed in successfully", "success");
-      router.push("/dashboard/send");
+      router.push("/home");
       router.refresh();
     } catch {
       setServerError("An unexpected connection error occurred. Please try again.");
@@ -109,7 +109,7 @@ export default function LoginPage() {
         return;
       }
       toast("Signed in successfully", "success");
-      router.push("/dashboard/send");
+      router.push("/home");
       router.refresh();
     } finally {
       setVerifyingOtp(false);
