@@ -8,9 +8,11 @@ import { getPaymentGatewayConfig } from "@/lib/payment-gateway";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/app-nav";
 import { GuestBuyNow, type PublicBundlePackage } from "@/components/home/guest-buy-now";
+import { GuestTrackOrder } from "@/components/home/guest-track-order";
 import {
   ArrowRight,
   CheckCircle2,
+  Search,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
@@ -140,6 +142,13 @@ export default async function HomePage() {
                 <ShoppingBag className="h-4 w-4" />
                 <span>Buy Data Now</span>
               </a>
+              <a
+                href="#track-order"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-5 text-sm font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
+              >
+                <Search className="h-4 w-4 text-[#0B6E4F] dark:text-[#10B981]" />
+                <span>Track Order</span>
+              </a>
               <Link
                 href="/register"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-6 text-sm font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
@@ -168,6 +177,9 @@ export default async function HomePage() {
             }}
           />
         </Suspense>
+
+        {/* Track Order Section */}
+        <GuestTrackOrder />
 
         {/* 3-Step How It Works */}
         <section className="border-t border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] px-4 sm:px-6 py-12 sm:py-16">
