@@ -253,7 +253,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A6270] dark:text-[#98A2B3]">
           <div className="flex items-center gap-2.5">
             <BrandLogo size="sm" href="/" showTagline={false} />
-            <span>&copy; {new Date().getFullYear()} Nimo</span>
+            <span>&copy; {new Date().getFullYear()} NimohDollar</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/about" className="hover:text-[#14181F] dark:hover:text-[#F4F6F8] transition-colors">

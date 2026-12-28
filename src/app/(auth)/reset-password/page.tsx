@@ -153,7 +153,7 @@ export default function ResetPasswordPage() {
   return (
     <AuthShell
       title="Reset your password"
-      subtitle="Choose a new password for your Nimo account."
+      subtitle="Choose a new password for your NimohDollar account."
     >
       <Suspense fallback={<Spinner className="mx-auto" />}>
         <ResetForm />

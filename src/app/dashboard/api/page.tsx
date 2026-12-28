@@ -176,7 +176,7 @@ print(response.json())`,
               Developer API Engine
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
-              Connect your app or website to Nimo. Send data to MTN, Telecel, and AirtelTigo numbers with fast, simple API calls.
+              Connect your app or website to NimohDollar. Send data to MTN, Telecel, and AirtelTigo numbers with fast, simple API calls.
             </p>
           </div>
 

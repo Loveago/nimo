@@ -1569,7 +1569,7 @@ export default function AdminSettingsPage() {
                 <Input
                   value={settings.site_name ?? ""}
                   onChange={(e) => setSettings((s) => ({ ...s, site_name: e.target.value }))}
-                  placeholder="Nimo"
+                  placeholder="NimohDollar"
                 />
               </div>
               <div className="space-y-1.5">
@@ -2344,7 +2344,7 @@ export default function AdminSettingsPage() {
                     <Input
                       value={settings.brevo_sender_name ?? ""}
                       onChange={(e) => setSettings((s) => ({ ...s, brevo_sender_name: e.target.value }))}
-                      placeholder="Nimo"
+                      placeholder="NimohDollar"
                     />
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Friendly display name shown on outgoing emails.
@@ -2931,7 +2931,7 @@ export default function AdminSettingsPage() {
                 <Input
                   value={settings.footer_text ?? ""}
                   onChange={(e) => setSettings((s) => ({ ...s, footer_text: e.target.value }))}
-                  placeholder="Powered by Nimo"
+                  placeholder="Powered by NimohDollar"
                 />
               </div>
             </div>

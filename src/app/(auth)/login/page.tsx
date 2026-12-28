@@ -118,7 +118,7 @@ export default function LoginPage() {
 
   return (
     <AuthShell
-      title={step === "credentials" ? "Log in to Nimo" : "Enter your code"}
+      title={step === "credentials" ? "Log in to NimohDollar" : "Enter your code"}
       subtitle={
         step === "credentials"
           ? "Check your wallet, buy data, or manage your shop."
@@ -259,7 +259,7 @@ export default function LoginPage() {
 
       <AuthFooterLink
         href="/register"
-        prompt="New to Nimo?"
+        prompt="New to NimohDollar?"
         cta="Open Account"
       />
     </AuthShell>

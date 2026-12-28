@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Nimo — Check MTN Number" },
+  title: { absolute: "NimohDollar — Check MTN Number" },
   description: "Check an MTN phone number or see its status.",
 };
 

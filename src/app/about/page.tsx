@@ -21,9 +21,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About Us — Nimo",
+  title: "About Us — NimohDollar",
   description:
-    "Learn about Nimo — simple, fast mobile data bundles, online shops, and easy MoMo payments in Ghana.",
+    "Learn about NimohDollar — simple, fast mobile data bundles, online shops, and easy MoMo payments in Ghana.",
 };
 
 const SERVICES = [
@@ -65,10 +65,10 @@ export default async function AboutPage() {
   return (
     <LegalPageShell
       currentSlug="about"
-      title="About Nimo"
+      title="About NimohDollar"
       badge="Who We Are"
       lastUpdated="Updated: December 2026"
-      description="Nimo makes buying and selling mobile data in Ghana simple, fast, and fair for everyone."
+      description="NimohDollar makes buying and selling mobile data in Ghana simple, fast, and fair for everyone."
       supportEmail={contact.email}
       supportPhone={contact.phone}
       whatsappDigits={contact.whatsappDigits}
@@ -78,7 +78,7 @@ export default async function AboutPage() {
           What we do
         </h2>
         <p className="text-sm leading-relaxed text-[#5A6270] dark:text-[#98A2B3]">
-          Nimo helps everyday buyers, small businesses, and sellers get data on
+          NimohDollar helps everyday buyers, small businesses, and sellers get data on
           Ghana&apos;s major networks without stress. We pair safe{" "}
           <strong>Paystack</strong> payments with a clear wallet, live order
           updates, and helpful local support.
@@ -106,7 +106,7 @@ export default async function AboutPage() {
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-[#14181F] dark:text-[#F4F6F8]">
-          What you can do on Nimo
+          What you can do on NimohDollar
         </h2>
         <p className="text-sm text-[#5A6270] dark:text-[#98A2B3]">
           Everything you need to buy data for yourself or run your own data
@@ -139,7 +139,7 @@ export default async function AboutPage() {
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-[#14181F] dark:text-[#F4F6F8]">
-          Why people choose Nimo
+          Why people choose NimohDollar
         </h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#5A6270] dark:text-[#98A2B3]">
           {[

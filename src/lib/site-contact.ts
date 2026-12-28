@@ -41,11 +41,11 @@ export async function getSiteContactInfo(): Promise<SiteContactInfo> {
     });
 
     const map = new Map(rows.map((r) => [r.key, (r.value || "").trim()]));
-    const siteName = map.get("site_name") || "Nimo";
+    const siteName = map.get("site_name") || "NimohDollar";
     const email =
       map.get("support_email") ||
       map.get("contact_email") ||
-      "support@nimodollar.net";
+      "support@nimohdollar.net";
     const phone =
       map.get("support_phone") ||
       map.get("support_whatsapp") ||
@@ -63,8 +63,8 @@ export async function getSiteContactInfo(): Promise<SiteContactInfo> {
     };
   } catch {
     return {
-      siteName: "Nimo",
-      email: "support@nimodollar.net",
+      siteName: "NimohDollar",
+      email: "support@nimohdollar.net",
       phone: "",
       whatsappDigits: null,
     };

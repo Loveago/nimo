@@ -18,14 +18,14 @@ export default function MaintenancePage() {
             We&apos;ll be right back
           </h1>
           <p className="text-sm text-[#5A6270] dark:text-[#98A2B3] leading-relaxed">
-            Nimo is getting a quick update right now. Please check back in a
+            NimohDollar is getting a quick update right now. Please check back in a
             few minutes.
           </p>
         </div>
 
         <div className="pt-3 border-t border-[#E6E1D8] dark:border-[#2A3441] flex items-center justify-center gap-2 text-xs text-[#5A6270] dark:text-[#98A2B3]">
           <span className="h-2 w-2 rounded-full bg-[#D97706] dark:bg-[#F59E0B]" />
-          <span>Nimo Support</span>
+          <span>NimohDollar Support</span>
         </div>
       </div>
     </div>

@@ -618,7 +618,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
               <div className="flex items-center justify-between px-1 text-[10px] text-[#5A6270] dark:text-[#98A2B3]">
                 <div className="flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#0B6E4F] dark:bg-[#10B981]" />
-                  <span>Nimo</span>
+                  <span>NimohDollar</span>
                 </div>
                 <span className="font-mono">v2.0</span>
               </div>
@@ -638,7 +638,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
             <footer className="mt-10 border-t border-[#E6E1D8] dark:border-[#2A3441] pt-4 text-xs text-[#5A6270] dark:text-[#98A2B3]">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                  <span>Nimo Admin © {new Date().getFullYear()} · All Rights Reserved</span>
+                  <span>NimohDollar Admin © {new Date().getFullYear()} · All Rights Reserved</span>
                   <span>·</span>
                   <Link href="/terms" target="_blank" className="hover:text-[#0B6E4F] dark:hover:text-[#10B981] transition-colors">
                     Terms
@@ -654,7 +654,7 @@ export function AdminShell({ user, children, allowedNavHrefs, announcement }: Ad
                 </div>
                 <div className="flex items-center gap-2 text-[11px]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#0B6E4F] dark:bg-[#10B981]" />
-                  <span>Nimo Team</span>
+                  <span>NimohDollar Team</span>
                 </div>
               </div>
             </footer>

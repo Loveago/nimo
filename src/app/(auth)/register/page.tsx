@@ -317,7 +317,7 @@ function RegisterForm() {
         return;
       }
 
-      toast("Account created. Welcome to Nimo!", "success");
+      toast("Account created. Welcome to NimohDollar!", "success");
       router.push("/dashboard/send");
       router.refresh();
     } catch {
@@ -350,7 +350,7 @@ function RegisterForm() {
         setServerError(json.error || "Invalid verification code.");
         return;
       }
-      toast("Phone number verified! Welcome to Nimo!", "success");
+      toast("Phone number verified! Welcome to NimohDollar!", "success");
       router.push("/dashboard/send");
       router.refresh();
     } catch {
@@ -392,7 +392,7 @@ function RegisterForm() {
 
   return (
     <AuthShell
-      title={smsVerification ? "Verify your phone number" : "Open your Nimo account"}
+      title={smsVerification ? "Verify your phone number" : "Open your NimohDollar account"}
       subtitle={
         smsVerification
           ? `Enter the 6-digit SMS code sent to ${smsVerification.phone}`

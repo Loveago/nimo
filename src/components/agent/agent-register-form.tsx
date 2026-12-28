@@ -323,7 +323,7 @@ export function AgentRegisterForm({
         return;
       }
 
-      toast("Welcome to Nimo Partner!", "success");
+      toast("Welcome to NimohDollar Partner!", "success");
       router.push("/agent");
       router.refresh();
     } catch {
@@ -356,7 +356,7 @@ export function AgentRegisterForm({
         setServerError(json.error || "Invalid verification code.");
         return;
       }
-      toast("Phone verified! Welcome to Nimo Partner!", "success");
+      toast("Phone verified! Welcome to NimohDollar Partner!", "success");
       router.push("/agent");
       router.refresh();
     } catch {
@@ -406,7 +406,7 @@ export function AgentRegisterForm({
           </div>
           <div className="leading-tight">
             <p className="font-display text-sm font-bold text-[#14181F] dark:text-[#F4F6F8]">
-              Nimo Partner
+              NimohDollar Partner
             </p>
             <p className="text-[11px] font-medium text-[#0B6E4F] dark:text-[#10B981]">
               Partner Home
@@ -448,7 +448,7 @@ export function AgentRegisterForm({
 
               <div className="space-y-2.5">
                 <h1 className="font-display text-3xl font-bold leading-tight tracking-tight">
-                  Become a Nimo Partner
+                  Become a NimohDollar Partner
                 </h1>
                 <p className="text-sm text-emerald-50/90 leading-relaxed">
                   Open your own data shop, send data to many numbers at once, and earn money from referrals.
@@ -494,7 +494,7 @@ export function AgentRegisterForm({
               <p className="mt-1 text-xs sm:text-sm text-[#5A6270] dark:text-[#98A2B3]">
                 {smsVerification
                   ? `Enter the 6-digit SMS code sent to ${smsVerification.phone}`
-                  : "Fill in your details below to join Nimo Partner"}
+                  : "Fill in your details below to join NimohDollar Partner"}
               </p>
             </div>
 

@@ -607,7 +607,7 @@ export function StorefrontPortal({
     }
   };
 
-  const storeTitle = storefront.name || "Nimo Data Shop";
+  const storeTitle = storefront.name || "NimohDollar Data Shop";
 
   if (unavailableReason) {
     return (

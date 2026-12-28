@@ -445,7 +445,7 @@ export function AppShell({
           {/* Sidebar Footer Support Card */}
           <div className="pt-6 border-t border-[#E6E1D8] dark:border-[#2A3441] space-y-2 text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
             <div className="flex items-center justify-between">
-              <span className="font-display font-bold text-[#14181F] dark:text-[#F4F6F8]">Nimo</span>
+              <span className="font-display font-bold text-[#14181F] dark:text-[#F4F6F8]">NimohDollar</span>
               <span className="text-[10px] text-[#0B6E4F] dark:text-[#10B981] font-bold">v2.4</span>
             </div>
             {supportPhone && <p className="truncate">📞 {supportPhone}</p>}
@@ -454,7 +454,7 @@ export function AppShell({
               <span className="inline-flex items-center gap-1 text-[10px] text-[#5A6270] dark:text-[#98A2B3]">
                 <span>Powered by</span>
                 <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">
-                  Nimo
+                  NimohDollar
                 </span>
               </span>
             </div>
@@ -489,7 +489,7 @@ export function AppShell({
           <footer className="mt-12 border-t border-[#E6E1D8] dark:border-[#2A3441] pt-5 text-xs text-[#5A6270] dark:text-[#98A2B3]">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 max-w-7xl mx-auto">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                <p>{footerText || "Nimo © 2026 · All Rights Reserved"}</p>
+                <p>{footerText || "NimohDollar © 2026 · All Rights Reserved"}</p>
                 <span>·</span>
                 <Link href="/terms" target="_blank" className="hover:text-[#0B6E4F] dark:hover:text-[#10B981] transition-colors">
                   Terms
@@ -506,7 +506,7 @@ export function AppShell({
               <span className="inline-flex items-center gap-1.5 text-[#5A6270] dark:text-[#98A2B3] font-medium">
                 <span>Powered by</span>
                 <span className="font-bold text-[#14181F] dark:text-[#F4F6F8]">
-                  Nimo
+                  NimohDollar
                 </span>
               </span>
             </div>
@@ -599,7 +599,7 @@ export function AppShell({
                 <span className="inline-flex items-center gap-1 text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
                   <span>Powered by</span>
                   <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">
-                    Nimo
+                    NimohDollar
                   </span>
                 </span>
               </div>

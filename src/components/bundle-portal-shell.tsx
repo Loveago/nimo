@@ -310,7 +310,7 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
             })}
           </nav>
 
-          {/* Nimo Support & Status Footer */}
+          {/* NimohDollar Support & Status Footer */}
           <div className="mt-auto pt-3 space-y-2.5 border-t border-[#E6E1D8] dark:border-[#2A3441]">
             <Link
               href="/admin/chat"
@@ -321,7 +321,7 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
                   <Headphones className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">Nimo Help</div>
+                  <div className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">NimohDollar Help</div>
                   <div className="text-[10px] text-[#5A6270] dark:text-[#98A2B3]">24/7 Live Chat</div>
                 </div>
               </div>
@@ -431,7 +431,7 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
                   <span>Log Out</span>
                 </button>
                 <div className="pt-2 text-center text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
-                  Nimo · Simple Data &amp; Airtime
+                  NimohDollar · Simple Data &amp; Airtime
                 </div>
               </div>
             </div>
@@ -521,7 +521,7 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
           <footer className="mt-10 border-t border-[#E6E1D8] dark:border-[#2A3441] pt-4 text-xs text-[#5A6270] dark:text-[#98A2B3] w-full max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                <span>Nimo © {new Date().getFullYear()} · All Rights Reserved</span>
+                <span>NimohDollar © {new Date().getFullYear()} · All Rights Reserved</span>
                 <span>·</span>
                 <Link href="/about" target="_blank" className="hover:text-[#0B6E4F] dark:hover:text-[#10B981] transition-colors">
                   About Us
@@ -549,7 +549,7 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
               </div>
               <div className="flex flex-wrap items-center gap-3 text-[11px]">
                 <span>
-                  Powered by <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">Nimo</span>
+                  Powered by <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">NimohDollar</span>
                 </span>
                 <span>·</span>
                 <div className="flex items-center gap-2">

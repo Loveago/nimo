@@ -303,7 +303,7 @@ function verifyNimoWebhook(rawBody, signatureHeader, timestampHeader, secret) {
       <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold tracking-tight">Nimo Developer API Reference</h2>
+            <h2 className="text-xl font-bold tracking-tight">NimohDollar Developer API Reference</h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Complete reference for integrating automated mobile data fulfillment into your apps.
             </p>

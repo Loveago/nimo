@@ -7,14 +7,14 @@ import { HelpCircle, Phone, Mail } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "FAQs — Nimo",
+  title: "FAQs — NimohDollar",
   description:
-    "Simple answers to common questions about buying data, paying with MoMo, delivery speed, refunds, and shops on Nimo.",
+    "Simple answers to common questions about buying data, paying with MoMo, delivery speed, refunds, and shops on NimohDollar.",
 };
 
 const BASE_FAQ_ITEMS = [
   {
-    q: "What can I do on Nimo?",
+    q: "What can I do on NimohDollar?",
     a: "You can buy data bundles for MTN, Telecel, AirtelTigo iShare, and AT Big Time, send data to many numbers at once, open your own online shop, sign up for MTN AFA, invite friends to earn, or connect with our API.",
   },
   {
@@ -27,7 +27,7 @@ const BASE_FAQ_ITEMS = [
   },
   {
     q: "What if I type the wrong phone number?",
-    a: "Nimo checks the phone number prefix before you pay and warns you if it looks like another network. Please double-check the number—once data is sent to a valid SIM, the network cannot reverse it.",
+    a: "NimohDollar checks the phone number prefix before you pay and warns you if it looks like another network. Please double-check the number—once data is sent to a valid SIM, the network cannot reverse it.",
   },
   {
     q: "How do refunds work?",
@@ -39,7 +39,7 @@ const BASE_FAQ_ITEMS = [
   },
   {
     q: "Can I open my own data shop?",
-    a: "Yes. Any Nimo user can open a personal shop, set their own prices, accept MoMo payments through Paystack, and withdraw earnings to their MoMo wallet.",
+    a: "Yes. Any NimohDollar user can open a personal shop, set their own prices, accept MoMo payments through Paystack, and withdraw earnings to their MoMo wallet.",
   },
   {
     q: "How does Invite & Earn work?",
@@ -47,7 +47,7 @@ const BASE_FAQ_ITEMS = [
   },
   {
     q: "Do you have an API for developers?",
-    a: "Yes. Nimo offers a simple REST API with webhooks so apps and bots can check balances, verify numbers, and place data orders automatically.",
+    a: "Yes. NimohDollar offers a simple REST API with webhooks so apps and bots can check balances, verify numbers, and place data orders automatically.",
   },
 ];
 
@@ -69,7 +69,7 @@ export default async function FaqPage() {
       title="Frequently Asked Questions"
       badge="Help Center"
       lastUpdated="Updated: December 2026"
-      description="Simple answers to common questions about buying data, MoMo payments, delivery, refunds, and shops on Nimo."
+      description="Simple answers to common questions about buying data, MoMo payments, delivery, refunds, and shops on NimohDollar."
       supportEmail={contact.email}
       supportPhone={contact.phone}
       whatsappDigits={contact.whatsappDigits}

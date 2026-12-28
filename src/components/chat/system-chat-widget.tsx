@@ -524,7 +524,7 @@ export function SystemChatWidget({ user }: { user: AuthUser }) {
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold leading-none truncate">
-                  {isStaff ? "Help Desk" : "Nimo Help"}
+                  {isStaff ? "Help Desk" : "NimohDollar Help"}
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/80 font-medium">
                   <span className="h-2 w-2 rounded-full bg-[#10B981] shrink-0" />
@@ -821,7 +821,7 @@ export function SystemChatWidget({ user }: { user: AuthUser }) {
                           <div className="rounded-xl border border-brand-500/20 bg-brand-50/60 p-3 text-xs dark:bg-brand-500/10">
                             <div className="flex items-center gap-1.5 font-bold text-brand-600 dark:text-brand-400">
                               <Sparkles className="h-3.5 w-3.5" />
-                              <span>Welcome to Nimo Live Help</span>
+                              <span>Welcome to NimohDollar Live Help</span>
                             </div>
                             <p className="mt-1 text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                               Our support desk is here to assist with your data packages, deliveries, or billing questions.

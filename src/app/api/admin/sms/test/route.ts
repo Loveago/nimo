@@ -28,11 +28,11 @@ export async function POST(request: NextRequest) {
     const res = await sendArkeselSms(
       {
         to: input.toPhone,
-        message: "Nimo SMS test: your SMS service is working properly!",
+        message: "NimohDollar SMS test: your SMS service is working properly!",
       },
       {
         apiKey: effectiveKey,
-        senderId: input.senderId?.trim() || cfg.senderId || "Nimo",
+        senderId: input.senderId?.trim() || cfg.senderId || "NimohDollar",
       }
     );
 

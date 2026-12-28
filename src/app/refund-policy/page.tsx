@@ -19,9 +19,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Refund Policy — Nimo",
+  title: "Refund Policy — NimohDollar",
   description:
-    "Simple rules for refunds, failed orders, and MoMo reversals on Nimo.",
+    "Simple rules for refunds, failed orders, and MoMo reversals on NimohDollar.",
 };
 
 export default async function RefundPolicyPage() {
@@ -33,7 +33,7 @@ export default async function RefundPolicyPage() {
       title="Refund Policy"
       badge="Fair Refunds"
       lastUpdated="Last Updated: 1st October, 2026"
-      description="Because mobile data is delivered right away, this page explains when an order can be cancelled or refunded on Nimo."
+      description="Because mobile data is delivered right away, this page explains when an order can be cancelled or refunded on NimohDollar."
       supportEmail={contact.email}
       supportPhone={contact.phone}
       whatsappDigits={contact.whatsappDigits}
@@ -42,7 +42,7 @@ export default async function RefundPolicyPage() {
         {/* Preamble */}
         <section className="space-y-3">
           <p className="text-base leading-relaxed">
-            At <strong className="text-[#14181F] dark:text-[#F4F6F8]">Nimo</strong>, we work hard to deliver every data bundle quickly. Because data bundles are digital and used right away once sent, here is how cancellations and refunds work.
+            At <strong className="text-[#14181F] dark:text-[#F4F6F8]">NimohDollar</strong>, we work hard to deliver every data bundle quickly. Because data bundles are digital and used right away once sent, here is how cancellations and refunds work.
           </p>
         </section>
 
@@ -104,7 +104,7 @@ export default async function RefundPolicyPage() {
               Orders to invalid or unverified numbers are blocked before they run.
             </p>
             <div className="rounded-2xl border border-[#0B6E4F]/20 bg-[#0B6E4F]/5 p-4 text-sm leading-relaxed dark:border-[#10B981]/20 dark:bg-[#10B981]/10">
-              <span className="font-semibold text-[#0B6E4F] dark:text-[#10B981]">Automatic Protection:</span> If money is ever taken for an unverified number due to a connection hiccup, Nimo flags it and gives you a <strong className="text-[#14181F] dark:text-[#F4F6F8]">full refund right away</strong>.
+              <span className="font-semibold text-[#0B6E4F] dark:text-[#10B981]">Automatic Protection:</span> If money is ever taken for an unverified number due to a connection hiccup, NimohDollar flags it and gives you a <strong className="text-[#14181F] dark:text-[#F4F6F8]">full refund right away</strong>.
             </div>
           </div>
         </section>
@@ -180,10 +180,10 @@ export default async function RefundPolicyPage() {
             <div className="rounded-2xl border border-[#E6E1D8] bg-[#FAF9F6] p-4 dark:border-[#2A3441] dark:bg-[#1D2530] space-y-1.5">
               <h3 className="font-bold text-[#14181F] dark:text-[#F4F6F8] flex items-center gap-2">
                 <Wallet className="h-4 w-4 text-[#0B6E4F] dark:text-[#10B981]" />
-                Nimo Wallet
+                NimohDollar Wallet
               </h3>
               <p className="text-[#5A6270] dark:text-[#98A2B3] text-sm">
-                For account holders, refunds go straight back into your Nimo wallet <strong className="text-[#14181F] dark:text-[#F4F6F8]">right away</strong> so you can order again immediately.
+                For account holders, refunds go straight back into your NimohDollar wallet <strong className="text-[#14181F] dark:text-[#F4F6F8]">right away</strong> so you can order again immediately.
               </p>
             </div>
 

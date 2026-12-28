@@ -127,7 +127,7 @@ export function ArkeselSettingsCard({ settings, setSettings }: ArkeselSettingsCa
                   arkesel_sender_id: e.target.value.slice(0, 11),
                 }))
               }
-              placeholder="Nimo"
+              placeholder="NimohDollar"
               className="text-sm"
             />
             <p className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">

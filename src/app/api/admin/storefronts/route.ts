@@ -80,7 +80,7 @@ async function notifyStorefrontOwner(params: {
           If you have any questions or would like to update your details and re-apply, please contact support.
         </p>
       `;
-      messageText = `Hello ${owner.name || "there"},\n\nWe reviewed your shop application for "${params.storeName || params.slug}" (/${params.slug}), and we are unable to approve it at this time.${reasonBlockText}\nIf you have any questions or would like to re-apply, please contact support.\n\nBest regards,\nThe Nimo Team`;
+      messageText = `Hello ${owner.name || "there"},\n\nWe reviewed your shop application for "${params.storeName || params.slug}" (/${params.slug}), and we are unable to approve it at this time.${reasonBlockText}\nIf you have any questions or would like to re-apply, please contact support.\n\nBest regards,\nThe NimohDollar Team`;
     } else if (params.status === "REENABLED") {
       subject = `Your Storefront Has Been Re-enabled — ${params.storeName || params.slug}`;
       heading = "Storefront Re-enabled";
@@ -90,7 +90,7 @@ async function notifyStorefrontOwner(params: {
           Good news! Your storefront <strong>${safeStoreName}</strong> has been re-enabled and is now live for customers again.
         </p>
       `;
-      messageText = `Hello ${owner.name || "there"},\n\nGood news! Your shop "${params.storeName || params.slug}" has been re-enabled and is now live again.\n\nShop URL: ${storeUrl}\n\nBest regards,\nThe Nimo Team`;
+      messageText = `Hello ${owner.name || "there"},\n\nGood news! Your shop "${params.storeName || params.slug}" has been re-enabled and is now live again.\n\nShop URL: ${storeUrl}\n\nBest regards,\nThe NimohDollar Team`;
       ctaHtml = `<div style="margin: 24px 0;"><a href="${storeUrl}" target="_blank" style="display: inline-block; background-color: #0B6E4F; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 24px; border-radius: 10px;">Visit Your Shop</a></div>`;
     } else {
       const isApproved = params.status === "APPROVED";
@@ -104,7 +104,7 @@ async function notifyStorefrontOwner(params: {
           Congratulations! Your storefront <strong>${safeStoreName}</strong> has been ${isApproved ? "approved" : "enabled"} and is now live. You can share your link with customers to start accepting orders.
         </p>
       `;
-      messageText = `Hello ${owner.name || "there"},\n\nCongratulations! Your shop "${params.storeName || params.slug}" has been ${isApproved ? "approved" : "enabled"} and is now live.\n\nShop URL: ${storeUrl}\n\nBest regards,\nThe Nimo Team`;
+      messageText = `Hello ${owner.name || "there"},\n\nCongratulations! Your shop "${params.storeName || params.slug}" has been ${isApproved ? "approved" : "enabled"} and is now live.\n\nShop URL: ${storeUrl}\n\nBest regards,\nThe NimohDollar Team`;
       ctaHtml = `<div style="margin: 24px 0;"><a href="${storeUrl}" target="_blank" style="display: inline-block; background-color: #0B6E4F; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 24px; border-radius: 10px;">Open Your Shop</a></div>`;
     }
 
@@ -137,7 +137,7 @@ async function notifyStorefrontOwner(params: {
           </tr>
           <tr>
             <td style="padding: 18px 32px; background-color: #F2EFE9; border-top: 1px solid #E6E1D8; font-size: 12px; color: #5A6270;">
-              &copy; ${new Date().getFullYear()} Nimo. All rights reserved.
+              &copy; ${new Date().getFullYear()} NimohDollar. All rights reserved.
             </td>
           </tr>
         </table>

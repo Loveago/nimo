@@ -44,7 +44,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: "dashboard",
     badge: "Step 1 of 8 • Home",
-    title: "Your Nimo Home",
+    title: "Your NimohDollar Home",
     icon: LayoutDashboard,
     iconColor: "text-[#0B6E4F] dark:text-[#10B981]",
     iconBg: "bg-[#0B6E4F]/10 dark:bg-[#10B981]/15",
@@ -412,10 +412,10 @@ export function UserWalkthrough({ userName }: { userName?: string }) {
 
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0B6E4F]/10 dark:bg-[#10B981]/15 px-3 py-1 text-xs font-semibold text-[#0B6E4F] dark:text-[#10B981]">
-                <Zap className="h-3.5 w-3.5" /> Welcome to Nimo
+                <Zap className="h-3.5 w-3.5" /> Welcome to NimohDollar
               </div>
               <h2 id="tour-heading" className="font-display mt-2.5 text-2xl font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8]">
-                {userName ? `Welcome, ${userName}` : "Welcome to Nimo"}
+                {userName ? `Welcome, ${userName}` : "Welcome to NimohDollar"}
               </h2>
               <p className="mt-2 text-sm text-[#5A6270] dark:text-[#98A2B3] leading-relaxed">
                 Take a quick tour — we&apos;ll show you how to add money, buy data, send to many people, run your own shop, and earn by inviting friends.
@@ -573,8 +573,8 @@ export function TourLauncherButton({ className }: { className?: string }) {
     <button
       type="button"
       onClick={triggerTour}
-      title="Take a quick tour of Nimo"
-      aria-label="Take a quick tour of Nimo"
+      title="Take a quick tour of NimohDollar"
+      aria-label="Take a quick tour of NimohDollar"
       className={cn(
         "group flex h-8 sm:h-7 items-center gap-1.5 rounded-full border border-[#D97706]/30 bg-[#FEF3C7] px-2.5 text-[11px] font-bold text-[#92400E] transition-all hover:bg-[#FDE68A]/70 active:scale-95 dark:border-[#F59E0B]/30 dark:bg-[#F59E0B]/15 dark:text-[#FBBF24] dark:hover:bg-[#F59E0B]/25 cursor-pointer shrink-0",
         className

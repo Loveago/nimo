@@ -24,9 +24,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Nimo",
+  title: "Terms of Service — NimohDollar",
   description:
-    "Simple terms for buying and selling mobile data, using online shops, and paying with MoMo on Nimo.",
+    "Simple terms for buying and selling mobile data, using online shops, and paying with MoMo on NimohDollar.",
 };
 
 export default async function TermsOfServicePage() {
@@ -38,7 +38,7 @@ export default async function TermsOfServicePage() {
       title="Terms of Service"
       badge="Terms"
       lastUpdated="Last Updated: 1st October, 2026"
-      description="These terms explain how Nimo works and what you agree to when you use our site, shops, or API in Ghana."
+      description="These terms explain how NimohDollar works and what you agree to when you use our site, shops, or API in Ghana."
       supportEmail={contact.email}
       supportPhone={contact.phone}
       whatsappDigits={contact.whatsappDigits}
@@ -47,10 +47,10 @@ export default async function TermsOfServicePage() {
         {/* Preamble / Introduction */}
         <section className="space-y-3">
           <p className="text-base leading-relaxed">
-            Welcome to <strong className="text-[#14181F] dark:text-[#F4F6F8]">Nimo</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). These Terms explain how you can use our website, data plans, APIs, and online shops.
+            Welcome to <strong className="text-[#14181F] dark:text-[#F4F6F8]">NimohDollar</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). These Terms explain how you can use our website, data plans, APIs, and online shops.
           </p>
           <div className="rounded-2xl border border-[#0B6E4F]/20 bg-[#0B6E4F]/5 p-4 text-sm leading-relaxed dark:border-[#10B981]/20 dark:bg-[#10B981]/10">
-            <span className="font-semibold text-[#0B6E4F] dark:text-[#10B981]">Agreement:</span> By opening an account, buying data, or using Nimo, you agree to these Terms under the laws of Ghana. If you do not agree, please do not use Nimo.
+            <span className="font-semibold text-[#0B6E4F] dark:text-[#10B981]">Agreement:</span> By opening an account, buying data, or using NimohDollar, you agree to these Terms under the laws of Ghana. If you do not agree, please do not use NimohDollar.
           </div>
         </section>
 
@@ -61,11 +61,11 @@ export default async function TermsOfServicePage() {
               <Radio className="h-5 w-5" />
             </div>
             <h2 className="text-xl font-bold text-[#14181F] dark:text-[#F4F6F8]">
-              1. What Nimo Does
+              1. What NimohDollar Does
             </h2>
           </div>
           <p className="text-sm sm:text-base leading-relaxed pl-12">
-            Nimo lets you buy and send mobile data bundles in Ghana for <strong className="text-[#14181F] dark:text-[#F4F6F8]">MTN Ghana</strong>, <strong className="text-[#14181F] dark:text-[#F4F6F8]">Telecel Ghana</strong>, and <strong className="text-[#14181F] dark:text-[#F4F6F8]">AT (AirtelTigo)</strong>. We work as an independent data seller and platform.
+            NimohDollar lets you buy and send mobile data bundles in Ghana for <strong className="text-[#14181F] dark:text-[#F4F6F8]">MTN Ghana</strong>, <strong className="text-[#14181F] dark:text-[#F4F6F8]">Telecel Ghana</strong>, and <strong className="text-[#14181F] dark:text-[#F4F6F8]">AT (AirtelTigo)</strong>. We work as an independent data seller and platform.
           </p>
         </section>
 
@@ -124,7 +124,7 @@ export default async function TermsOfServicePage() {
           </div>
           <div className="pl-12 space-y-3 text-sm sm:text-base leading-relaxed">
             <p>
-              When you sign up, log in, or reset your password, Nimo may send a one-time SMS code to your phone number to keep your account safe.
+              When you sign up, log in, or reset your password, NimohDollar may send a one-time SMS code to your phone number to keep your account safe.
             </p>
             <p>
               By giving your phone number, you agree to receive these security and order alert SMS messages. Standard network rates may apply, and you can contact support if you need help.
@@ -144,14 +144,14 @@ export default async function TermsOfServicePage() {
           </div>
           <div className="pl-12 space-y-3 text-sm sm:text-base leading-relaxed">
             <p>
-              Agents and resellers can open their own online shop on Nimo to sell data bundles to their customers.
+              Agents and resellers can open their own online shop on NimohDollar to sell data bundles to their customers.
             </p>
             <ul className="list-disc pl-5 space-y-2 text-[#5A6270] dark:text-[#98A2B3]">
               <li>
                 <strong className="text-[#14181F] dark:text-[#F4F6F8]">Your Shop:</strong> Shop owners set their own selling prices and handle first-line support for their buyers.
               </li>
               <li>
-                <strong className="text-[#14181F] dark:text-[#F4F6F8]">Honest Branding:</strong> Shop owners must not pretend to be MTN, Telecel, AT, or the owners of Nimo.
+                <strong className="text-[#14181F] dark:text-[#F4F6F8]">Honest Branding:</strong> Shop owners must not pretend to be MTN, Telecel, AT, or the owners of NimohDollar.
               </li>
             </ul>
           </div>
@@ -173,7 +173,7 @@ export default async function TermsOfServicePage() {
                 Number Check
               </h3>
               <p className="text-sm text-[#14181F] dark:text-[#F4F6F8]">
-                Data can only be sent to valid phone numbers that pass Nimo&apos;s number check.
+                Data can only be sent to valid phone numbers that pass NimohDollar&apos;s number check.
               </p>
             </div>
 
@@ -182,7 +182,7 @@ export default async function TermsOfServicePage() {
                 Wrong or Invalid Numbers
               </h3>
               <p className="text-[#5A6270] dark:text-[#98A2B3] text-sm">
-                If you enter an invalid or unverified number, Nimo blocks the order before payment is taken.
+                If you enter an invalid or unverified number, NimohDollar blocks the order before payment is taken.
               </p>
             </div>
 
@@ -209,7 +209,7 @@ export default async function TermsOfServicePage() {
           </div>
           <div className="pl-12 space-y-3 text-sm sm:text-base leading-relaxed">
             <p>
-              All payments on Nimo are in Ghana Cedis (GHS) and handled safely through <strong className="text-[#14181F] dark:text-[#F4F6F8]">Paystack</strong>.
+              All payments on NimohDollar are in Ghana Cedis (GHS) and handled safely through <strong className="text-[#14181F] dark:text-[#F4F6F8]">Paystack</strong>.
             </p>
             <ul className="list-disc pl-5 space-y-2 text-[#5A6270] dark:text-[#98A2B3]">
               <li>
@@ -237,7 +237,7 @@ export default async function TermsOfServicePage() {
               <strong className="text-[#14181F] dark:text-[#F4F6F8]">Fast Delivery:</strong> Most data orders arrive within a few minutes.
             </p>
             <p>
-              <strong className="text-[#14181F] dark:text-[#F4F6F8]">Network Outages:</strong> Delivery depends on MTN, Telecel, and AT networks. Nimo is not responsible for delays caused by mobile network downtime.
+              <strong className="text-[#14181F] dark:text-[#F4F6F8]">Network Outages:</strong> Delivery depends on MTN, Telecel, and AT networks. NimohDollar is not responsible for delays caused by mobile network downtime.
             </p>
             <div className="rounded-2xl border border-[#E6E1D8] bg-[#FAF9F6] p-4 dark:border-[#2A3441] dark:bg-[#1D2530]">
               <p className="font-semibold text-[#14181F] dark:text-[#F4F6F8] text-sm">
@@ -261,7 +261,7 @@ export default async function TermsOfServicePage() {
             </h2>
           </div>
           <div className="pl-12 space-y-3 text-sm sm:text-base leading-relaxed">
-            <p>You must not use Nimo for:</p>
+            <p>You must not use NimohDollar for:</p>
             <ul className="list-disc pl-5 space-y-2 text-[#5A6270] dark:text-[#98A2B3]">
               <li>Fraud, scams, or any illegal activity.</li>
               <li>Scraping the site or using unauthorized bots.</li>
@@ -282,7 +282,7 @@ export default async function TermsOfServicePage() {
           </div>
           <div className="pl-12 space-y-3 text-sm sm:text-base leading-relaxed">
             <p>
-              As far as Ghanaian law allows, Nimo is not responsible for indirect losses caused by mobile network delays or outages.
+              As far as Ghanaian law allows, NimohDollar is not responsible for indirect losses caused by mobile network delays or outages.
             </p>
             <p className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">
               These Terms follow the laws of the Republic of Ghana.

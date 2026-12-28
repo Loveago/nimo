@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
       {
         to: recipient,
         toName: admin.name || "Admin",
-        subject: "Nimo Email Test",
+        subject: "NimohDollar Email Test",
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; padding: 24px; border: 1px solid #E6E1D8; border-radius: 16px; background-color: #FFFFFF;">
             <h2 style="color: #0B6E4F; margin-top: 0;">Email Test</h2>
@@ -44,11 +44,11 @@ export async function POST(request: NextRequest) {
               <p style="margin: 0; font-size: 13px; color: #5A6270;">Sent at: <strong style="color: #14181F;">${new Date().toISOString()}</strong></p>
             </div>
             <p style="color: #5A6270; font-size: 12px; margin-bottom: 0;">
-              Sent by Nimo Admin Settings
+              Sent by NimohDollar Admin Settings
             </p>
           </div>
         `,
-        text: `Nimo Email Test\n\nGood news! Your email setup is working properly.\n\nSent to: ${recipient}\nSent at: ${new Date().toISOString()}`,
+        text: `NimohDollar Email Test\n\nGood news! Your email setup is working properly.\n\nSent to: ${recipient}\nSent at: ${new Date().toISOString()}`,
       },
       {
         apiKey: effectiveApiKey,

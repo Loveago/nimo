@@ -36,7 +36,7 @@ export function AuthShell({
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0D1117] text-[#14181F] dark:text-[#F4F6F8] flex flex-col selection:bg-[#0B6E4F] selection:text-white">
       <div className="flex-1 grid lg:grid-cols-2">
-        {/* Left Panel: Nimo Brand + Centered Auth Card */}
+        {/* Left Panel: NimohDollar Brand + Centered Auth Card */}
         <div className="flex flex-col justify-between p-5 sm:p-8 lg:p-12">
           {/* Top Bar */}
           <div className="flex items-center justify-between gap-2">
@@ -71,7 +71,7 @@ export function AuthShell({
           {/* Footer Bar */}
           <footer className="pt-4 border-t border-[#E6E1D8] dark:border-[#2A3441] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
             <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">
-              Nimo
+              NimohDollar
             </span>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -124,7 +124,7 @@ export function AuthShell({
           </footer>
         </div>
 
-        {/* Right Panel: Nimo Emerald Showcase */}
+        {/* Right Panel: NimohDollar Emerald Showcase */}
         <div className="relative hidden lg:flex flex-col justify-between border-l border-[#08563D] dark:border-[#2A3441] bg-[#0B6E4F] dark:bg-[#151B23] text-white p-10 xl:p-14 overflow-hidden">
           <div
             aria-hidden="true"
@@ -218,7 +218,7 @@ export function AuthShell({
           <div className="relative z-10 flex items-center justify-between text-xs text-white/75">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#6EE7B7]" />
-              Nimo Ghana
+              NimohDollar Ghana
             </span>
             <span className="font-mono tabular-nums">GHS · Mobile Money</span>
           </div>

@@ -120,7 +120,7 @@ export default async function DashboardPage() {
             </span>
           </div>
           <p className="text-xs text-[#5A6270] dark:text-[#98A2B3] mt-0.5">
-            Check your money, recent orders, and data sales on Nimo.
+            Check your money, recent orders, and data sales on NimohDollar.
             {user.createdAt && (
               <span className="ml-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3]">
                 · Joined{" "}
@@ -572,7 +572,7 @@ export default async function DashboardPage() {
                   Need help?
                 </div>
                 <div className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
-                  Chat with Nimo Support
+                  Chat with NimohDollar Support
                 </div>
               </div>
             </div>

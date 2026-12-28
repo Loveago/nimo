@@ -7,9 +7,9 @@ import { Star, ShieldCheck, MessageSquare, Mail, Phone } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Customer Reviews — Nimo",
+  title: "Customer Reviews — NimohDollar",
   description:
-    "Read what customers and shop owners across Ghana say about buying and selling data on Nimo.",
+    "Read what customers and shop owners across Ghana say about buying and selling data on NimohDollar.",
 };
 
 const REVIEWS = [
@@ -79,7 +79,7 @@ export default async function ReviewsPage() {
       title="Customer Reviews"
       badge="Real Feedback"
       lastUpdated="Updated: December 2026"
-      description="See what customers, shop owners, and developers across Ghana say about using Nimo."
+      description="See what customers, shop owners, and developers across Ghana say about using NimohDollar."
       supportEmail={contact.email}
       supportPhone={contact.phone}
       whatsappDigits={contact.whatsappDigits}
@@ -151,12 +151,12 @@ export default async function ReviewsPage() {
           <span>Share Your Feedback</span>
         </div>
         <p className="text-xs text-[#5A6270] dark:text-[#98A2B3] leading-relaxed">
-          Bought data or used a Nimo shop? Send us your feedback—we read every
-          message to keep making Nimo better.
+          Bought data or used a NimohDollar shop? Send us your feedback—we read every
+          message to keep making NimohDollar better.
         </p>
         <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#14181F] dark:text-[#F4F6F8]">
           <a
-            href={`mailto:${contact.email}?subject=Nimo%20Customer%20Review`}
+            href={`mailto:${contact.email}?subject=NimohDollar%20Customer%20Review`}
             className="inline-flex items-center gap-1.5 text-[#0B6E4F] dark:text-[#10B981] hover:underline"
           >
             <Mail className="h-3.5 w-3.5" /> {contact.email}

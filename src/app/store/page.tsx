@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Nothing Here | Nimo",
+  title: "Nothing Here | NimohDollar",
   description:
     "Whatever you are looking for here is not here, but here is a chihuahua for your troubles.",
   icons: {

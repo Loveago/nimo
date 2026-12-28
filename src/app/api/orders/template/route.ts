@@ -9,7 +9,7 @@ export async function GET() {
     await requireUser();
 
     const wb = new ExcelJS.Workbook();
-    wb.creator = "Nimo";
+    wb.creator = "NimohDollar";
     const ws = wb.addWorksheet("Orders");
 
     ws.columns = [{ width: 18 }, { width: 14 }];

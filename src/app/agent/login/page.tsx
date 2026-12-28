@@ -138,7 +138,7 @@ export default function AgentLoginPage() {
           </div>
           <div className="leading-tight">
             <p className="font-display text-sm font-bold text-[#14181F] dark:text-[#F4F6F8]">
-              Nimo Partner
+              NimohDollar Partner
             </p>
             <p className="text-[11px] font-medium text-[#0B6E4F] dark:text-[#10B981]">
               Partner Home
@@ -180,7 +180,7 @@ export default function AgentLoginPage() {
 
               <div className="space-y-2.5">
                 <h1 className="font-display text-3xl font-bold leading-tight tracking-tight">
-                  Nimo Partner
+                  NimohDollar Partner
                 </h1>
                 <p className="text-sm text-emerald-50/90 leading-relaxed">
                   Your simple workspace to send data, run your shop, and earn money.
@@ -211,7 +211,7 @@ export default function AgentLoginPage() {
               </h2>
               <p className="text-xs sm:text-sm text-[#5A6270] dark:text-[#98A2B3]">
                 {step === "credentials"
-                  ? "Log in to open your Nimo Partner account"
+                  ? "Log in to open your NimohDollar Partner account"
                   : step === "phone-otp"
                   ? `Check SMS on ${phoneOtpNumber} for your 6-digit code`
                   : `Check ${otpEmail} for your 6-digit code`}

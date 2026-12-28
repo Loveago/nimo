@@ -18,9 +18,9 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Nimo",
+  title: "Privacy Policy — NimohDollar",
   description:
-    "How Nimo keeps your personal information safe under Ghana's Data Protection Act (Act 843).",
+    "How NimohDollar keeps your personal information safe under Ghana's Data Protection Act (Act 843).",
 };
 
 export default async function PrivacyPolicyPage() {
@@ -32,7 +32,7 @@ export default async function PrivacyPolicyPage() {
       title="Privacy Policy"
       badge="Privacy"
       lastUpdated="Last Updated: 1st October, 2026"
-      description="Nimo keeps your personal information safe and follows Ghana's Data Protection Act, 2012 (Act 843)."
+      description="NimohDollar keeps your personal information safe and follows Ghana's Data Protection Act, 2012 (Act 843)."
       supportEmail={contact.email}
       supportPhone={contact.phone}
       whatsappDigits={contact.whatsappDigits}
@@ -41,7 +41,7 @@ export default async function PrivacyPolicyPage() {
         {/* Preamble */}
         <section className="space-y-3">
           <p className="text-base leading-relaxed">
-            <strong className="text-[#14181F] dark:text-[#F4F6F8]">Nimo</strong> (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) cares about your privacy. This page explains what information we collect and how we protect it under the <strong className="text-[#14181F] dark:text-[#F4F6F8]">Data Protection Act, 2012 (Act 843) of Ghana</strong>.
+            <strong className="text-[#14181F] dark:text-[#F4F6F8]">NimohDollar</strong> (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) cares about your privacy. This page explains what information we collect and how we protect it under the <strong className="text-[#14181F] dark:text-[#F4F6F8]">Data Protection Act, 2012 (Act 843) of Ghana</strong>.
           </p>
         </section>
 
@@ -131,7 +131,7 @@ export default async function PrivacyPolicyPage() {
                 <strong className="text-[#14181F] dark:text-[#F4F6F8]">Mobile Networks (MTN, Telecel, AT):</strong> We share the recipient phone number and plan size so the network can send the data.
               </li>
               <li>
-                <strong className="text-[#14181F] dark:text-[#F4F6F8]">Paystack:</strong> Card and Mobile Money payments are handled safely by Paystack. Nimo never stores your PINs or card details.
+                <strong className="text-[#14181F] dark:text-[#F4F6F8]">Paystack:</strong> Card and Mobile Money payments are handled safely by Paystack. NimohDollar never stores your PINs or card details.
               </li>
               <li>
                 <strong className="text-[#14181F] dark:text-[#F4F6F8]">Legal Requests:</strong> Only when required by Ghanaian law or a court order.
@@ -153,7 +153,7 @@ export default async function PrivacyPolicyPage() {
           <div className="pl-12 space-y-3 text-sm sm:text-base leading-relaxed">
             <ul className="list-disc pl-5 space-y-2 text-[#5A6270] dark:text-[#98A2B3]">
               <li>
-                All pages on Nimo use <strong className="text-[#14181F] dark:text-[#F4F6F8]">HTTPS encryption</strong> to protect your information.
+                All pages on NimohDollar use <strong className="text-[#14181F] dark:text-[#F4F6F8]">HTTPS encryption</strong> to protect your information.
               </li>
               <li>
                 Only authorized team members can access system records when needed for support.
@@ -208,7 +208,7 @@ export default async function PrivacyPolicyPage() {
               <div className="rounded-2xl border border-[#E6E1D8] bg-[#FAF9F6] p-4 dark:border-[#2A3441] dark:bg-[#1D2530] space-y-1">
                 <span className="text-xs font-semibold text-[#5A6270] dark:text-[#98A2B3]">Platform</span>
                 <p className="font-bold text-[#14181F] dark:text-[#F4F6F8] text-sm">
-                  Nimo
+                  NimohDollar
                 </p>
                 <p className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">Republic of Ghana</p>
               </div>

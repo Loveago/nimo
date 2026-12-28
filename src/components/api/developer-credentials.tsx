@@ -163,7 +163,7 @@ export function DeveloperCredentials({
             </div>
             <p className="text-base font-bold text-[#14181F] dark:text-[#FAF9F6]">No API credentials generated yet</p>
             <p className="text-xs text-[#5A6270] dark:text-[#98A2B3] max-w-sm mx-auto">
-              Create your first credential to authorize REST requests against the Nimo gateway.
+              Create your first credential to authorize REST requests against the NimohDollar gateway.
             </p>
             <button
               onClick={() => setShowCreateModal(true)}

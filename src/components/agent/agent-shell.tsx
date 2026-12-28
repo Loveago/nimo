@@ -110,7 +110,7 @@ export function AgentShell({
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#14181F] dark:bg-[#0D1117] dark:text-[#F4F6F8] flex flex-col">
-      {/* Top Nimo Partner Header */}
+      {/* Top NimohDollar Partner Header */}
       <header className="sticky top-0 z-40 border-b border-[#E6E1D8] bg-white/95 backdrop-blur-md dark:border-[#2A3441] dark:bg-[#151B23]/95">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-4">
@@ -132,7 +132,7 @@ export function AgentShell({
                 <div className="leading-tight">
                   <div className="flex items-center gap-1.5">
                     <span className="font-display text-base font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8]">
-                      Nimo Partner
+                      NimohDollar Partner
                     </span>
                     <span className="hidden sm:inline-flex items-center rounded-full bg-[#0B6E4F]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0B6E4F] dark:bg-[#10B981]/20 dark:text-[#10B981]">
                       Agent
@@ -205,7 +205,7 @@ export function AgentShell({
 
           {/* Partner Pill Navigation Bar (Desktop) */}
           <nav
-            aria-label="Nimo Partner navigation"
+            aria-label="NimohDollar Partner navigation"
             className="hidden lg:flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 pt-0.5"
           >
             {NAV_ITEMS.map((item) => {
@@ -246,7 +246,7 @@ export function AgentShell({
                 </div>
                 <div className="leading-tight">
                   <p className="font-display text-sm font-bold text-[#14181F] dark:text-[#F4F6F8]">
-                    Nimo Partner
+                    NimohDollar Partner
                   </p>
                   <p className="text-[10px] font-medium text-[#5A6270] dark:text-[#98A2B3]">
                     Partner Home
@@ -344,7 +344,7 @@ export function AgentShell({
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-[#0B6E4F] dark:text-[#10B981]">
-              Nimo Partner
+              NimohDollar Partner
             </span>
             <span>·</span>
             <span>Simple Data &amp; Airtime</span>

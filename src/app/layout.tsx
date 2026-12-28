@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Nimo — Fast & Simple Data Bundles",
+  title: "NimohDollar — Fast & Simple Data Bundles",
   description:
     "Buy and sell affordable MTN, Telecel, and AirtelTigo data bundles in Ghana. Simple, fast, and reliable.",
   icons: {

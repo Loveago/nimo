@@ -393,7 +393,7 @@ export function GuestBuyNow({ packages, feePercent = 0, networkAvailability }: G
               Want lower prices or your own data shop?
             </h3>
             <p className="text-xs sm:text-sm text-[#5A6270] dark:text-[#98A2B3] max-w-xl">
-              Open a free Nimo account or sign up for an Agent account to get cheaper reseller prices, bulk sending, and your own shop link.
+              Open a free NimohDollar account or sign up for an Agent account to get cheaper reseller prices, bulk sending, and your own shop link.
             </p>
           </div>
 

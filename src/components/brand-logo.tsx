@@ -14,7 +14,7 @@ export interface BrandProps {
 }
 
 /**
- * Nimo Geometric Crest
+ * NimohDollar Geometric Crest
  * Rounded emerald emblem with clean N-pulse path and warm amber spark dot.
  */
 export function BrandMark({
@@ -66,7 +66,7 @@ export function BrandMark({
         className
       )}
       style={{ width: px, height: px, maxWidth: "100%" }}
-      aria-label="Nimo"
+      aria-label="NimohDollar"
     >
       <svg
         viewBox="0 0 100 100"
@@ -98,7 +98,7 @@ export function BrandMark({
 }
 
 /**
- * Full Horizontal Brand Logo (Nimo Crest + "Nimo" + "Fast & Simple Data")
+ * Full Horizontal Brand Logo (NimohDollar Crest + "NimohDollar" + "Fast & Simple Data")
  */
 export function BrandLogo({
   className,
@@ -162,10 +162,10 @@ export function BrandLogo({
       <div className="flex flex-col justify-center min-w-0">
         <div className="flex items-center leading-none">
           <span className={cn("font-display font-extrabold tracking-tight", primaryWordClass, textSize)}>
-            Ni
+            Nimoh
           </span>
           <span className={cn("font-display font-extrabold tracking-tight", accentWordClass, textSize)}>
-            mo
+            Dollar
           </span>
         </div>
         {showTagline && (

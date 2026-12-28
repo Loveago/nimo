@@ -222,7 +222,7 @@ export async function GET(request: NextRequest) {
 
       const filename = `admin-users-${dateStamp}`;
       if (format === "csv") return exportResponse(toCsv(rows, activeCols), "csv", filename);
-      if (format === "pdf") return exportResponse(await toPdf("Nimo — Users", rows, activeCols), "pdf", filename);
+      if (format === "pdf") return exportResponse(await toPdf("NimohDollar — Users", rows, activeCols), "pdf", filename);
 
       const roleMap: Record<string, { count: number; gb: number; amount: number }> = {};
       const statusMap: Record<string, { count: number; gb: number; amount: number }> = {};
@@ -326,7 +326,7 @@ export async function GET(request: NextRequest) {
 
       const filename = `admin-transactions-${dateStamp}`;
       if (format === "csv") return exportResponse(toCsv(rows, activeCols), "csv", filename);
-      if (format === "pdf") return exportResponse(await toPdf("Nimo — Money History", rows, activeCols), "pdf", filename);
+      if (format === "pdf") return exportResponse(await toPdf("NimohDollar — Money History", rows, activeCols), "pdf", filename);
 
       const typeMap: Record<string, { count: number; gb: number; amount: number }> = {};
       const statusMap: Record<string, { count: number; gb: number; amount: number }> = {};
@@ -448,7 +448,7 @@ export async function GET(request: NextRequest) {
 
       const filename = `admin-storefront-payouts-${dateStamp}`;
       if (format === "csv") return exportResponse(toCsv(rows, activeCols), "csv", filename);
-      if (format === "pdf") return exportResponse(await toPdf("Nimo — Shop Payouts", rows, activeCols), "pdf", filename);
+      if (format === "pdf") return exportResponse(await toPdf("NimohDollar — Shop Payouts", rows, activeCols), "pdf", filename);
 
       const netMap: Record<string, { count: number; gb: number; amount: number }> = {};
       const statusMap: Record<string, { count: number; gb: number; amount: number }> = {};
@@ -579,7 +579,7 @@ export async function GET(request: NextRequest) {
       const activeCols = pickColumns(PRICING_COLUMNS, rawColumns);
       const filename = `admin-pricing-profiles-${dateStamp}`;
       if (format === "csv") return exportResponse(toCsv(flatRows, activeCols), "csv", filename);
-      if (format === "pdf") return exportResponse(await toPdf("Nimo — Price Groups", flatRows, activeCols), "pdf", filename);
+      if (format === "pdf") return exportResponse(await toPdf("NimohDollar — Price Groups", flatRows, activeCols), "pdf", filename);
 
       const typeMap: Record<string, { count: number; gb: number; amount: number }> = {};
       for (const r of flatRows) {
@@ -697,7 +697,7 @@ export async function GET(request: NextRequest) {
 
     const filename = `admin-orders-${dateStamp}`;
     if (format === "csv") return exportResponse(toCsv(rows, activeCols), "csv", filename);
-    if (format === "pdf") return exportResponse(await toPdf("Nimo — Orders", rows, activeCols), "pdf", filename);
+    if (format === "pdf") return exportResponse(await toPdf("NimohDollar — Orders", rows, activeCols), "pdf", filename);
 
     const netMap: Record<string, { count: number; gb: number; amount: number }> = {};
     const statusMap: Record<string, { count: number; gb: number; amount: number }> = {};

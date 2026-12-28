@@ -205,7 +205,7 @@ export function LegalPageShell({
   badge,
   lastUpdated,
   description,
-  supportEmail = "support@nimodollar.net",
+  supportEmail = "support@nimohdollar.net",
   supportPhone = "",
   whatsappDigits = null,
   children,
@@ -350,7 +350,7 @@ export function LegalPageShell({
         <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="font-semibold text-[#14181F] dark:text-[#F4F6F8]">
-              Nimo © 2026
+              NimohDollar © 2026
             </span>
           </div>
 
