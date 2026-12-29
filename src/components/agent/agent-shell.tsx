@@ -36,8 +36,8 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/agent", icon: LayoutDashboard, matchExact: true },
-  { label: "Send to Many", href: "/dashboard/send", icon: SendHorizontal },
   { label: "Buy Now", href: "/dashboard/buy-now", icon: ShoppingCart },
+  { label: "Send to Many", href: "/dashboard/send", icon: SendHorizontal },
   { label: "Orders", href: "/dashboard/orders", icon: Package },
   { label: "Issues", href: "/dashboard/not-received", icon: AlertCircle },
   { label: "My Money", href: "/dashboard/billing", icon: Wallet },
@@ -76,9 +76,13 @@ export function AgentShell({
     setDrawerOpen(false);
   }, [pathname]);
 
-  // Public auth & recruitment routes (including subdomain-rewritten /:code URLs
-  // where usePathname() returns "/:code") render cleanly without the dashboard shell.
-  const isAuthOrRecruitmentRoute = !user || pathname !== "/agent";
+  // Public auth & recruitment routes (including subdomain-rewritten /:code URLs)
+  // render cleanly without the dashboard shell; /agent and /dashboard/* stay inside AgentShell.
+  const isAuthOrRecruitmentRoute =
+    !user ||
+    pathname === "/agent/login" ||
+    pathname === "/agent/register" ||
+    (pathname !== "/agent" && !pathname.startsWith("/dashboard"));
 
   if (isAuthOrRecruitmentRoute) {
     return <>{children}</>;
@@ -345,8 +349,8 @@ export function AgentShell({
         <div className="grid grid-cols-5 h-16">
           {[
             { label: "Home", href: "/agent", icon: LayoutDashboard, matchExact: true },
-            { label: "Bulk", href: "/dashboard/send", icon: SendHorizontal },
             { label: "Buy", href: "/dashboard/buy-now", icon: ShoppingCart },
+            { label: "Bulk", href: "/dashboard/send", icon: SendHorizontal },
             { label: "Orders", href: "/dashboard/orders", icon: Package },
             { label: "Subagent", href: "/dashboard/affiliate", icon: Users },
           ].map((item) => {
