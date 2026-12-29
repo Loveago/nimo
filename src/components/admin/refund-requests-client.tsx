@@ -397,7 +397,7 @@ export function RefundRequestsClient() {
                         />
                       )}
                     </td>
-                    <td className="px-3 py-3 font-mono font-bold whitespace-nowrap text-indigo-600 dark:text-indigo-400 hover:underline">
+                    <td className="px-3 py-3 font-mono font-bold whitespace-nowrap text-[#0B6E4F] dark:text-[#10B981] hover:underline">
                       {orderCode(r.orderId)}
                     </td>
                     <td className="px-3 py-3">

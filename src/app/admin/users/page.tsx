@@ -312,13 +312,13 @@ export default function AdminUsersPage() {
           <div className="flex flex-wrap items-center gap-2">
             <AdminExportExcelButton type="users" />
             <Button
-              className="bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5] text-white font-bold cursor-pointer"
+              className="bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#0D1117] font-bold cursor-pointer"
               onClick={() => {
                 setEditing(null);
                 setDialogOpen(true);
               }}
             >
-              <Users className="h-4 w-4 text-slate-950" /> Add User
+              <Users className="h-4 w-4" /> Add User
             </Button>
           </div>
         }
@@ -335,8 +335,8 @@ export default function AdminUsersPage() {
           }}
           className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             !status && !balance
-              ? "bg-[#4F46E5] dark:bg-[#6366F1] text-white font-bold"
-              : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] font-bold"
+              : "bg-[#F2EFE9] text-[#5A6270] hover:bg-[#E6E1D8] dark:bg-[#1D2530] dark:text-[#98A2B3] dark:hover:bg-[#2A3441]"
           }`}
         >
           All Users
@@ -376,12 +376,12 @@ export default function AdminUsersPage() {
           }}
           className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             balance === "zero"
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "bg-indigo-50 text-indigo-800 border border-indigo-200/80 hover:bg-indigo-100 dark:bg-indigo-950/30 dark:text-indigo-400 dark:border-indigo-800/40"
+              ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] shadow-sm"
+              : "bg-emerald-50 text-[#0B6E4F] border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-950/30 dark:text-[#10B981] dark:border-emerald-800/40"
           }`}
         >
           Zero Balance (GHS 0.00)
-          <span className="rounded-full bg-indigo-600/20 dark:bg-indigo-400/20 px-1.5 py-0.2 text-[10px] font-bold">
+          <span className="rounded-full bg-[#0B6E4F]/15 dark:bg-[#10B981]/20 px-1.5 py-0.2 text-[10px] font-bold">
             {counts.zeroBalance}
           </span>
         </button>
@@ -657,12 +657,12 @@ export default function AdminUsersPage() {
 
           <div className="flex flex-wrap items-center gap-1.5">
             {/* Bulk Pricing Profile Change */}
-            <div className="flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-2 py-1 dark:border-indigo-500/30 dark:bg-indigo-500/10">
+            <div className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-2 py-1 dark:border-emerald-500/30 dark:bg-emerald-500/10">
               <Select
                 value={bulkProfileId}
                 onChange={(e) => setBulkProfileId(e.target.value)}
                 disabled={bulkProcessing}
-                className="h-7 w-40 text-xs bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-500/30"
+                className="h-7 w-40 text-xs bg-white dark:bg-[#151B23] border-[#E6E1D8] dark:border-[#2A3441]"
               >
                 <option value="">Select Profile…</option>
                 <option value="__DEFAULT__">Default / None</option>
@@ -676,7 +676,7 @@ export default function AdminUsersPage() {
                 size="sm"
                 onClick={handleBulkSetProfile}
                 disabled={bulkProcessing || !bulkProfileId}
-                className="h-7 px-2.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50"
+                className="h-7 px-2.5 text-xs font-semibold bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#0D1117] disabled:opacity-50"
               >
                 {bulkProcessing ? "Applying…" : "Apply Profile"}
               </Button>

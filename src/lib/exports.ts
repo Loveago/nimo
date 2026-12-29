@@ -41,7 +41,7 @@ export async function toXlsx(
   options?: ToXlsxOptions
 ): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Toppify";
+  wb.creator = "NimohDollar";
   wb.created = new Date();
 
   // 1. Optional Executive Summary worksheet
@@ -51,7 +51,7 @@ export async function toXlsx(
     });
     sws.columns = [{ width: 28 }, { width: 20 }, { width: 20 }, { width: 22 }];
 
-    const titleRow = sws.addRow(["Toppify Orders Export Summary"]);
+    const titleRow = sws.addRow(["NimohDollar Orders Export Summary"]);
     titleRow.font = { bold: true, size: 16, color: { argb: "FF0F172A" } };
     sws.addRow([`Generated: ${new Date().toLocaleString("en-US")}`]);
     sws.addRow([]);

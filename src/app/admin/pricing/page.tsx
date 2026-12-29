@@ -232,13 +232,13 @@ export default function AdminPricingPage() {
               <RefreshCw className="h-4 w-4 mr-1" /> Refresh
             </Button>
             <Button
-              className="bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5] text-white font-bold cursor-pointer"
+              className="bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#0D1117] font-bold cursor-pointer"
               onClick={() => {
                 setEditingProfile(null);
                 setProfileDialogOpen(true);
               }}
             >
-              <Plus className="h-4 w-4 mr-1 text-slate-950" /> New Pricing Profile
+              <Plus className="h-4 w-4 mr-1" /> New Pricing Profile
             </Button>
           </div>
         }

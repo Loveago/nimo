@@ -91,7 +91,7 @@ const DATASET_CONFIGS: Record<AdminExportType, DatasetConfig> = {
       { key: "MTN", label: "MTN", dotColor: "bg-amber-400" },
       { key: "TELECEL", label: "Telecel", dotColor: "bg-red-500" },
       { key: "AIRTELTIGO", label: "AT iShare", dotColor: "bg-blue-500" },
-      { key: "AIRTELTIGO_BIGTIME", label: "AT Big Time", dotColor: "bg-indigo-500" },
+      { key: "AIRTELTIGO_BIGTIME", label: "AT Big Time", dotColor: "bg-sky-500" },
     ],
     statusLabel: "Order Status",
     statuses: ORDER_STATUSES.map((key) => ({
@@ -558,24 +558,24 @@ export function AdminExportModal({
       <div
         role="dialog"
         aria-modal="true"
-        className="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-200/90 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0d1526]"
+        className="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col rounded-2xl border border-[#E6E1D8] bg-[#FFFFFF] shadow-xl dark:border-[#2A3441] dark:bg-[#151B23]"
       >
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-white/5">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E6E1D8] px-5 py-4 dark:border-[#2A3441]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6E4F]/10 text-[#0B6E4F] dark:bg-[#10B981]/15 dark:text-[#10B981]">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-[#14181F] dark:text-[#F4F6F8]">
                   {cfg.title}
                 </h2>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
+                <span className="rounded-full bg-[#0B6E4F]/10 px-2 py-0.5 text-[11px] font-semibold text-[#0B6E4F] dark:bg-[#10B981]/15 dark:text-[#10B981]">
                   Filter &amp; Customize
                 </span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[#5A6270] dark:text-[#98A2B3]">
                 {cfg.subtitle}
               </p>
             </div>
@@ -583,7 +583,7 @@ export function AdminExportModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/5 dark:hover:text-slate-200 cursor-pointer"
+            className="rounded-xl p-1.5 text-[#5A6270] hover:bg-[#F2EFE9] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:bg-[#1D2530] dark:hover:text-[#F4F6F8] cursor-pointer"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
@@ -596,11 +596,11 @@ export function AdminExportModal({
           {cfg.showDateFilter && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <Calendar className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
+                  <Calendar className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
                   <span>Date &amp; Time Filter</span>
                 </div>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
                   Time accurate to the minute
                 </span>
               </div>
@@ -621,10 +621,10 @@ export function AdminExportModal({
                     type="button"
                     onClick={() => applyPreset(p.key as PresetMode)}
                     className={cn(
-                      "rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer",
+                      "rounded-xl px-2.5 py-1 text-xs font-medium transition cursor-pointer",
                       preset === p.key
-                        ? "bg-indigo-600 font-semibold text-white shadow-xs"
-                        : "border border-slate-200 bg-slate-50/80 text-slate-700 hover:border-indigo-300 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
+                        ? "bg-[#0B6E4F] dark:bg-[#10B981] font-semibold text-white dark:text-[#0D1117]"
+                        : "border border-[#E6E1D8] bg-[#F2EFE9]/60 text-[#14181F] hover:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#1D2530] dark:text-[#F4F6F8] dark:hover:border-[#10B981]"
                     )}
                   >
                     {p.label}
@@ -633,10 +633,10 @@ export function AdminExportModal({
               </div>
 
               {preset !== "all" && (
-                <div className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-3.5 dark:border-white/10 dark:bg-white/[0.02] space-y-2.5">
+                <div className="rounded-xl border border-[#E6E1D8] bg-[#FAF9F6] p-3.5 dark:border-[#2A3441] dark:bg-[#1D2530]/60 space-y-2.5">
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <label className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">
                         From (Start)
                       </label>
                       <div className="grid grid-cols-5 gap-2">
@@ -644,18 +644,18 @@ export function AdminExportModal({
                           type="date"
                           value={startDate}
                           onChange={(e) => { setPreset("custom"); setStartDate(e.target.value); }}
-                          className="col-span-3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                          className="col-span-3 rounded-xl border border-[#E6E1D8] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                         />
                         <input
                           type="time"
                           value={startTime}
                           onChange={(e) => { setPreset("custom"); setStartTime(e.target.value); }}
-                          className="col-span-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                          className="col-span-2 rounded-xl border border-[#E6E1D8] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                         />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      <label className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">
                         To (End)
                       </label>
                       <div className="grid grid-cols-5 gap-2">
@@ -663,19 +663,19 @@ export function AdminExportModal({
                           type="date"
                           value={endDate}
                           onChange={(e) => { setPreset("custom"); setEndDate(e.target.value); }}
-                          className="col-span-3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                          className="col-span-3 rounded-xl border border-[#E6E1D8] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                         />
                         <input
                           type="time"
                           value={endTime}
                           onChange={(e) => { setPreset("custom"); setEndTime(e.target.value); }}
-                          className="col-span-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                          className="col-span-2 rounded-xl border border-[#E6E1D8] bg-white px-2 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                         />
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-200/60 pt-2 dark:border-white/5">
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500 mr-1">
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E6E1D8] pt-2 dark:border-[#2A3441]">
+                    <span className="flex items-center gap-1 text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] mr-1">
                       <Clock className="h-3 w-3" /> Quick Time:
                     </span>
                     {[
@@ -688,7 +688,7 @@ export function AdminExportModal({
                         key={qt.label}
                         type="button"
                         onClick={() => { setPreset("custom"); setStartTime(qt.start); setEndTime(qt.end); }}
-                        className="rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-[11px] text-slate-600 hover:border-indigo-300 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 cursor-pointer"
+                        className="rounded-lg border border-[#E6E1D8] bg-white px-2 py-0.5 text-[11px] text-[#5A6270] hover:border-[#0B6E4F] hover:text-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#151B23] dark:text-[#98A2B3] dark:hover:border-[#10B981] dark:hover:text-[#10B981] cursor-pointer"
                       >
                         {qt.label}
                       </button>
@@ -702,7 +702,7 @@ export function AdminExportModal({
           {/* Networks (orders & withdrawals) */}
           {cfg.networks && (
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
                 {cfg.networkLabel}
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -710,10 +710,10 @@ export function AdminExportModal({
                   type="button"
                   onClick={() => setSelectedNetworks([])}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+                    "rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                     selectedNetworks.length === 0
-                      ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                      : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                      ? "bg-[#14181F] text-white dark:bg-[#F4F6F8] dark:text-[#0D1117]"
+                      : "border border-[#E6E1D8] bg-white text-[#5A6270] dark:border-[#2A3441] dark:bg-transparent dark:text-[#98A2B3]"
                   )}
                 >
                   All
@@ -726,15 +726,15 @@ export function AdminExportModal({
                       type="button"
                       onClick={() => toggleItem(setSelectedNetworks, n.key)}
                       className={cn(
-                        "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
+                        "flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
                         active
-                          ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold dark:border-indigo-500 dark:bg-indigo-950/50 dark:text-indigo-300"
-                          : "border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                          ? "border-[#0B6E4F] bg-[#0B6E4F]/10 text-[#0B6E4F] font-semibold dark:border-[#10B981] dark:bg-[#10B981]/15 dark:text-[#10B981]"
+                          : "border-[#E6E1D8] bg-white text-[#14181F] dark:border-[#2A3441] dark:bg-transparent dark:text-[#F4F6F8]"
                       )}
                     >
                       {n.dotColor && <span className={cn("h-2 w-2 rounded-full", n.dotColor)} />}
                       <span>{n.label}</span>
-                      {active && <Check className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />}
+                      {active && <Check className="h-3 w-3 text-[#0B6E4F] dark:text-[#10B981]" />}
                     </button>
                   );
                 })}
@@ -745,7 +745,7 @@ export function AdminExportModal({
           {/* Roles / Profile Types (users & pricing) */}
           {cfg.roles && (
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
                 {cfg.roleLabel}
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -753,10 +753,10 @@ export function AdminExportModal({
                   type="button"
                   onClick={() => setSelectedRoles([])}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+                    "rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                     selectedRoles.length === 0
-                      ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                      : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                      ? "bg-[#14181F] text-white dark:bg-[#F4F6F8] dark:text-[#0D1117]"
+                      : "border border-[#E6E1D8] bg-white text-[#5A6270] dark:border-[#2A3441] dark:bg-transparent dark:text-[#98A2B3]"
                   )}
                 >
                   All
@@ -769,14 +769,14 @@ export function AdminExportModal({
                       type="button"
                       onClick={() => toggleItem(setSelectedRoles, r.key)}
                       className={cn(
-                        "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
+                        "flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
                         active
-                          ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold dark:border-indigo-500 dark:bg-indigo-950/50 dark:text-indigo-300"
-                          : "border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                          ? "border-[#0B6E4F] bg-[#0B6E4F]/10 text-[#0B6E4F] font-semibold dark:border-[#10B981] dark:bg-[#10B981]/15 dark:text-[#10B981]"
+                          : "border-[#E6E1D8] bg-white text-[#14181F] dark:border-[#2A3441] dark:bg-transparent dark:text-[#F4F6F8]"
                       )}
                     >
                       <span>{r.label}</span>
-                      {active && <Check className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />}
+                      {active && <Check className="h-3 w-3 text-[#0B6E4F] dark:text-[#10B981]" />}
                     </button>
                   );
                 })}
@@ -787,7 +787,7 @@ export function AdminExportModal({
           {/* Transaction Types (transactions) */}
           {cfg.txTypes && (
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
                 Transaction Type
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -795,10 +795,10 @@ export function AdminExportModal({
                   type="button"
                   onClick={() => setSelectedTxTypes([])}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+                    "rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                     selectedTxTypes.length === 0
-                      ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                      : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                      ? "bg-[#14181F] text-white dark:bg-[#F4F6F8] dark:text-[#0D1117]"
+                      : "border border-[#E6E1D8] bg-white text-[#5A6270] dark:border-[#2A3441] dark:bg-transparent dark:text-[#98A2B3]"
                   )}
                 >
                   All Types
@@ -811,14 +811,14 @@ export function AdminExportModal({
                       type="button"
                       onClick={() => toggleItem(setSelectedTxTypes, t.key)}
                       className={cn(
-                        "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
+                        "flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
                         active
-                          ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold dark:border-indigo-500 dark:bg-indigo-950/50 dark:text-indigo-300"
-                          : "border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                          ? "border-[#0B6E4F] bg-[#0B6E4F]/10 text-[#0B6E4F] font-semibold dark:border-[#10B981] dark:bg-[#10B981]/15 dark:text-[#10B981]"
+                          : "border-[#E6E1D8] bg-white text-[#14181F] dark:border-[#2A3441] dark:bg-transparent dark:text-[#F4F6F8]"
                       )}
                     >
                       <span>{t.label}</span>
-                      {active && <Check className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />}
+                      {active && <Check className="h-3 w-3 text-[#0B6E4F] dark:text-[#10B981]" />}
                     </button>
                   );
                 })}
@@ -828,7 +828,7 @@ export function AdminExportModal({
 
           {/* Status Filter */}
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
               {cfg.statusLabel}
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -836,10 +836,10 @@ export function AdminExportModal({
                 type="button"
                 onClick={() => setSelectedStatuses([])}
                 className={cn(
-                  "rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
+                  "rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer",
                   selectedStatuses.length === 0
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
-                    : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                    ? "bg-[#14181F] text-white dark:bg-[#F4F6F8] dark:text-[#0D1117]"
+                    : "border border-[#E6E1D8] bg-white text-[#5A6270] dark:border-[#2A3441] dark:bg-transparent dark:text-[#98A2B3]"
                 )}
               >
                 All Statuses
@@ -852,15 +852,15 @@ export function AdminExportModal({
                     type="button"
                     onClick={() => toggleItem(setSelectedStatuses, s.key)}
                     className={cn(
-                      "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
+                      "flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer",
                       active
-                        ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold dark:border-indigo-500 dark:bg-indigo-950/50 dark:text-indigo-300"
-                        : "border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-transparent dark:text-slate-300"
+                        ? "border-[#0B6E4F] bg-[#0B6E4F]/10 text-[#0B6E4F] font-semibold dark:border-[#10B981] dark:bg-[#10B981]/15 dark:text-[#10B981]"
+                        : "border-[#E6E1D8] bg-white text-[#14181F] dark:border-[#2A3441] dark:bg-transparent dark:text-[#F4F6F8]"
                     )}
                   >
                     {s.dotColor && <span className={cn("h-2 w-2 rounded-full", s.dotColor)} />}
                     <span>{s.label}</span>
-                    {active && <Check className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />}
+                    {active && <Check className="h-3 w-3 text-[#0B6E4F] dark:text-[#10B981]" />}
                   </button>
                 );
               })}
@@ -868,38 +868,38 @@ export function AdminExportModal({
           </div>
 
           {/* Additional Filters */}
-          <div className="border-t border-slate-100 pt-3 dark:border-white/5">
+          <div className="border-t border-[#E6E1D8] pt-3 dark:border-[#2A3441]">
             <button
               type="button"
               onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-              className="flex w-full items-center justify-between py-1 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-600 cursor-pointer"
+              className="flex w-full items-center justify-between py-1 text-xs font-bold text-[#14181F] dark:text-[#F4F6F8] hover:text-[#0B6E4F] dark:hover:text-[#10B981] cursor-pointer"
             >
               <span className="flex items-center gap-1.5">
-                <Filter className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                <Filter className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
                 Additional Filters (Search{cfg.showGbFilter ? ", Volume" : ""}, Amount{cfg.sources ? ", Source" : ""})
               </span>
               {showAdvancedFilters ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
 
             {showAdvancedFilters && (
-              <div className="mt-3 space-y-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
+              <div className="mt-3 space-y-3.5 rounded-xl border border-[#E6E1D8] bg-[#FAF9F6] p-3.5 dark:border-[#2A3441] dark:bg-[#1D2530]/60">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Search</label>
+                  <label className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">Search</label>
                   <div className="relative">
-                    <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                    <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#5A6270] dark:text-[#98A2B3]" />
                     <input
                       type="text"
                       placeholder={cfg.searchPlaceholder}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                      className="w-full rounded-xl border border-[#E6E1D8] bg-white pl-8 pr-3 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                     />
                   </div>
                 </div>
 
                 {cfg.sources && (
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Source</label>
+                    <label className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">Source</label>
                     <div className="flex flex-wrap gap-1.5">
                       {cfg.sources.map((src) => (
                         <button
@@ -907,10 +907,10 @@ export function AdminExportModal({
                           type="button"
                           onClick={() => setSource(src.key)}
                           className={cn(
-                            "rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer",
+                            "rounded-xl px-2.5 py-1 text-xs font-medium transition cursor-pointer",
                             source === src.key
-                              ? "bg-slate-800 text-white font-semibold dark:bg-white dark:text-slate-900"
-                              : "border border-slate-200 bg-white text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                              ? "bg-[#14181F] text-white font-semibold dark:bg-[#F4F6F8] dark:text-[#0D1117]"
+                              : "border border-[#E6E1D8] bg-white text-[#5A6270] dark:border-[#2A3441] dark:bg-[#151B23] dark:text-[#98A2B3]"
                           )}
                         >
                           {src.label}
@@ -922,28 +922,28 @@ export function AdminExportModal({
 
                 {cfg.showGbFilter && (
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Bundle Size (GB)</label>
+                    <label className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">Bundle Size (GB)</label>
                     <div className="grid grid-cols-2 gap-2">
                       <input
                         type="number"
                         placeholder="Min GB"
                         value={minGb}
                         onChange={(e) => setMinGb(e.target.value)}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                        className="rounded-xl border border-[#E6E1D8] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                       />
                       <input
                         type="number"
                         placeholder="Max GB"
                         value={maxGb}
                         onChange={(e) => setMaxGb(e.target.value)}
-                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                        className="rounded-xl border border-[#E6E1D8] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                       />
                     </div>
                   </div>
                 )}
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">
                     {cfg.amountLabel || "Amount Range (GHS)"}
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -953,7 +953,7 @@ export function AdminExportModal({
                       placeholder="Min GHS"
                       value={minAmount}
                       onChange={(e) => setMinAmount(e.target.value)}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                      className="rounded-xl border border-[#E6E1D8] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                     />
                     <input
                       type="number"
@@ -961,7 +961,7 @@ export function AdminExportModal({
                       placeholder="Max GHS"
                       value={maxAmount}
                       onChange={(e) => setMaxAmount(e.target.value)}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500 dark:border-white/10 dark:bg-[#090f1d] dark:text-slate-100"
+                      className="rounded-xl border border-[#E6E1D8] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0B6E4F] dark:border-[#2A3441] dark:bg-[#0D1117] dark:text-[#F4F6F8] dark:focus:border-[#10B981]"
                     />
                   </div>
                 </div>
@@ -970,36 +970,36 @@ export function AdminExportModal({
           </div>
 
           {/* Columns */}
-          <div className="border-t border-slate-100 pt-3 dark:border-white/5">
+          <div className="border-t border-[#E6E1D8] pt-3 dark:border-[#2A3441]">
             <button
               type="button"
               onClick={() => setShowColumnsSection(!showColumnsSection)}
-              className="flex w-full items-center justify-between py-1 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-600 cursor-pointer"
+              className="flex w-full items-center justify-between py-1 text-xs font-bold text-[#14181F] dark:text-[#F4F6F8] hover:text-[#0B6E4F] dark:hover:text-[#10B981] cursor-pointer"
             >
               <span className="flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Sparkles className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
                 Customize Spreadsheet Columns ({selectedColumns.length} selected)
               </span>
               {showColumnsSection ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </button>
 
             {showColumnsSection && (
-              <div className="mt-2.5 space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 dark:border-white/10 dark:bg-white/[0.02]">
-                <div className="flex items-center justify-between border-b border-slate-200/60 pb-2 text-xs dark:border-white/5">
-                  <span className="text-slate-500">Pick columns to include:</span>
+              <div className="mt-2.5 space-y-3 rounded-xl border border-[#E6E1D8] bg-[#FAF9F6] p-3.5 dark:border-[#2A3441] dark:bg-[#1D2530]/60">
+                <div className="flex items-center justify-between border-b border-[#E6E1D8] pb-2 text-xs dark:border-[#2A3441]">
+                  <span className="text-[#5A6270] dark:text-[#98A2B3]">Pick columns to include:</span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setSelectedColumns(cfg.columns.map((c) => c.key))}
-                      className="text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400 cursor-pointer"
+                      className="text-xs font-semibold text-[#0B6E4F] hover:underline dark:text-[#10B981] cursor-pointer"
                     >
                       Select All
                     </button>
-                    <span className="text-slate-300 dark:text-slate-600">·</span>
+                    <span className="text-[#E6E1D8] dark:text-[#2A3441]">·</span>
                     <button
                       type="button"
                       onClick={() => setSelectedColumns(cfg.standardColumns)}
-                      className="text-xs font-semibold text-slate-500 hover:underline dark:text-slate-400 cursor-pointer"
+                      className="text-xs font-semibold text-[#5A6270] hover:underline dark:text-[#98A2B3] cursor-pointer"
                     >
                       Standard
                     </button>
@@ -1007,12 +1007,12 @@ export function AdminExportModal({
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {cfg.columns.map((col) => (
-                    <label key={col.key} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                    <label key={col.key} className="flex items-center gap-2 text-xs text-[#14181F] dark:text-[#F4F6F8] cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={selectedColumns.includes(col.key)}
                         onChange={() => toggleItem(setSelectedColumns, col.key)}
-                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-700"
+                        className="rounded border-[#E6E1D8] text-[#0B6E4F] focus:ring-[#0B6E4F] dark:border-[#2A3441] dark:text-[#10B981]"
                       />
                       <span>{col.label}</span>
                     </label>
@@ -1023,16 +1023,16 @@ export function AdminExportModal({
           </div>
 
           {/* Format + Summary toggle */}
-          <div className="flex flex-col gap-3 border-t border-slate-100 pt-3 dark:border-white/5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-[#E6E1D8] pt-3 dark:border-[#2A3441] sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Export Format:</span>
-              <div className="inline-flex rounded-lg border border-slate-200 p-0.5 dark:border-white/10">
+              <span className="text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8]">Export Format:</span>
+              <div className="inline-flex rounded-xl border border-[#E6E1D8] p-0.5 dark:border-[#2A3441]">
                 <button
                   type="button"
                   onClick={() => setFormat("xlsx")}
                   className={cn(
-                    "rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer",
-                    format === "xlsx" ? "bg-emerald-600 text-white" : "text-slate-600 dark:text-slate-400"
+                    "rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer",
+                    format === "xlsx" ? "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117]" : "text-[#5A6270] dark:text-[#98A2B3]"
                   )}
                 >
                   Excel (.xlsx)
@@ -1041,8 +1041,8 @@ export function AdminExportModal({
                   type="button"
                   onClick={() => setFormat("csv")}
                   className={cn(
-                    "rounded-md px-2.5 py-1 text-xs font-semibold transition cursor-pointer",
-                    format === "csv" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-400"
+                    "rounded-lg px-2.5 py-1 text-xs font-semibold transition cursor-pointer",
+                    format === "csv" ? "bg-[#14181F] text-white dark:bg-[#F4F6F8] dark:text-[#0D1117]" : "text-[#5A6270] dark:text-[#98A2B3]"
                   )}
                 >
                   CSV (.csv)
@@ -1050,12 +1050,12 @@ export function AdminExportModal({
               </div>
             </div>
             {format === "xlsx" && (
-              <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <label className="flex items-center gap-2 text-xs text-[#14181F] dark:text-[#F4F6F8] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={includeSummary}
                   onChange={(e) => setIncludeSummary(e.target.checked)}
-                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                  className="rounded border-[#E6E1D8] text-[#0B6E4F] focus:ring-[#0B6E4F] dark:border-[#2A3441] dark:text-[#10B981]"
                 />
                 <span>Include Summary Overview Tab</span>
               </label>
@@ -1063,34 +1063,34 @@ export function AdminExportModal({
           </div>
 
           {/* Live Preview */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-white/10 dark:bg-white/[0.03]">
+          <div className="rounded-xl border border-[#E6E1D8] bg-[#FAF9F6] p-3 dark:border-[#2A3441] dark:bg-[#1D2530]/60">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
-                <Sparkles className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#5A6270] dark:text-[#98A2B3]">
+                <Sparkles className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
                 Live Matching Summary
               </span>
               {previewLoading && (
-                <span className="flex items-center gap-1 text-[11px] text-slate-500">
+                <span className="flex items-center gap-1 text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
                   <Spinner className="h-3 w-3" /> Updating…
                 </span>
               )}
             </div>
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg border border-slate-100 bg-white p-2.5 dark:border-white/5 dark:bg-[#080d19]">
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">Matching Rows</div>
-                <div className="mt-0.5 text-base font-bold text-slate-900 dark:text-white">
+              <div className="rounded-xl border border-[#E6E1D8] bg-white p-2.5 dark:border-[#2A3441] dark:bg-[#0D1117]">
+                <div className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">Matching Rows</div>
+                <div className="mt-0.5 text-base font-bold text-[#14181F] dark:text-[#F4F6F8]">
                   {previewData ? previewData.count.toLocaleString() : "—"}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-100 bg-white p-2.5 dark:border-white/5 dark:bg-[#080d19]">
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">{previewData?.metric2Label || "Summary"}</div>
-                <div className="mt-0.5 text-base font-bold text-indigo-600 dark:text-indigo-400">
+              <div className="rounded-xl border border-[#E6E1D8] bg-white p-2.5 dark:border-[#2A3441] dark:bg-[#0D1117]">
+                <div className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">{previewData?.metric2Label || "Summary"}</div>
+                <div className="mt-0.5 text-base font-bold text-[#0B6E4F] dark:text-[#10B981]">
                   {previewData ? previewData.metric2Value : "—"}
                 </div>
               </div>
-              <div className="rounded-lg border border-slate-100 bg-white p-2.5 dark:border-white/5 dark:bg-[#080d19]">
-                <div className="text-[11px] text-slate-500 dark:text-slate-400">{previewData?.metric3Label || "Breakdown"}</div>
-                <div className="mt-0.5 text-base font-bold text-emerald-600 dark:text-emerald-400">
+              <div className="rounded-xl border border-[#E6E1D8] bg-white p-2.5 dark:border-[#2A3441] dark:bg-[#0D1117]">
+                <div className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">{previewData?.metric3Label || "Breakdown"}</div>
+                <div className="mt-0.5 text-base font-bold text-[#D97706] dark:text-[#F59E0B]">
                   {previewData ? previewData.metric3Value : "—"}
                 </div>
               </div>
@@ -1105,7 +1105,7 @@ export function AdminExportModal({
         </div>
 
         {/* Footer */}
-        <div className="flex shrink-0 items-center justify-between border-t border-slate-100 bg-slate-50/50 px-5 py-3.5 dark:border-white/5 dark:bg-white/[0.02]">
+        <div className="flex shrink-0 items-center justify-between border-t border-[#E6E1D8] bg-[#FAF9F6] px-5 py-3.5 dark:border-[#2A3441] dark:bg-[#1D2530]/60 rounded-b-2xl">
           <button
             type="button"
             onClick={() => {
@@ -1121,7 +1121,7 @@ export function AdminExportModal({
               setMaxAmount("");
               setSearchQuery("");
             }}
-            className="flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+            className="flex items-center gap-1 text-xs font-semibold text-[#5A6270] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset Filters</span>
@@ -1136,7 +1136,7 @@ export function AdminExportModal({
               size="sm"
               onClick={handleExport}
               disabled={exporting || (previewData !== null && previewData.count === 0)}
-              className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs"
+              className="gap-2 bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#0D1117] font-semibold"
             >
               {exporting ? (
                 <>

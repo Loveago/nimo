@@ -46,7 +46,7 @@ interface SignupFeeInfo {
 }
 
 const inputCls =
-  "w-full h-10 rounded-xl bg-slate-50 dark:bg-[#07110E] border border-slate-200 dark:border-emerald-900/70 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/15 dark:focus:ring-emerald-400/20 transition-colors";
+  "w-full h-11 rounded-xl bg-slate-50 dark:bg-[#07110E] border border-slate-200 dark:border-emerald-900/70 pl-9 pr-3 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/15 dark:focus:ring-emerald-400/20 transition-colors";
 
 export function AgentRegisterForm({
   initialRefCode = "",
@@ -581,7 +581,7 @@ export function AgentRegisterForm({
                         value={newPhoneInput}
                         onChange={(e) => setNewPhoneInput(normalizeSignupPhone(e.target.value))}
                         placeholder="0551234567"
-                        className="w-full h-9 rounded-lg border border-slate-200 dark:border-emerald-900/70 bg-white dark:bg-[#0B1714] px-3 text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[#059669]"
+                        className="w-full h-10 rounded-lg border border-slate-200 dark:border-emerald-900/70 bg-white dark:bg-[#0B1714] px-3 text-base sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[#059669]"
                       />
                       <div className="flex items-center gap-2">
                         <button
@@ -896,7 +896,7 @@ export function AgentRegisterForm({
                           required
                           readOnly={isRefLocked}
                           placeholder="e.g. AGENT-123"
-                          className={`${inputCls} uppercase tracking-wider font-mono text-xs ${
+                          className={`${inputCls} uppercase tracking-wider font-mono text-base sm:text-xs ${
                             isRefLocked
                               ? "bg-emerald-50/60 border-emerald-200 text-emerald-900 dark:bg-emerald-950/50 dark:border-emerald-800/80 dark:text-emerald-200 cursor-not-allowed pr-9"
                               : ""

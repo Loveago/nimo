@@ -238,7 +238,7 @@ export default function AgentLoginPage() {
                       type="text"
                       autoComplete="username"
                       placeholder="you@example.com, kwame_99, or 0240000000"
-                      className="w-full h-11 rounded-xl bg-slate-50 dark:bg-[#07110E] border border-slate-200 dark:border-emerald-900/70 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/15 dark:focus:ring-emerald-400/20 transition-colors"
+                      className="w-full h-11 rounded-xl bg-slate-50 dark:bg-[#07110E] border border-slate-200 dark:border-emerald-900/70 pl-9 pr-3 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/15 dark:focus:ring-emerald-400/20 transition-colors"
                     />
                   </div>
                   {errors.email && (
@@ -266,7 +266,7 @@ export default function AgentLoginPage() {
                       type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
                       placeholder="••••••••••"
-                      className="w-full h-11 rounded-xl bg-slate-50 dark:bg-[#07110E] border border-slate-200 dark:border-emerald-900/70 pl-9 pr-10 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/15 dark:focus:ring-emerald-400/20 transition-colors"
+                      className="w-full h-11 rounded-xl bg-slate-50 dark:bg-[#07110E] border border-slate-200 dark:border-emerald-900/70 pl-9 pr-10 text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-2 focus:ring-emerald-500/15 dark:focus:ring-emerald-400/20 transition-colors"
                     />
                     <button
                       type="button"
