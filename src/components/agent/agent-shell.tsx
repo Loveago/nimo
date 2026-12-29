@@ -123,34 +123,34 @@ export function AgentShell({
                 <Menu className="h-5 w-5" />
               </button>
 
-              <Link href="/agent" className="flex items-center gap-2.5 group shrink-0">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] group-hover:scale-[1.03] transition-transform">
-                  <Sparkles className="h-4.5 w-4.5" />
+              <Link href="/agent" className="flex items-center gap-2 group min-w-0">
+                <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#0D1117] group-hover:scale-[1.03] transition-transform">
+                  <Sparkles className="h-4 w-4" />
                 </div>
-                <div className="leading-tight">
+                <div className="leading-tight min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-display text-base font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8]">
-                      NimohDollar Partner
+                    <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[#14181F] dark:text-[#F4F6F8] truncate">
+                      NimohDollar
                     </span>
                     <span className="hidden sm:inline-flex items-center rounded-full bg-[#0B6E4F]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0B6E4F] dark:bg-[#10B981]/20 dark:text-[#10B981]">
-                      Agent
+                      Partner
                     </span>
                   </div>
-                  <p className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3]">
-                    Partner Home
+                  <p className="text-[10px] sm:text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] truncate">
+                    Partner Hub
                   </p>
                 </div>
               </Link>
             </div>
 
             {/* Right: Balance + User Badge + Theme Toggle + Log Out */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               {user && (
                 <Link
                   href="/dashboard/billing"
-                  className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#E6E1D8] bg-[#F2EFE9] px-3 py-1.5 text-xs font-semibold text-[#14181F] hover:bg-[#E6E1D8] dark:border-[#2A3441] dark:bg-[#1D2530] dark:text-[#F4F6F8] dark:hover:bg-[#2A3441] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E1D8] bg-[#F2EFE9] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-[#14181F] hover:bg-[#E6E1D8] dark:border-[#2A3441] dark:bg-[#1D2530] dark:text-[#F4F6F8] dark:hover:bg-[#2A3441] transition-colors"
                 >
-                  <Wallet className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
+                  <Wallet className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981] shrink-0" />
                   <span className="font-mono tabular-nums">{formatGHS(user.balance)}</span>
                 </Link>
               )}
@@ -333,12 +333,46 @@ export function AgentShell({
       )}
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-3.5 py-4 pb-24 sm:px-6 sm:py-6 lg:px-8 lg:pb-8">
         {children}
       </main>
 
+      {/* Mobile Bottom Navigation */}
+      <nav
+        aria-label="Mobile Partner navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E6E1D8] bg-white/95 backdrop-blur-md dark:border-[#2A3441] dark:bg-[#151B23]/95 lg:hidden pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5 h-16">
+          {[
+            { label: "Home", href: "/agent", icon: LayoutDashboard, matchExact: true },
+            { label: "Bulk", href: "/dashboard/send", icon: SendHorizontal },
+            { label: "Buy", href: "/dashboard/buy-now", icon: ShoppingCart },
+            { label: "Orders", href: "/dashboard/orders", icon: Package },
+            { label: "Subagent", href: "/dashboard/affiliate", icon: Users },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = isNavActive(item);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors",
+                  active
+                    ? "text-[#0B6E4F] dark:text-[#10B981]"
+                    : "text-[#5A6270] dark:text-[#98A2B3]"
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Subtle Partner Footer */}
-      <footer className="border-t border-[#E6E1D8] bg-white/80 py-4 dark:border-[#2A3441] dark:bg-[#151B23]/80">
+      <footer className="hidden lg:block border-t border-[#E6E1D8] bg-white/80 py-4 dark:border-[#2A3441] dark:bg-[#151B23]/80">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-[#0B6E4F] dark:text-[#10B981]">
