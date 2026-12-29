@@ -767,7 +767,7 @@ export function StorefrontPortal({
             )}
 
             <a
-              href="https://verify.topiphy.com"
+              href="https://verify.dollargh.net"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 whitespace-nowrap py-2 px-2.5 sm:px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all text-[#D97706] dark:text-[#F59E0B] font-semibold hover:bg-white/70 dark:hover:bg-[#151B23]"

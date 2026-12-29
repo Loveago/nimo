@@ -90,7 +90,7 @@ export default function AdminSettingsPage() {
   const [showMoolrePubKey, setShowMoolrePubKey] = React.useState(false);
   const [showMoolrePrivKey, setShowMoolrePrivKey] = React.useState(false);
   const [showMoolreWebhookSecret, setShowMoolreWebhookSecret] = React.useState(false);
-  const [siteOrigin, setSiteOrigin] = React.useState("https://topit9.com");
+  const [siteOrigin, setSiteOrigin] = React.useState("https://nimohdollar.net");
   const [showBrevoKey, setShowBrevoKey] = React.useState(false);
 
   React.useEffect(() => {

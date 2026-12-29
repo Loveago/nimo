@@ -40,7 +40,7 @@ async function notifyStorefrontOwner(params: {
       select: { value: true },
     });
     const isSubAgent = Boolean(owner.referredById);
-    const defaultDomain = isSubAgent ? "buydata.topiphy.com" : "topiphy.com";
+    const defaultDomain = isSubAgent ? "buydata.dollargh.net" : "dollargh.net";
     const domain = cleanDomain(domainSetting?.value || defaultDomain, defaultDomain);
     const storeUrl = buildStorefrontUrl(params.slug, domain);
 

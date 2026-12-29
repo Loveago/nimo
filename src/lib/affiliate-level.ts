@@ -1,9 +1,9 @@
 import { prisma } from "@/lib/prisma";
 
-export const AGENT_DOMAIN = "agent.topiphy.com";
-export const SUB_AGENT_STOREFRONT_DOMAIN = "buydata.topiphy.com";
-export const MAIN_STOREFRONT_DOMAIN = "topiphy.com";
-export const MAIN_PLATFORM_DOMAIN = "topit9.com";
+export const AGENT_DOMAIN = "agent.dollargh.net";
+export const SUB_AGENT_STOREFRONT_DOMAIN = "buydata.dollargh.net";
+export const MAIN_STOREFRONT_DOMAIN = "dollargh.net";
+export const MAIN_PLATFORM_DOMAIN = "nimohdollar.net";
 
 export const MAX_AFFILIATE_LEVEL_HOPS = 10;
 
@@ -104,7 +104,7 @@ export async function getAffiliateLevel(userId: string): Promise<AffiliateLevelI
 }
 
 /**
- * Builds the public recruitment URL for an affiliate code on agent.topiphy.com.
+ * Builds the public recruitment URL for an affiliate code on agent.dollargh.net.
  */
 export function buildAffiliateRecruitmentUrl(code: string): string {
   const cleanCode = code.trim().replace(/^\/+|\/+$/g, "");
@@ -113,7 +113,7 @@ export function buildAffiliateRecruitmentUrl(code: string): string {
 
 /**
  * Builds the public storefront URL based on whether the owner is a sub-agent.
- * Sub-agents use buydata.topiphy.com/<slug>; main agents use topiphy.com/<slug>.
+ * Sub-agents use buydata.dollargh.net/<slug>; main agents use dollargh.net/<slug>.
  */
 export function buildStorefrontUrl(slug: string, isSubAgent: boolean): string {
   const cleanSlug = slug.trim().replace(/^\/+|\/+$/g, "");

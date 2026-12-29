@@ -177,7 +177,7 @@ export default function AffiliateDashboardPage() {
   }, []);
 
   const affiliateUrl = overview?.affiliateCode
-    ? `https://agent.topiphy.com/${overview.affiliateCode}`
+    ? `https://agent.dollargh.net/${overview.affiliateCode}`
     : "";
 
   const handleCopyLink = () => {

@@ -150,8 +150,8 @@ export default function AgentOverviewPage() {
   const totalEarned =
     affiliate?.stats?.totalEarned ?? affiliate?.totalEarned ?? 0;
   const affiliateCode = affiliate?.affiliateCode || null;
-  const recruitmentUrl = affiliateCode ? `https://agent.topiphy.com/${affiliateCode}` : null;
-  const storefrontUrl = storefront?.slug ? `https://buydata.topiphy.com/${storefront.slug}` : null;
+  const recruitmentUrl = affiliateCode ? `https://agent.dollargh.net/${affiliateCode}` : null;
+  const storefrontUrl = storefront?.slug ? `https://buydata.dollargh.net/${storefront.slug}` : null;
 
   return (
     <div className="space-y-6">
@@ -401,7 +401,7 @@ export default function AgentOverviewPage() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 dark:border-emerald-800/70 dark:bg-emerald-950/50">
                   <span className="flex-1 truncate font-mono text-[11px] font-semibold text-emerald-900 dark:text-emerald-200">
-                    buydata.topiphy.com/{storefront?.slug}
+                    buydata.dollargh.net/{storefront?.slug}
                   </span>
                   <button
                     type="button"
@@ -456,7 +456,7 @@ export default function AgentOverviewPage() {
             {recruitmentUrl ? (
               <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-emerald-900/70 dark:bg-[#07110E]">
                 <span className="flex-1 truncate font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">
-                  agent.topiphy.com/{affiliateCode}
+                  agent.dollargh.net/{affiliateCode}
                 </span>
                 <button
                   type="button"

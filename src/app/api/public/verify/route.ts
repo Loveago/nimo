@@ -8,7 +8,7 @@ import {
   normalizeGhanaPhoneNumber,
 } from "@/lib/mtn-verification";
 
-const PUBLIC_VERIFY_EMAIL = "public-verify@topiphy.com";
+const PUBLIC_VERIFY_EMAIL = "public-verify@dollargh.net";
 
 const submitSchema = z.object({
   numbers: z.array(z.string()).min(1, "Enter at least one phone number").max(500, "Maximum 500 numbers per submission"),
@@ -21,7 +21,7 @@ async function getOrCreatePublicVerifyUser() {
   });
   if (existing) return existing;
 
-  // Non-loginable dedicated system account for unauthenticated verify.topiphy.com requests
+  // Non-loginable dedicated system account for unauthenticated verify.dollargh.net requests
   const unguessableHash = crypto.randomBytes(32).toString("hex");
   return prisma.user.upsert({
     where: { email: PUBLIC_VERIFY_EMAIL },

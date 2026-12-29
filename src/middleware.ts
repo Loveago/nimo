@@ -19,23 +19,23 @@ import { cleanDomain } from "@/lib/storefront-utils";
 
 const STOREFRONT_DOMAIN = cleanDomain(
   process.env.STOREFRONT_DOMAIN || process.env.NEXT_PUBLIC_STOREFRONT_DOMAIN,
-  "topiphy.com"
+  "dollargh.net"
 );
 const BUYDATA_DOMAIN = cleanDomain(
   process.env.BUYDATA_DOMAIN || process.env.NEXT_PUBLIC_BUYDATA_DOMAIN,
-  "buydata.topiphy.com"
+  "buydata.dollargh.net"
 );
 const AGENT_DOMAIN = cleanDomain(
   process.env.AGENT_DOMAIN || process.env.NEXT_PUBLIC_AGENT_DOMAIN,
-  "agent.topiphy.com"
+  "agent.dollargh.net"
 );
 const VERIFY_DOMAIN = cleanDomain(
   process.env.VERIFY_DOMAIN || process.env.NEXT_PUBLIC_VERIFY_DOMAIN,
-  "verify.topiphy.com"
+  "verify.dollargh.net"
 );
 const MAIN_DOMAIN = cleanDomain(
   process.env.MAIN_DOMAIN || process.env.NEXT_PUBLIC_MAIN_DOMAIN,
-  "topit9.com"
+  "nimohdollar.net"
 );
 
 const LEGAL_PATHS = new Set([
@@ -118,15 +118,15 @@ export async function middleware(request: NextRequest) {
     !isLocalhost &&
     (host === STOREFRONT_DOMAIN ||
       host === BUYDATA_DOMAIN ||
-      host === "topiphy.com" ||
-      host === "buydata.topiphy.com");
+      host === "dollargh.net" ||
+      host === "buydata.dollargh.net");
   const isAgentDomain =
-    !isLocalhost && (host === AGENT_DOMAIN || host === "agent.topiphy.com");
+    !isLocalhost && (host === AGENT_DOMAIN || host === "agent.dollargh.net");
   const isVerifyDomain =
-    !isLocalhost && (host === VERIFY_DOMAIN || host === "verify.topiphy.com");
+    !isLocalhost && (host === VERIFY_DOMAIN || host === "verify.dollargh.net");
 
   // ---------------------------------------------------------------------------
-  // 0. PUBLIC VERIFICATION REQUEST PORTAL (verify.topiphy.com)
+  // 0. PUBLIC VERIFICATION REQUEST PORTAL (verify.dollargh.net)
   // ---------------------------------------------------------------------------
   if (isVerifyDomain) {
     if (
@@ -146,7 +146,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // ---------------------------------------------------------------------------
-  // 1. STOREFRONT DOMAIN ROUTING (topiphy.com / buydata.topiphy.com)
+  // 1. STOREFRONT DOMAIN ROUTING (dollargh.net / buydata.dollargh.net)
   // ---------------------------------------------------------------------------
   if (isStorefrontDomain) {
     // Prevent access to management dashboard & admin panel on the storefront domain
@@ -221,7 +221,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // ---------------------------------------------------------------------------
-  // 2. SUB-AGENT PORTAL & RECRUITMENT ROUTING (agent.topiphy.com)
+  // 2. SUB-AGENT PORTAL & RECRUITMENT ROUTING (agent.dollargh.net)
   // ---------------------------------------------------------------------------
   if (isAgentDomain) {
     // Allow API endpoints, internal assets, static files, and legal pages directly
@@ -234,7 +234,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
-    // Block admin, API management, and API docs on agent.topiphy.com
+    // Block admin, API management, and API docs on agent.dollargh.net
     if (
       pathname === "/admin" ||
       pathname.startsWith("/admin/") ||
@@ -294,7 +294,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.next();
     }
 
-    // Allow only approved /dashboard/* sections on agent.topiphy.com
+    // Allow only approved /dashboard/* sections on agent.dollargh.net
     if (pathname === "/dashboard" || pathname === "/dashboard/") {
       const url = request.nextUrl.clone();
       url.pathname = "/agent";
@@ -332,7 +332,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // ---------------------------------------------------------------------------
-  // 3. MAIN PLATFORM ROUTING (topit9.com / localhost)
+  // 3. MAIN PLATFORM ROUTING (nimohdollar.net / localhost)
   // ---------------------------------------------------------------------------
 
   // Friendly /@slug redirects to the dedicated storefront domain (or rewrites in local dev)

@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
     const origin =
       req.headers.get("origin") ||
       process.env.NEXT_PUBLIC_APP_URL ||
-      `https://${req.headers.get("host") || "topit9.com"}`;
+      `https://${req.headers.get("host") || "nimohdollar.net"}`;
     const cleanOrigin = origin.replace(/\/+$/, "");
     const callbackUrl = `${cleanOrigin}/dashboard/buy-now?reference=${encodeURIComponent(reference)}`;
 
