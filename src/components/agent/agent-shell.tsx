@@ -41,7 +41,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Orders", href: "/dashboard/orders", icon: Package },
   { label: "Issues", href: "/dashboard/not-received", icon: AlertCircle },
   { label: "My Money", href: "/dashboard/billing", icon: Wallet },
-  { label: "Invite & Earn", href: "/dashboard/affiliate", icon: Users },
+  { label: "Subagent", href: "/dashboard/affiliate", icon: Users },
   { label: "My Shop", href: "/dashboard/storefront", icon: Store },
   { label: "Check MTN", href: "/dashboard/mtn-verification", icon: ShieldCheck },
   { label: "Profile", href: "/dashboard/profile", icon: UserCircle },

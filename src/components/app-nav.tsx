@@ -93,7 +93,7 @@ export const userNav: NavItem[] = [
   { href: "/dashboard/send", label: "Send to Many", icon: Send },
   { href: "/dashboard/orders", label: "Orders", icon: ClipboardList, badge: true },
   { href: "/dashboard/not-received", label: "Missing Data", icon: FileWarning },
-  { href: "/dashboard/affiliate", label: "Invite & Earn", icon: Share2 },
+  { href: "/dashboard/affiliate", label: "Subagent", icon: Share2 },
   { href: "/dashboard/billing", label: "My Money", icon: Receipt },
   { href: "/dashboard/transactions", label: "History", icon: Wallet },
   { href: "/dashboard/mtn-verification", label: "Check MTN", icon: CheckCircle2 },

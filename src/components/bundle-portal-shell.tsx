@@ -69,7 +69,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/afa", label: "AFA Sign Up", icon: ShieldCheck },
   { href: "/dashboard/api", label: "API", icon: Code2 },
   { href: "/dashboard/storefront", label: "My Shop", icon: Store },
-  { href: "/dashboard/affiliate", label: "Invite & Earn", icon: Share2 },
+  { href: "/dashboard/affiliate", label: "Subagent", icon: Share2 },
   { href: "/dashboard/reports", label: "Reports", icon: BarChart3 },
   { href: "/admin", label: "Admin", icon: Shield, adminOnly: true },
 ];
