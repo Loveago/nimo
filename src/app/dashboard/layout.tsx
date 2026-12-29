@@ -8,6 +8,8 @@ import { BundlePortalShell } from "@/components/bundle-portal-shell";
 import { AgentShell } from "@/components/agent/agent-shell";
 import { BroadcastPopup } from "@/components/broadcast/broadcast-popup";
 import { SessionGuard } from "@/components/auth/session-guard";
+import { UplineAnnouncementBanner } from "@/components/affiliate/upline-announcement-banner";
+import { UplinePopupModal } from "@/components/affiliate/upline-popup-modal";
 
 export default async function DashboardLayout({
   children,
@@ -74,7 +76,11 @@ export default async function DashboardLayout({
     return (
       <AgentShell user={user}>
         <SessionGuard />
+        <div className="mb-4">
+          <UplineAnnouncementBanner />
+        </div>
         {children}
+        <UplinePopupModal />
       </AgentShell>
     );
   }
@@ -87,8 +93,12 @@ export default async function DashboardLayout({
       popupAnnouncement={popupAnnouncement}
     >
       <SessionGuard />
+      <div className="mb-4">
+        <UplineAnnouncementBanner />
+      </div>
       {children}
       <BroadcastPopup placement="AGENT_DASHBOARD" />
+      <UplinePopupModal />
     </BundlePortalShell>
   );
 }

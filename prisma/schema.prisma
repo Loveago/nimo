@@ -1024,14 +1024,22 @@ model Notification {
 }
 
 model AffiliatePackagePrice {
-  id         String      @id @default(cuid())
-  agentId    String
-  agent      User        @relation(fields: [agentId], references: [id], onDelete: Cascade)
-  packageId  String
-  package    DataPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
-  priceGHS   Float
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
+  id                 String      @id @default(cuid())
+  agentId            String
+  agent              User        @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  packageId          String
+  package            DataPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  priceGHS           Float
+  promoPriceGHS      Float?
+  promoLabel         String?
+  promoAudience      String      @default("ALL") // ALL | SELECTED
+  promoRecipientIds  String[]    @default([])
+  promoStartsAt      DateTime?
+  promoEndsAt        DateTime?
+  isFrozen           Boolean     @default(false)
+  isHidden           Boolean     @default(false)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
 
   @@unique([agentId, packageId])
   @@index([agentId])

@@ -12,7 +12,11 @@ import {
   approveWithdrawal,
   rejectWithdrawal,
 } from "@/lib/storefront";
-import { getWithdrawalSettings, computeWithdrawalFee } from "@/lib/withdrawal-settings";
+import {
+  getWithdrawalSettings,
+  computeTieredWithdrawalFee,
+  computeEffectiveMinWithdrawal,
+} from "@/lib/withdrawal-settings";
 
 const activeWithdrawalUsers = new Set<string>();
 
@@ -52,20 +56,28 @@ export async function POST(request: NextRequest) {
 
     const wallet = await ensureWallet(user.id);
 
-    const dynamicMinWithdrawalP = toPesewas(wdSettings.minWithdrawalGHS);
+    const balanceGHS = fromPesewas(wallet.balance);
+    const bounds = computeEffectiveMinWithdrawal(balanceGHS, wdSettings);
+    const dynamicMinWithdrawalP = toPesewas(bounds.effectiveMinGHS);
     const dynamicMaxWithdrawalP = toPesewas(wdSettings.maxWithdrawalGHS);
 
     const amount = toPesewas(input.amount);
     
     if (amount < dynamicMinWithdrawalP) {
-      return apiError(400, `Minimum withdrawal is GHS ${fromPesewas(dynamicMinWithdrawalP).toFixed(2)}`);
+      return apiError(
+        400,
+        bounds.appliedByPercent
+          ? `Minimum MoMo withdrawal is GHS ${bounds.effectiveMinGHS.toFixed(2)} (${wdSettings.minWithdrawalPercent}% of your GHS ${balanceGHS.toFixed(2)} available balance).`
+          : `Minimum withdrawal is GHS ${fromPesewas(dynamicMinWithdrawalP).toFixed(2)}`
+      );
     }
     if (amount > dynamicMaxWithdrawalP) {
       return apiError(400, `Maximum withdrawal is GHS ${fromPesewas(dynamicMaxWithdrawalP).toFixed(2)}`);
     }
 
-    // Apply configured fee (percentage or fixed GHS) from Admin Settings -> Wallet & Withdrawals
-    const feeInfo = computeWithdrawalFee(fromPesewas(amount), wdSettings);
+    // Apply tiered excess percentage fee (30%->1%, 50%->2%, 80%->3%, 100%->5%)
+    // when exceeding minWithdrawalGHS; otherwise falls back to configured fixed/% fee.
+    const feeInfo = computeTieredWithdrawalFee(fromPesewas(amount), wdSettings);
     const feeP = toPesewas(feeInfo.feeGHS);
 
     if (amount <= feeP) {

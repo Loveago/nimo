@@ -682,15 +682,15 @@ function ProductCard({
           <button
             onClick={onToggleActive}
             disabled={isBusy}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-wider transition cursor-pointer ${
+            title={prod.isActive ? "Hide this plan from your shop" : "Show this plan in your shop"}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition cursor-pointer ${
               prod.isActive
-                ? "border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#0B6E4F]/10 dark:bg-[#10B981]/15 text-[#0B6E4F] dark:text-[#10B981]"
-                : "border border-[#E6E1D8] dark:border-[#2A3441] bg-[#F2EFE9] dark:bg-[#1D2530] text-[#5A6270] dark:text-[#98A2B3]"
+                ? "border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#0B6E4F]/10 dark:bg-[#10B981]/15 text-[#0B6E4F] dark:text-[#10B981] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300 dark:hover:bg-rose-950/30 dark:hover:text-rose-400"
+                : "border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 hover:bg-[#0B6E4F]/10 hover:text-[#0B6E4F] dark:hover:bg-[#10B981]/15 dark:hover:text-[#10B981]"
             }`}
           >
             {isToggling && <Loader2 className="h-3 w-3 animate-spin" />}
-            <span className={`h-1.5 w-1.5 rounded-full ${prod.isActive ? "bg-[#0B6E4F] dark:bg-[#10B981]" : "bg-[#5A6270] dark:bg-[#98A2B3]"}`} />
-            <span>{prod.isActive ? "Listed" : "Hidden"}</span>
+            <span>{prod.isActive ? "Visible · Hide" : "Hidden · Show"}</span>
           </button>
         )}
       </div>

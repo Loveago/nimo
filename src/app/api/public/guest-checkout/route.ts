@@ -110,6 +110,16 @@ export async function POST(req: NextRequest) {
 
     const guestUser = await getOrCreateGuestUser();
 
+    // Global Blacklist Check (ALL networks)
+    const { isPhoneBlacklisted } = await import("@/lib/blacklist");
+    const blCheck = await isPhoneBlacklisted(phone);
+    if (blCheck.blocked) {
+      return apiError(
+        403,
+        `This phone number (${blCheck.number}) is blacklisted and cannot receive data orders.`
+      );
+    }
+
     // MTN number check if enabled
     const mtnCheck = await validateMtnOrderRecipient(phone, pkg.network, guestUser.id);
     if (!mtnCheck.allowed) {

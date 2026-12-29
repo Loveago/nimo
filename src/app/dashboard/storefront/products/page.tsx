@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { requireActiveStorefront, getMarkupBounds, syncStorefrontProducts, resolveStorefrontWholesalePrices } from "@/lib/storefront";
 import { resolveUserWholesalePrice } from "@/lib/orders";
 import { PricingEditor } from "./pricing-editor";
+import { PromoPricingCard } from "@/components/storefront/promo-pricing-card";
 import { Package, Sliders, ShieldCheck } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -42,25 +43,27 @@ export default async function StorefrontProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-[#162740] bg-white dark:bg-[#0b1322] p-6 shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-white dark:bg-[#151B23] p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-600/25 dark:border-indigo-500/30 bg-indigo-600/10 dark:bg-indigo-500/15 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse" />
-                Retail Pricing Engine
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#0B6E4F]/10 dark:bg-[#10B981]/15 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#0B6E4F] dark:text-[#10B981]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0B6E4F] dark:bg-[#10B981] animate-pulse" />
+                Shop Prices
               </span>
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">· Instant Commission Clearing</span>
+              <span className="text-[11px] font-mono text-[#5A6270] dark:text-[#98A2B3]">· Fast Profit</span>
             </div>
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-              Products &amp; Retail Pricing Matrix
+            <h1 className="text-2xl font-bold text-[#14181F] dark:text-[#F4F6F8] tracking-tight">
+              Data Plans &amp; Prices
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
-              Set your own retail selling prices for each bundle displayed on your storefront. You can add whatever profit margin you desire on top of wholesale cost — your margin profit is automatically released to your settlement wallet on successful customer checkout.
+            <p className="text-xs text-[#5A6270] dark:text-[#98A2B3] max-w-2xl leading-relaxed">
+              Set your own selling prices for each data plan in your shop. Your profit is added to your wallet after each sale.
             </p>
           </div>
         </div>
       </div>
+
+      <PromoPricingCard packages={packagesWithCost} />
 
       <PricingEditor
         packages={packagesWithCost}

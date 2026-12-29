@@ -24,6 +24,8 @@ import { formatGHS, STATUS_META, normalizeOrderStatus, type AuthUser } from "@/l
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/toast";
 import { Spinner } from "@/components/shared";
+import { UplineAnnouncementBanner } from "@/components/affiliate/upline-announcement-banner";
+import { UplinePopupModal } from "@/components/affiliate/upline-popup-modal";
 
 interface RecentOrder {
   id: number;
@@ -155,6 +157,10 @@ export default function AgentOverviewPage() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      {/* Main Agent Announcement Banner & Pop-Up */}
+      <UplineAnnouncementBanner />
+      <UplinePopupModal />
+
       {/* Emerald Partner Hero Banner */}
       <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#064E3B] via-[#0B6E4F] to-[#0D9488] p-5 sm:p-8 text-white shadow-lg shadow-emerald-900/15">
         <div className="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/10 blur-3xl" />

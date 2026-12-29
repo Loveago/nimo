@@ -290,8 +290,31 @@ export async function resolveUserWholesalePrice(
           },
         },
       });
-      if (affPrice && affPrice.priceGHS > 0) {
-        return affPrice.priceGHS;
+      if (affPrice) {
+        // Check active promo price first (respecting expiry window + ALL/SELECTED audience)
+        const now = new Date();
+        const promoActive =
+          typeof affPrice.promoPriceGHS === "number" &&
+          affPrice.promoPriceGHS > 0 &&
+          (!affPrice.promoStartsAt || now >= new Date(affPrice.promoStartsAt)) &&
+          (!affPrice.promoEndsAt || now <= new Date(affPrice.promoEndsAt));
+
+        if (promoActive) {
+          const audience = (affPrice.promoAudience || "ALL").toUpperCase();
+          const eligible =
+            audience === "ALL" ||
+            (audience === "SELECTED" &&
+              Boolean(userId) &&
+              Array.isArray(affPrice.promoRecipientIds) &&
+              affPrice.promoRecipientIds.includes(userId!));
+          if (eligible) {
+            return affPrice.promoPriceGHS;
+          }
+        }
+
+        if (affPrice.priceGHS > 0) {
+          return affPrice.priceGHS;
+        }
       }
     }
 
@@ -412,6 +435,15 @@ export async function createOrder(input: CreateOrderInput) {
 
   if (price == null || price <= 0) {
     throw new Error("No price configured or invalid price for this package. Orders cannot have a zero or negative price.");
+  }
+
+  // Global Blacklist Check (ALL networks, dashboard/bulk/API)
+  const { isPhoneBlacklisted } = await import("@/lib/blacklist");
+  const blCheck = await isPhoneBlacklisted(input.phoneNumber);
+  if (blCheck.blocked) {
+    throw new Error(
+      `This phone number (${blCheck.number}) is blacklisted and cannot receive data orders.`
+    );
   }
 
   // Central MTN Number Verification Check (§16, §17)

@@ -688,6 +688,11 @@ export default function AdminMtnVerificationPage() {
                 Bulk Check
               </Button>
             </Link>
+            <Link href="/admin/mtn-verification/blacklist">
+              <Button size="sm" variant="outline" className="border-rose-300 text-rose-600 hover:bg-rose-50 dark:border-rose-500/40 dark:text-rose-400 dark:hover:bg-rose-950/30">
+                Blocklist
+              </Button>
+            </Link>
             <Link href="/admin/settings">
               <Button variant="outline" size="sm">
                 Settings
