@@ -156,27 +156,32 @@ export default async function HomePage() {
             </p>
 
             {/* Primary CTAs */}
-            <div className="flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center justify-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <a
                 href="#buy-now"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] px-6 text-sm font-semibold text-white dark:text-[#042419] transition-colors"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] px-7 text-sm font-semibold text-white dark:text-[#042419] shadow-xs transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Buy Data Now</span>
               </a>
-              <a
-                href="#track-order"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-5 text-sm font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
-              >
-                <Search className="h-4 w-4 text-[#0B6E4F] dark:text-[#10B981]" />
-                <span>Track Order</span>
-              </a>
               <Link
                 href="/register"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-6 text-sm font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-7 text-sm font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
               >
                 <span>Open Account</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            </div>
+
+            {/* Secondary Quick Actions */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <a
+                href="#track-order"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530] px-4 text-xs font-semibold text-[#14181F] dark:text-[#F4F6F8] transition-colors"
+              >
+                <Search className="h-3.5 w-3.5 text-[#0B6E4F] dark:text-[#10B981]" />
+                <span>Track Order</span>
+              </a>
               <InstallAppButton variant="hero" />
             </div>
           </div>

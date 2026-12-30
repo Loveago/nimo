@@ -68,9 +68,9 @@ export function InstallAppButton({
       <button
         type="button"
         onClick={handleClick}
-        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#0B6E4F]/30 dark:border-[#10B981]/30 bg-[#E8F5F0] dark:bg-[#10B981]/15 hover:bg-[#D1FAE5] dark:hover:bg-[#10B981]/25 px-5 text-sm font-semibold text-[#0B6E4F] dark:text-[#34D399] transition-colors cursor-pointer"
+        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#E8F5F0] dark:bg-[#10B981]/15 hover:bg-[#D1FAE5] dark:hover:bg-[#10B981]/25 px-4 text-xs font-semibold text-[#0B6E4F] dark:text-[#34D399] transition-colors cursor-pointer"
       >
-        <Download className="h-4 w-4" />
+        <Download className="h-3.5 w-3.5" />
         <span>Install App</span>
       </button>
     );
@@ -83,8 +83,8 @@ export function InstallAppButton({
       className="inline-flex items-center gap-1.5 rounded-xl border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#E8F5F0] dark:bg-[#10B981]/15 hover:bg-[#D1FAE5] dark:hover:bg-[#10B981]/25 px-3 py-2 text-xs font-semibold text-[#0B6E4F] dark:text-[#34D399] transition-colors cursor-pointer"
     >
       <Download className="h-3.5 w-3.5" />
-      <span className="hidden xs:inline">Install App</span>
-      <span className="xs:hidden">App</span>
+      <span className="hidden sm:inline">Install App</span>
+      <span className="sm:hidden">App</span>
     </button>
   );
 }
