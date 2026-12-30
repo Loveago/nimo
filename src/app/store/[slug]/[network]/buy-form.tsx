@@ -558,12 +558,18 @@ export function NetworkBuyForm({
                   : "border-rose-200 dark:border-rose-900/50 opacity-60 cursor-not-allowed"
               }`}
             >
-              {/* Top Row: Network Pill + Non-Expiry Badge */}
-              <div className="flex items-center justify-between gap-1">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F2EFE9] dark:bg-[#1D2530] border border-[#E6E1D8] dark:border-[#2A3441] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
-                  <Check className="h-2.5 w-2.5 text-[#0B6E4F] dark:text-[#10B981]" />
-                  Never Expires
-                </span>
+              {/* Top Row: Network Logo + Non-Expiry Badge */}
+              <div className="flex items-center justify-between gap-1.5">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <NetworkLogo
+                    network={pkgNetwork}
+                    className="h-7 w-7 rounded-lg shadow-xs ring-1 ring-black/10 shrink-0"
+                  />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F2EFE9] dark:bg-[#1D2530] border border-[#E6E1D8] dark:border-[#2A3441] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3] truncate">
+                    <Check className="h-2.5 w-2.5 text-[#0B6E4F] dark:text-[#10B981] shrink-0" />
+                    Never Expires
+                  </span>
+                </div>
                 {!pkgAvailable ? (
                   <span className="inline-flex items-center rounded-full bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
                     Unavailable

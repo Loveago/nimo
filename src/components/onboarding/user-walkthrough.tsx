@@ -448,7 +448,7 @@ export function UserWalkthrough({ userName }: { userName?: string }) {
                   <Store className="h-4 w-4" />
                 </div>
                 <div>
-                  <div className="font-bold text-[#14181F] dark:text-[#F4F6F8]">My Shop</div>
+                  <div className="font-bold text-[#14181F] dark:text-[#F4F6F8]">My Storefront</div>
                   <div className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">Sell with your name</div>
                 </div>
               </div>

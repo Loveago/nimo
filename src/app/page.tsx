@@ -52,7 +52,7 @@ export default async function HomePage() {
     redirect("/home");
   }
 
-  const [rawPackages, { networks: netAvailability, reasons: netReasons }, paymentCfg, guestPriceMap] =
+  const [rawPackages, { networks: netAvailability, reasons: netReasons }, paymentCfg, guestPriceMap, whatsappSettings] =
     await Promise.all([
       prisma.dataPackage.findMany({
         where: { active: true },
@@ -69,7 +69,21 @@ export default async function HomePage() {
       getNetworkAvailabilityState(),
       getPaymentGatewayConfig(),
       getGuestStorePriceMap(),
+      prisma.systemSetting.findMany({
+        where: {
+          key: {
+            in: ["support_whatsapp_channel_enabled", "support_whatsapp_channel_url"],
+          },
+        },
+        select: { key: true, value: true },
+      }),
     ]);
+
+  const waSettingMap = new Map(whatsappSettings.map((s) => [s.key, s.value]));
+  const waChannelEnabled = waSettingMap.get("support_whatsapp_channel_enabled") !== "false";
+  const rawWaUrl = (waSettingMap.get("support_whatsapp_channel_url") ?? "").trim();
+  const whatsappChannelUrl =
+    waChannelEnabled && /^https?:\/\//i.test(rawWaUrl) ? rawWaUrl : null;
 
   const publicPackages: PublicBundlePackage[] = rawPackages
     .map((p) => {
@@ -179,6 +193,7 @@ export default async function HomePage() {
           <GuestBuyNow
             packages={publicPackages}
             feePercent={paymentCfg.feePercent}
+            whatsappChannelUrl={whatsappChannelUrl}
             networkAvailability={{
               mtn: netAvailability.MTN !== false,
               telecel: netAvailability.TELECEL !== false,

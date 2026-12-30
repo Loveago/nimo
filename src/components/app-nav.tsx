@@ -157,7 +157,7 @@ export function groupUserNav(items: NavItem[]): NavSection[] {
   if (ops.length > 0) sections.push({ title: "Main", items: ops });
   if (aff.length > 0) sections.push({ title: "Earn", items: aff });
   if (fin.length > 0) sections.push({ title: "My Money", items: fin });
-  if (store.length > 0) sections.push({ title: "My Shop", items: store });
+  if (store.length > 0) sections.push({ title: "My Storefront", items: store });
   if (tel.length > 0) sections.push({ title: "Tools", items: tel });
   if (others.length > 0) sections.push({ title: "More", items: others });
   if (acc.length > 0) sections.push({ title: "Account", items: acc });

@@ -20,6 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { buildWhatsAppLink } from "@/lib/storefront-utils";
+import { NetworkLogo } from "@/components/store/network-logo";
 import { MomoNameLookup } from "@/components/paystack/momo-name-lookup";
 import { PortedNumberWarningModal } from "@/components/ported-number-warning-modal";
 import { checkNetworkPrefixMismatch } from "@/lib/phone-utils";
@@ -953,15 +954,21 @@ export function StorefrontPortal({
                         : "border-rose-200 dark:border-rose-900/50 opacity-60 cursor-not-allowed"
                     }`}
                   >
-                    {/* Top Row: Validity + Status Dot / Unavailable Pill */}
+                    {/* Top Row: Network Logo + Validity + Status Dot / Unavailable Pill */}
                     <div className="flex items-center justify-between gap-2 w-full">
-                      <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3]">
-                        {pkg.validity || "Non-Expiry"}
-                      </span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <NetworkLogo
+                          network={pkg.network}
+                          className="h-8 w-8 rounded-lg shadow-xs ring-1 ring-black/10 shrink-0"
+                        />
+                        <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] truncate">
+                          {pkg.validity || "Non-Expiry"}
+                        </span>
+                      </div>
                       {pkgAvailable ? (
-                        <span className="h-2 w-2 rounded-full bg-[#0B6E4F] dark:bg-[#10B981]" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#0B6E4F] dark:bg-[#10B981]" />
                       ) : (
-                        <span className="inline-flex items-center rounded-full bg-rose-500/15 border border-rose-500/30 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                        <span className="inline-flex shrink-0 items-center rounded-full bg-rose-500/15 border border-rose-500/30 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
                           Off
                         </span>
                       )}

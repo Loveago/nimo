@@ -270,7 +270,7 @@ export default async function StorefrontOverviewPage({
             },
             {
               href: storeUrl,
-              label: "Open My Shop",
+              label: "Open My Storefront",
               desc: "See what customers see",
               icon: ExternalLink,
               external: true,

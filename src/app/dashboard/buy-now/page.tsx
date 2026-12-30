@@ -20,6 +20,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useToast } from "@/components/toast";
+import { NetworkLogo } from "@/components/store/network-logo";
 import { MomoNameLookup } from "@/components/paystack/momo-name-lookup";
 import { PaymentUnavailableModal } from "@/components/billing/payment-unavailable-modal";
 import { PortedNumberWarningModal } from "@/components/ported-number-warning-modal";
@@ -981,13 +982,19 @@ export default function BuyNowPage() {
                 onClick={() => handleOpenModal(pkg)}
                 className="group flex flex-col justify-between rounded-xl bg-white dark:bg-[#151B23] border border-[#E6E1D8] dark:border-[#2A3441] p-3.5 text-left transition-all hover:border-[#0B6E4F]/50 dark:hover:border-[#10B981]/60 hover:bg-[#FAF9F6] dark:hover:bg-[#1D2530] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
-                {/* Top Row: Validity + Status Dot */}
+                {/* Top Row: Network Logo + Validity + Status Dot */}
                 <div className="flex items-center justify-between gap-2 w-full">
-                  <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] truncate">
-                    {pkgDisabled && (selectedNetworkOff || pkg.available === false)
-                      ? "Unavailable"
-                      : pkg.description || "Non-Expiry"}
-                  </span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <NetworkLogo
+                      network={pkg.network}
+                      className="h-8 w-8 rounded-lg shadow-xs ring-1 ring-black/10 shrink-0"
+                    />
+                    <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] truncate">
+                      {pkgDisabled && (selectedNetworkOff || pkg.available === false)
+                        ? "Unavailable"
+                        : pkg.description || "Non-Expiry"}
+                    </span>
+                  </div>
                   <span
                     className={`h-2 w-2 shrink-0 rounded-full ${
                       selectedNetworkOff || pkg.available === false

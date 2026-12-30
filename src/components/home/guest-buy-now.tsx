@@ -15,7 +15,9 @@ import {
   UserPlus,
   X,
   AlertCircle,
+  MessageCircle,
 } from "lucide-react";
+import { NetworkLogo } from "@/components/store/network-logo";
 
 export interface PublicBundlePackage {
   id: string;
@@ -31,6 +33,7 @@ export interface PublicBundlePackage {
 interface GuestBuyNowProps {
   packages: PublicBundlePackage[];
   feePercent?: number;
+  whatsappChannelUrl?: string | null;
   networkAvailability: {
     mtn: boolean;
     telecel: boolean;
@@ -91,7 +94,12 @@ function normalizeTab(network: string): NetworkTab {
   return "MTN";
 }
 
-export function GuestBuyNow({ packages, feePercent = 0, networkAvailability }: GuestBuyNowProps) {
+export function GuestBuyNow({
+  packages,
+  feePercent = 0,
+  whatsappChannelUrl = null,
+  networkAvailability,
+}: GuestBuyNowProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -257,6 +265,20 @@ export function GuestBuyNow({ packages, feePercent = 0, networkAvailability }: G
             <p className="mt-1 text-sm text-[#5A6270] dark:text-[#98A2B3]">
               Pick a network, choose a plan, and pay with MoMo. No account needed.
             </p>
+            {whatsappChannelUrl && (
+              <div className="mt-3">
+                <a
+                  href={whatsappChannelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#0B6E4F]/8 dark:bg-[#10B981]/10 hover:bg-[#0B6E4F]/15 dark:hover:bg-[#10B981]/20 px-3.5 py-2 text-xs font-semibold text-[#0B6E4F] dark:text-[#34D399] transition-colors"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                  <span>Join our WhatsApp Channel</span>
+                  <ArrowRight className="h-3 w-3 shrink-0" />
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Network Tabs — MTN pre-selected */}
@@ -338,12 +360,18 @@ export function GuestBuyNow({ packages, feePercent = 0, networkAvailability }: G
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${activeTabMeta.badgeClass}`}
-                      >
-                        {activeTabMeta.shortLabel}
-                      </span>
-                      <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <NetworkLogo
+                          network={pkg.network}
+                          className="h-8 w-8 rounded-lg shadow-xs ring-1 ring-black/10 shrink-0"
+                        />
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${activeTabMeta.badgeClass}`}
+                        >
+                          {activeTabMeta.shortLabel}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] shrink-0">
                         No Expiry
                       </span>
                     </div>
