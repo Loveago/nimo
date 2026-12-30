@@ -24,18 +24,26 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
+  themeColor: "#0B6E4F",
 };
 
 export const metadata: Metadata = {
   title: "NimohDollar — Fast & Simple Data Bundles",
   description:
     "Buy and sell affordable MTN, Telecel, and AirtelTigo data bundles in Ghana. Simple, fast, and reliable.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "NimohDollar",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
 };

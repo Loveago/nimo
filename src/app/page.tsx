@@ -10,6 +10,7 @@ import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/app-nav";
 import { GuestBuyNow, type PublicBundlePackage } from "@/components/home/guest-buy-now";
 import { GuestTrackOrder } from "@/components/home/guest-track-order";
+import { InstallAppButton, InstallAppPopup } from "@/components/home/install-app-prompt";
 import {
   ArrowRight,
   CheckCircle2,
@@ -97,6 +98,7 @@ export default async function HomePage() {
           <BrandLogo size="md" href="/" showTagline={false} />
 
           <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <InstallAppButton variant="header" />
             <Link
               href="/login"
               className="inline-flex items-center rounded-xl px-3 py-2 text-xs font-semibold text-[#5A6270] dark:text-[#98A2B3] hover:text-[#14181F] dark:hover:text-[#F4F6F8] transition-colors"
@@ -161,6 +163,7 @@ export default async function HomePage() {
               >
                 <span>Open Account</span>
               </Link>
+              <InstallAppButton variant="hero" />
             </div>
           </div>
         </section>
@@ -292,6 +295,8 @@ export default async function HomePage() {
           </div>
         </div>
       </footer>
+
+      <InstallAppPopup />
     </div>
   );
 }
