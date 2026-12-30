@@ -7,6 +7,7 @@ import { getOrderAvailabilityStatus } from "@/lib/orders";
 import { calculatePaystackFee, getPaystackFeePercentAsync } from "@/lib/paystack";
 import { checkPaymentAvailability, initializeGatewayPayment } from "@/lib/payment-gateway";
 import { savePendingBuyNowCheckout, deletePendingBuyNowCheckout } from "@/lib/buy-now";
+import { getGuestStorePriceMap, resolveGuestPackagePricing } from "@/lib/guest-store-prices";
 import { validateMtnOrderRecipient } from "@/lib/mtn-verification";
 import { normalizeGhanaPhoneNumber, isValidGhanaPhoneNumber } from "@/lib/phone-utils";
 import {
@@ -70,11 +71,12 @@ export async function POST(req: NextRequest) {
       return apiError(400, "Please enter a valid email address or leave it blank.");
     }
 
-    const [pkg, { networks: netAvailability, reasons: netReasons }] = await Promise.all([
+    const [pkg, { networks: netAvailability, reasons: netReasons }, guestPriceMap] = await Promise.all([
       prisma.dataPackage.findFirst({
         where: { id: packageId, active: true },
       }),
       getNetworkAvailabilityState(),
+      getGuestStorePriceMap(),
     ]);
 
     if (!pkg) {
@@ -86,11 +88,11 @@ export async function POST(req: NextRequest) {
       return apiError(400, getNetworkUnavailableMessage(pkg.network, netReasons));
     }
 
-    const price = Number(pkg.retailPriceGHS ?? 0);
-    if (!Number.isFinite(price) || price <= 0) {
-      return apiError(400, "This data plan is not priced for guest checkout right now.");
+    const guestPricing = resolveGuestPackagePricing(pkg, guestPriceMap);
+    if (guestPricing.hidden || guestPricing.priceGHS <= 0) {
+      return apiError(400, "This data plan is not available for guest checkout right now.");
     }
-    const subtotalGhs = Math.round(price * 100) / 100;
+    const subtotalGhs = guestPricing.priceGHS;
 
     // Prevent duplicate outstanding orders for the same phone + GB size
     const existingActive = await prisma.order.findFirst({

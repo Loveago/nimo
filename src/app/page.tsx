@@ -5,6 +5,7 @@ import { getSession } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
 import { getNetworkAvailabilityState, normalizeNetworkKey } from "@/lib/network-availability";
 import { getPaymentGatewayConfig } from "@/lib/payment-gateway";
+import { getGuestStorePriceMap, resolveGuestPackagePricing } from "@/lib/guest-store-prices";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/app-nav";
 import { GuestBuyNow, type PublicBundlePackage } from "@/components/home/guest-buy-now";
@@ -50,10 +51,10 @@ export default async function HomePage() {
     redirect("/home");
   }
 
-  const [rawPackages, { networks: netAvailability, reasons: netReasons }, paymentCfg] =
+  const [rawPackages, { networks: netAvailability, reasons: netReasons }, paymentCfg, guestPriceMap] =
     await Promise.all([
       prisma.dataPackage.findMany({
-        where: { active: true, retailPriceGHS: { gt: 0 } },
+        where: { active: true },
         orderBy: [{ network: "asc" }, { gbAmount: "asc" }, { sortOrder: "asc" }],
         select: {
           id: true,
@@ -66,22 +67,27 @@ export default async function HomePage() {
       }),
       getNetworkAvailabilityState(),
       getPaymentGatewayConfig(),
+      getGuestStorePriceMap(),
     ]);
 
-  const publicPackages: PublicBundlePackage[] = rawPackages.map((p) => {
-    const key = normalizeNetworkKey(p.network);
-    const available = netAvailability[key] !== false;
-    return {
-      id: p.id,
-      network: p.network,
-      name: p.name,
-      gbAmount: p.gbAmount,
-      description: p.description,
-      price: Number(p.retailPriceGHS ?? 0),
-      available,
-      unavailableReason: available ? null : (netReasons[key] ?? null),
-    };
-  });
+  const publicPackages: PublicBundlePackage[] = rawPackages
+    .map((p) => {
+      const resolved = resolveGuestPackagePricing(p, guestPriceMap);
+      if (resolved.hidden || resolved.priceGHS <= 0) return null;
+      const key = normalizeNetworkKey(p.network);
+      const available = netAvailability[key] !== false;
+      return {
+        id: p.id,
+        network: p.network,
+        name: p.name,
+        gbAmount: p.gbAmount,
+        description: p.description,
+        price: resolved.priceGHS,
+        available,
+        unavailableReason: available ? null : (netReasons[key] ?? null),
+      };
+    })
+    .filter((p): p is PublicBundlePackage => p !== null);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] dark:bg-[#0D1117] text-[#14181F] dark:text-[#F4F6F8] selection:bg-[#0B6E4F] selection:text-white">

@@ -95,20 +95,25 @@ export default function AdminPackagesPage() {
         title="Packages"
         description="Manage the data bundle catalogue"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/admin/pricing?tab=guest-store">
+              <Button variant="outline">
+                <Receipt className="h-4 w-4 mr-1.5" /> Guest Store Prices
+              </Button>
+            </Link>
             <Link href="/admin/pricing">
               <Button variant="outline">
                 <Receipt className="h-4 w-4 mr-1.5" /> Pricing Matrix
               </Button>
             </Link>
             <Button
-              className="bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5] text-white font-bold cursor-pointer"
+              className="bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#042419] font-bold cursor-pointer"
               onClick={() => {
                 setEditing(null);
                 setDialogOpen(true);
               }}
             >
-              <Plus className="h-4 w-4 mr-1 text-slate-950" /> Add Package
+              <Plus className="h-4 w-4 mr-1" /> Add Package
             </Button>
           </div>
         }

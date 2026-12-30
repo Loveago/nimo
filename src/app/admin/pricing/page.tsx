@@ -3,6 +3,7 @@
 import * as React from "react";
 import { PageHeader, EmptyState, Spinner } from "@/components/shared";
 import { AdminExportExcelButton } from "@/components/admin/admin-export-modal";
+import { GuestStorePricingPanel } from "@/components/admin/guest-store-pricing-panel";
 import {
   PricingProfileDialog,
   type PricingProfile,
@@ -78,7 +79,16 @@ export default function AdminPricingPage() {
   const [profiles, setProfiles] = React.useState<PricingProfile[]>([]);
   const [packages, setPackages] = React.useState<AdminPackage[]>([]);
   const [loading, setLoading] = React.useState(true);
-  const [activeMainTab, setActiveMainTab] = React.useState<"rates" | "profiles">("rates");
+  const [activeMainTab, setActiveMainTab] = React.useState<"rates" | "guest-store" | "profiles">("rates");
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const tab = new URLSearchParams(window.location.search).get("tab");
+      if (tab === "guest-store" || tab === "profiles" || tab === "rates") {
+        setActiveMainTab(tab);
+      }
+    }
+  }, []);
   const [activeNetworkFilter, setActiveNetworkFilter] = React.useState<string>("ALL");
 
   // Profile Dialog
@@ -282,25 +292,36 @@ export default function AdminPricingPage() {
       </div>
 
       {/* Primary Section Switcher */}
-      <div className="flex border-b border-slate-200 dark:border-slate-800">
+      <div className="flex overflow-x-auto border-b border-[#E6E1D8] dark:border-[#2A3441]">
         <button
           type="button"
           onClick={() => setActiveMainTab("rates")}
-          className={`flex items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all ${
+          className={`flex shrink-0 items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all cursor-pointer ${
             activeMainTab === "rates"
-              ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:hover:text-slate-200"
+              ? "border-[#0B6E4F] text-[#0B6E4F] dark:border-[#10B981] dark:text-[#10B981]"
+              : "border-transparent text-[#5A6270] hover:border-[#E6E1D8] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
           }`}
         >
-          <ArrowRightLeft className="h-4 w-4" /> 3-Network Comparison & Rates
+          <ArrowRightLeft className="h-4 w-4" /> 3-Network Comparison &amp; Rates
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveMainTab("guest-store")}
+          className={`flex shrink-0 items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all cursor-pointer ${
+            activeMainTab === "guest-store"
+              ? "border-[#0B6E4F] text-[#0B6E4F] dark:border-[#10B981] dark:text-[#10B981]"
+              : "border-transparent text-[#5A6270] hover:border-[#E6E1D8] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
+          }`}
+        >
+          <Receipt className="h-4 w-4" /> Guest Store Prices
         </button>
         <button
           type="button"
           onClick={() => setActiveMainTab("profiles")}
-          className={`flex items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all ${
+          className={`flex shrink-0 items-center gap-2 border-b-2 px-5 py-3 text-sm font-semibold transition-all cursor-pointer ${
             activeMainTab === "profiles"
-              ? "border-brand-600 text-brand-600 dark:border-brand-400 dark:text-brand-400"
-              : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800 dark:hover:text-slate-200"
+              ? "border-[#0B6E4F] text-[#0B6E4F] dark:border-[#10B981] dark:text-[#10B981]"
+              : "border-transparent text-[#5A6270] hover:border-[#E6E1D8] hover:text-[#14181F] dark:text-[#98A2B3] dark:hover:text-[#F4F6F8]"
           }`}
         >
           <Layers className="h-4 w-4" /> Pricing Profiles ({profiles.length})
@@ -309,8 +330,10 @@ export default function AdminPricingPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Spinner className="h-7 w-7 text-brand-600" />
+          <Spinner className="h-7 w-7 text-[#0B6E4F] dark:text-[#10B981]" />
         </div>
+      ) : activeMainTab === "guest-store" ? (
+        <GuestStorePricingPanel />
       ) : activeMainTab === "rates" ? (
         <div className="space-y-6">
           {/* Side-by-side Cross Network Comparison Matrix */}
