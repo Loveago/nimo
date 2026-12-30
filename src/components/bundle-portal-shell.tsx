@@ -36,6 +36,7 @@ import { AnnouncementBar } from "@/components/announcement-bar";
 import { PopupAnnouncementModal, type PopupAnnouncementData } from "@/components/popup-announcement-modal";
 import { UserWalkthrough, TourLauncherButton } from "@/components/onboarding/user-walkthrough";
 import { SystemChatWidget } from "@/components/chat/system-chat-widget";
+import { InstallAppButton, InstallAppPopup } from "@/components/home/install-app-prompt";
 import { cn } from "@/lib/utils";
 import { formatGHS } from "@/lib/types";
 import type { AuthUser } from "@/lib/types";
@@ -190,6 +191,9 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
               <span>Add Money</span>
             </Link>
           </div>
+
+          {/* Install App Button (auto-hides if already installed) */}
+          <InstallAppButton variant="header" />
 
           {/* Interactive Tour Launcher (Desktop) */}
           <TourLauncherButton className="hidden lg:flex" />
@@ -608,6 +612,9 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
 
       {/* Interactive Page-by-Page Walkthrough Tour */}
       <UserWalkthrough userName={user.name} />
+
+      {/* Install App Prompt & Guide (auto-hides if already installed) */}
+      <InstallAppPopup />
     </div>
   );
 }
