@@ -308,11 +308,18 @@ function verifyNimoWebhook(rawBody, signatureHeader, timestampHeader, secret) {
               Complete reference for integrating automated mobile data fulfillment into your apps.
             </p>
           </div>
-          <a href="/v1/openapi.json" target="_blank" download="openapi.json">
-            <Button variant="outline" size="sm" className="gap-2">
-              <Download className="h-4 w-4" /> Download OpenAPI Spec (JSON)
-            </Button>
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <a href="/api/developer/docs/pdf" target="_blank" download="nimohdollar-api-docs.pdf">
+              <Button size="sm" className="gap-2 bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:text-[#042419] dark:hover:bg-[#34D399] text-white cursor-pointer">
+                <Download className="h-4 w-4" /> Export PDF
+              </Button>
+            </a>
+            <a href="/v1/openapi.json" target="_blank" download="openapi.json">
+              <Button variant="outline" size="sm" className="gap-2 cursor-pointer">
+                <Download className="h-4 w-4" /> Download OpenAPI Spec (JSON)
+              </Button>
+            </a>
+          </div>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
