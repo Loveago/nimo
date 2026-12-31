@@ -445,7 +445,9 @@ export async function dispatchOrder(
       order.gbAmount,
       order.dataPackage?.providerProductId
     );
-    const reference = order.externalReference || generateTskconnectReference(order.id);
+    // Always use a globally unique per-order reference & idempotency key so multi-item
+    // cart checkouts sharing the same externalReference never collide upstream.
+    const reference = generateTskconnectReference(order.id);
     const idempotencyKey = reference;
 
     let cleanRecipient = order.phoneNumber.trim();
@@ -498,7 +500,8 @@ export async function dispatchOrder(
         data: {
           provider: "TSKCONNECT",
           providerReference: providerRef,
-          externalReference: submitRes.data?.reference || reference,
+          // Preserve the original Paystack/cart externalReference so webhook/verify retries never create duplicate orders.
+          externalReference: order.externalReference || submitRes.data?.reference || reference,
           failureReason: null,
         },
       });
