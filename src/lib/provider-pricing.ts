@@ -334,7 +334,7 @@ export function resolveEffectiveProviderForOrder(
 
     for (const key of candidates) {
       const routed = store.networkRoutes[key];
-      if (routed && routed !== "MANUAL") {
+      if (routed) {
         return normalizePricingProvider(routed);
       }
     }
