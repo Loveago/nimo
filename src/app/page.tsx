@@ -88,7 +88,6 @@ export default async function HomePage() {
 
   const publicPackages: PublicBundlePackage[] = rawPackages
     .map((p) => {
-      if (p.network.toUpperCase() === "AIRTELTIGO_BIGTIME") return null;
       const resolved = resolveGuestPackagePricing(p, guestPriceMap);
       if (resolved.hidden || resolved.priceGHS <= 0) return null;
       const key = normalizeNetworkKey(p.network);
@@ -205,6 +204,7 @@ export default async function HomePage() {
               mtn: netAvailability.MTN !== false,
               telecel: netAvailability.TELECEL !== false,
               airteltigo: netAvailability.AIRTELTIGO !== false,
+              airteltigoBigtime: netAvailability.AIRTELTIGO_BIGTIME !== false,
             }}
           />
         </Suspense>

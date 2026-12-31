@@ -38,10 +38,11 @@ interface GuestBuyNowProps {
     mtn: boolean;
     telecel: boolean;
     airteltigo: boolean;
+    airteltigoBigtime: boolean;
   };
 }
 
-type NetworkTab = "MTN" | "TELECEL" | "AIRTELTIGO";
+type NetworkTab = "MTN" | "TELECEL" | "AIRTELTIGO" | "AIRTELTIGO_BIGTIME";
 
 const NETWORK_TABS: Array<{
   key: NetworkTab;
@@ -76,8 +77,8 @@ const NETWORK_TABS: Array<{
   },
   {
     key: "AIRTELTIGO",
-    label: "AirtelTigo",
-    shortLabel: "AirtelTigo",
+    label: "AT iShare",
+    shortLabel: "AT iShare",
     dotClass: "bg-[#0B6E4F] dark:bg-[#10B981]",
     activeTabClass:
       "bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#042419] border-[#0B6E4F] dark:border-[#10B981] shadow-xs",
@@ -85,12 +86,35 @@ const NETWORK_TABS: Array<{
       "bg-[#E8F5F0] text-[#0B6E4F] border-[#A7F3D0] dark:bg-[#10B981]/15 dark:text-[#34D399] dark:border-[#10B981]/30",
     accentTextClass: "text-[#0B6E4F] dark:text-[#10B981]",
   },
+  {
+    key: "AIRTELTIGO_BIGTIME",
+    label: "AT Big Time",
+    shortLabel: "AT Big Time",
+    dotClass: "bg-sky-500",
+    activeTabClass:
+      "bg-sky-600 text-white border-sky-600 shadow-xs",
+    badgeClass:
+      "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/30",
+    accentTextClass: "text-sky-600 dark:text-sky-400",
+  },
 ];
 
 function normalizeTab(network: string): NetworkTab {
-  const upper = network.toUpperCase();
+  const upper = network.toUpperCase().trim().replace(/[\s-]+/g, "_");
   if (upper.includes("TELECEL") || upper.includes("VODAFONE")) return "TELECEL";
-  if (upper.includes("AIRTEL") || upper.includes("TIGO") || upper === "AT") return "AIRTELTIGO";
+  if (
+    upper === "AIRTELTIGO_BIGTIME" ||
+    upper === "AT_BIGTIME" ||
+    upper === "AIRTELTIGO_BIG_TIME" ||
+    upper === "AT_BIG_TIME" ||
+    upper.includes("BIGTIME") ||
+    upper.includes("BIG_TIME")
+  ) {
+    return "AIRTELTIGO_BIGTIME";
+  }
+  if (upper.includes("AIRTEL") || upper.includes("TIGO") || upper === "AT" || upper.includes("ISHARE")) {
+    return "AIRTELTIGO";
+  }
   return "MTN";
 }
 
@@ -183,14 +207,15 @@ export function GuestBuyNow({
       MTN: [],
       TELECEL: [],
       AIRTELTIGO: [],
+      AIRTELTIGO_BIGTIME: [],
     };
     const seenGb: Record<NetworkTab, Set<number>> = {
       MTN: new Set(),
       TELECEL: new Set(),
       AIRTELTIGO: new Set(),
+      AIRTELTIGO_BIGTIME: new Set(),
     };
     for (const pkg of packages) {
-      if (pkg.network.toUpperCase() === "AIRTELTIGO_BIGTIME") continue;
       const tab = normalizeTab(pkg.network);
       if (seenGb[tab].has(pkg.gbAmount)) continue;
       seenGb[tab].add(pkg.gbAmount);
@@ -208,6 +233,8 @@ export function GuestBuyNow({
       ? networkAvailability.mtn
       : selectedNetwork === "TELECEL"
       ? networkAvailability.telecel
+      : selectedNetwork === "AIRTELTIGO_BIGTIME"
+      ? networkAvailability.airteltigoBigtime
       : networkAvailability.airteltigo;
 
   function openCheckoutModal(pkg: PublicBundlePackage) {
@@ -280,7 +307,7 @@ export function GuestBuyNow({
           <div
             role="tablist"
             aria-label="Choose mobile network"
-            className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] p-1.5 w-full sm:w-auto"
+            className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] p-1.5 w-full sm:w-auto"
           >
             {NETWORK_TABS.map((tab) => {
               const active = selectedNetwork === tab.key;
