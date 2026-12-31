@@ -1,3 +1,4 @@
+import { resolveActiveAdminPromo } from "./admin-promo";
 import { prisma } from "./prisma";
 import { syncCommissionForOrder } from "./storefront";
 import { dispatchWebhookEvent } from "./webhooks";
@@ -327,7 +328,17 @@ export async function resolveUserWholesalePrice(
     );
   }
 
-  // Direct / Root User: Standard pricing profile resolution
+  // Direct / Root User: Check Admin Promo Pricing first
+  const activeAdminPromo = await resolveActiveAdminPromo(
+    userId,
+    { id: pkg.id, network: packageNetwork ?? pkg.network, gbAmount: packageGb },
+    client
+  );
+  if (activeAdminPromo && activeAdminPromo.promoPriceGHS > 0) {
+    return activeAdminPromo.promoPriceGHS;
+  }
+
+  // Standard pricing profile resolution
   const profile = await getEffectivePricingProfileForUser(userIdOrUser);
   const isCustomProfile = Boolean(profile && !profile.isDefault);
 
