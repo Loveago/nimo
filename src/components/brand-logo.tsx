@@ -14,8 +14,9 @@ export interface BrandProps {
 }
 
 /**
- * NimohDollar Geometric Crest
- * Rounded emerald emblem with clean N-pulse path and warm amber spark dot.
+ * NimohDollar Digital Solutions Crest
+ * Inspired by the 5 ascending connected screens & intertwined gold network nodes,
+ * styled in NimohDollar's emerald, charcoal, crimson accent, and gold palette.
  */
 export function BrandMark({
   className,
@@ -46,17 +47,17 @@ export function BrandMark({
 
   const bgFillClass =
     variant === "dark"
-      ? "fill-[#10B981]"
+      ? "fill-[#0F172A]"
       : variant === "light"
-      ? "fill-[#0B6E4F]"
-      : "fill-[#0B6E4F] dark:fill-[#10B981]";
+      ? "fill-[#111827]"
+      : "fill-[#111827] dark:fill-[#0B1120]";
 
-  const sparkFillClass =
+  const borderStrokeClass =
     variant === "dark"
-      ? "fill-[#FBBF24]"
+      ? "stroke-[#10B981]/50"
       : variant === "light"
-      ? "fill-[#F59E0B]"
-      : "fill-[#F59E0B] dark:fill-[#FBBF24]";
+      ? "stroke-[#0B6E4F]/40"
+      : "stroke-[#0B6E4F]/40 dark:stroke-[#10B981]/50";
 
   return (
     <div
@@ -66,7 +67,7 @@ export function BrandMark({
         className
       )}
       style={{ width: px, height: px, maxWidth: "100%" }}
-      aria-label="NimohDollar"
+      aria-label="NimohDollar Digital Solutions"
     >
       <svg
         viewBox="0 0 100 100"
@@ -77,20 +78,96 @@ export function BrandMark({
         height={px}
         style={{ width: px, height: px, maxWidth: "100%" }}
       >
-        <rect x="8" y="8" width="84" height="84" rx="24" className={bgFillClass} />
+        {/* Dark Emerald-Slate Emblem Backdrop */}
+        <rect
+          x="4"
+          y="4"
+          width="92"
+          height="92"
+          rx="22"
+          className={cn(bgFillClass, borderStrokeClass)}
+          strokeWidth="2.5"
+        />
+
+        {/* Intertwined Gold Network Connection Paths */}
         <path
-          d="M 30 70 L 30 32 L 54 66 L 54 32"
-          stroke="#FFFFFF"
-          strokeWidth="10"
+          d="M 22 57 C 32 57, 40 49, 44 43"
+          stroke="#F59E0B"
+          strokeWidth="3.6"
           strokeLinecap="round"
+        />
+        <path
+          d="M 41 72 C 44 60, 50 48, 50 38"
+          stroke="#FBBF24"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 60 72 C 56 60, 48 51, 39 46"
+          stroke="#F59E0B"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 78 58 C 68 58, 60 51, 56 46"
+          stroke="#FBBF24"
+          strokeWidth="3.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 38 56 C 46 53, 54 53, 62 56"
+          stroke="#D97706"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        {/* Gold Network Nodes */}
+        <circle cx="50" cy="36" r="4.2" fill="#FBBF24" />
+        <circle cx="38" cy="46" r="3.6" fill="#F59E0B" />
+        <circle cx="62" cy="46" r="3.6" fill="#FBBF24" />
+        <circle cx="40" cy="74" r="4.6" fill="#F59E0B" />
+        <circle cx="60" cy="74" r="4.6" fill="#FBBF24" />
+
+        {/* 5 Ascending Angled Display Screens */}
+        {/* 1. Far Left Screen */}
+        <polygon
+          points="14,45 27,40 27,54 14,58"
+          fill="#E5E7EB"
+          stroke="#0B6E4F"
+          strokeWidth="1.8"
           strokeLinejoin="round"
         />
-        <circle cx="72" cy="34" r="8" className={sparkFillClass} />
-        <path
-          d="M 72 52 L 72 70"
-          stroke="#FFFFFF"
-          strokeWidth="10"
-          strokeLinecap="round"
+        {/* 2. Mid Left Screen */}
+        <polygon
+          points="29,33 42,27 42,42 29,47"
+          fill="#F3F4F6"
+          stroke="#0B6E4F"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        {/* 3. Top Center Crown Screen */}
+        <polygon
+          points="43,17 57,17 57,33 43,33"
+          fill="#FFFFFF"
+          stroke="#10B981"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        {/* 4. Mid Right Crimson Highlight Screen */}
+        <polygon
+          points="58,27 71,33 71,47 58,42"
+          fill="#EF4444"
+          stroke="#FCA5A5"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        {/* 5. Far Right Screen */}
+        <polygon
+          points="73,40 86,45 86,58 73,54"
+          fill="#FFFFFF"
+          stroke="#0B6E4F"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
         />
       </svg>
     </div>
@@ -98,7 +175,7 @@ export function BrandMark({
 }
 
 /**
- * Full Horizontal Brand Logo (NimohDollar Crest + "NimohDollar" + "Fast & Simple Data")
+ * Full Horizontal Brand Logo (NimohDollar Crest + "NimohDollar" + "Digital Solutions")
  */
 export function BrandLogo({
   className,
@@ -171,13 +248,13 @@ export function BrandLogo({
         {showTagline && (
           <span
             className={cn(
-              "mt-0.5 font-semibold tracking-wide block truncate max-w-[140px] xs:max-w-[170px] sm:max-w-none leading-none",
+              "mt-0.5 font-semibold uppercase tracking-[0.12em] block truncate max-w-[140px] xs:max-w-[170px] sm:max-w-none leading-none",
               taglineColorClass,
               taglineSize,
               taglineClassName
             )}
           >
-            Fast &amp; Simple Data
+            Digital Solutions
           </span>
         )}
       </div>

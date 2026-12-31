@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/app-nav";
 import { GuestBuyNow, type PublicBundlePackage } from "@/components/home/guest-buy-now";
 import { GuestTrackOrder } from "@/components/home/guest-track-order";
 import { InstallAppButton, InstallAppPopup } from "@/components/home/install-app-prompt";
+import { BrandCertification } from "@/components/home/brand-certification";
 import {
   ArrowRight,
   CheckCircle2,
@@ -287,6 +288,9 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Official Brand Certification */}
+        <BrandCertification />
       </main>
 
       {/* Clean Footer */}
@@ -299,6 +303,9 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/about" className="hover:text-[#14181F] dark:hover:text-[#F4F6F8] transition-colors">
               About
+            </Link>
+            <Link href="/certificate" className="hover:text-[#14181F] dark:hover:text-[#F4F6F8] transition-colors">
+              Certificate
             </Link>
             <Link href="/faq" className="hover:text-[#14181F] dark:hover:text-[#F4F6F8] transition-colors">
               Help
