@@ -280,7 +280,7 @@ export default function BuyNowPage() {
             setSelectedNetwork(qNet);
           }
           if (qPhone) {
-            setPhone(qPhone);
+            setPhone(qPhone.replace(/\D/g, "").slice(0, 10));
           }
           if (qNet && Number.isFinite(qGb) && qGb > 0) {
             const match = pkgs.find(
@@ -1083,11 +1083,13 @@ export default function BuyNowPage() {
                   <input
                     type="tel"
                     inputMode="numeric"
+                    maxLength={10}
+                    pattern="0[0-9]{9}"
                     autoFocus
                     placeholder="0241234567"
                     value={phone}
                     onChange={(e) => {
-                      setPhone(e.target.value);
+                      setPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
                       if (modalError) setModalError(null);
                     }}
                     className={`w-full h-11 rounded-lg border bg-[#FAF9F6] dark:bg-[#0D1117] pl-9 pr-3 text-sm font-mono text-[#14181F] dark:text-[#FAF9F6] placeholder:text-[#5A6270]/50 dark:placeholder:text-[#98A2B3]/50 focus:outline-none transition-colors ${

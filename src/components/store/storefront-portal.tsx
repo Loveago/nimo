@@ -315,7 +315,7 @@ export function StorefrontPortal({
       const savedPhone = localStorage.getItem("storefront_customer_phone");
       const savedEmail = localStorage.getItem("storefront_customer_email");
       if (savedPhone) {
-        setPhone((prev) => prev || savedPhone);
+        setPhone((prev) => prev || savedPhone.replace(/\D/g, "").slice(0, 10));
         setAfaPhone((prev) => prev || savedPhone);
         setTrackQuery((prev) => prev || savedPhone);
       }

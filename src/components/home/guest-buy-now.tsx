@@ -253,6 +253,11 @@ export function GuestBuyNow({
     if (!selectedPkg || submitting) return;
 
     setErrorMsg(null);
+    const cleanPhone = phoneNumber.replace(/\D/g, "");
+    if (cleanPhone.length !== 10 || !cleanPhone.startsWith("0")) {
+      setErrorMsg("Please enter a valid 10-digit Ghana phone number (e.g. 0241234567).");
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch("/api/public/guest-checkout", {
@@ -260,7 +265,7 @@ export function GuestBuyNow({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           packageId: selectedPkg.id,
-          phoneNumber: phoneNumber.trim(),
+          phoneNumber: cleanPhone,
           email: email.trim() || undefined,
         }),
       });
@@ -516,10 +521,15 @@ export function GuestBuyNow({
                   <input
                     id="guest-phone"
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="0[0-9]{9}"
                     required
                     autoFocus
                     value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    onChange={(e) =>
+                      setPhoneNumber(e.target.value.replace(/\D/g, "").slice(0, 10))
+                    }
                     placeholder="e.g. 0241234567"
                     className="h-11 w-full rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] pl-10 pr-3.5 text-sm font-mono text-[#14181F] dark:text-[#F4F6F8] placeholder:text-[#7A828F] focus:outline-none focus:ring-2 focus:ring-[#0B6E4F] dark:focus:ring-[#10B981]"
                   />
