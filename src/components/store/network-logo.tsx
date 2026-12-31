@@ -53,7 +53,7 @@ export function NetworkLogo({ network, className = "" }: { network: string; clas
           </text>
         </>
       )}
-      {network === "AIRTELTIGO" && (
+      {(network === "AIRTELTIGO" || network === "AIRTELTIGO_BIGTIME") && (
         <>
           <rect width="100" height="100" fill="#ffffff" />
           <text
@@ -79,36 +79,6 @@ export function NetworkLogo({ network, className = "" }: { network: string; clas
             fill="#0033A0"
           >
             airteltigo
-          </text>
-        </>
-      )}
-      {network === "AIRTELTIGO_BIGTIME" && (
-        <>
-          <rect width="100" height="100" fill="#00A3E0" />
-          <text
-            x="50"
-            y="44"
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontFamily="Arial, Helvetica, sans-serif"
-            fontWeight="900"
-            fontSize="30"
-          >
-            <tspan fill="#ffffff">a</tspan>
-            <tspan fill="#ffffff">t</tspan>
-          </text>
-          <text
-            x="50"
-            y="72"
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontFamily="Arial, Helvetica, sans-serif"
-            fontWeight="900"
-            fontSize="10"
-            fill="#ffffff"
-            letterSpacing="1"
-          >
-            BIG TIME
           </text>
         </>
       )}
