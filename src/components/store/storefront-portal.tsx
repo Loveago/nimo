@@ -784,7 +784,7 @@ export function StorefrontPortal({
       {activeTab === "data" && (
         <main className="mx-auto max-w-xl px-3 sm:px-4 pt-5">
           {/* Network Pills Toolbar */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-start sm:justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-2 pb-2">
             {/* MTN */}
             <button
               type="button"
