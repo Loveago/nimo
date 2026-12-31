@@ -40,6 +40,17 @@ export function rateLimit(
   };
 }
 
+export function isRateLimited(key: string, limit: number): boolean {
+  const now = Date.now();
+  const bucket = buckets.get(key);
+  if (!bucket || bucket.resetAt <= now) return false;
+  return bucket.count >= limit;
+}
+
+export function clearRateLimit(key: string): void {
+  buckets.delete(key);
+}
+
 // Periodically clean expired buckets
 if (typeof setInterval !== "undefined") {
   const timer = setInterval(() => {

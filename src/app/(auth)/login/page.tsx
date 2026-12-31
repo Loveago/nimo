@@ -79,7 +79,7 @@ export default function LoginPage() {
       }
 
       toast("Signed in successfully", "success");
-      router.push("/home");
+      router.push(json.user?.role === "ADMIN" ? "/admin" : "/dashboard/buy-now");
       router.refresh();
     } catch {
       setServerError("An unexpected connection error occurred. Please try again.");
@@ -109,7 +109,7 @@ export default function LoginPage() {
         return;
       }
       toast("Signed in successfully", "success");
-      router.push("/home");
+      router.push(json.user?.role === "ADMIN" ? "/admin" : "/dashboard/buy-now");
       router.refresh();
     } finally {
       setVerifyingOtp(false);

@@ -1,12 +1,7 @@
-import DashboardLayout from "@/app/dashboard/layout";
-import DashboardPage from "@/app/dashboard/page";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomeDashboardPage() {
-  return (
-    <DashboardLayout>
-      <DashboardPage />
-    </DashboardLayout>
-  );
+  redirect("/dashboard/buy-now");
 }

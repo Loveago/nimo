@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { loginSchema, verifyOtpSchema, normalizeSignupPhone } from "@/lib/validation";
 import { createSession, getClientIp } from "@/lib/auth";
 import { recordAudit } from "@/lib/audit";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, isRateLimited, clearRateLimit } from "@/lib/rate-limit";
 import { handleRouteError, apiError } from "@/lib/api-helpers";
 import { getSetting } from "@/lib/orders";
 import { generateLoginOtp, verifyLoginOtp } from "@/lib/otp";
@@ -18,8 +18,7 @@ export async function POST(request: NextRequest) {
     const ip = await getClientIp();
     const maxAttempts = parseInt(await getSetting("max_login_attempts", "5"), 10);
     const lockoutMins = parseInt(await getSetting("login_lockout_minutes", "15"), 10);
-    const rl = rateLimit(`login:${ip}`, maxAttempts, lockoutMins * 60 * 1000);
-    if (!rl.allowed) return apiError(429, `Too many login attempts. Try again in ${lockoutMins} minutes.`);
+    const windowMs = lockoutMins * 60 * 1000;
 
     const body = await request.json();
 
@@ -107,10 +106,27 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    if (!user) return apiError(401, "Invalid credentials");
+    const failKey = `login_fail:${ip}:${lowerIdentifier}`;
+
+    if (!user) {
+      if (isRateLimited(failKey, maxAttempts)) {
+        return apiError(429, `Too many failed login attempts. Try again in ${lockoutMins} minutes.`);
+      }
+      rateLimit(failKey, maxAttempts, windowMs);
+      return apiError(401, "Invalid credentials");
+    }
 
     const valid = await bcrypt.compare(input.password, user.passwordHash);
-    if (!valid) return apiError(401, "Invalid credentials");
+    if (!valid) {
+      if (isRateLimited(failKey, maxAttempts)) {
+        return apiError(429, `Too many failed login attempts. Try again in ${lockoutMins} minutes.`);
+      }
+      rateLimit(failKey, maxAttempts, windowMs);
+      return apiError(401, "Invalid credentials");
+    }
+
+    // Valid credentials — clear any prior failed attempt counter
+    clearRateLimit(failKey);
 
     if (user.status === "FROZEN") {
       return apiError(403, "Your account is frozen. Please contact administrator.");

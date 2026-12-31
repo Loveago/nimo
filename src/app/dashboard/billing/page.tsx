@@ -198,95 +198,30 @@ export default function BillingPage() {
 
   return (
     <div className="space-y-6">
-      {/* ── HIGH-TECH CONSOLE HEADER ────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white/90 p-5 sm:p-6 shadow-sm backdrop-blur-xl dark:border-[#162740] dark:bg-[#0b1322]">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+      {/* ── FAST WALLET RELOAD ──────────────────────────────────────────────── */}
+      <div className="max-w-2xl rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-white dark:bg-[#151B23] p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+        <form onSubmit={handleTopupSubmit} className="space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E6E1D8] dark:border-[#2A3441]">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-600/25 dark:border-emerald-500/30 bg-emerald-600/10 dark:bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
-                Treasury &amp; Clearing Node
+              <CreditCard className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                Fast Wallet Reload
+              </h3>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="hidden sm:inline text-[10px] font-mono text-slate-400">
+                MoMo / Card · Instant Credit
               </span>
-              <span className="text-[10px] font-bold text-slate-400">· Instant Automated Settlement</span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-              Wallet &amp; Financial Ledger
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
-              Load funds via Mobile Money or debit card, review instant clearing settlement records, and track automated order debits.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => load()}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 dark:border-[#162740] dark:bg-[#070d18] dark:text-slate-200 dark:hover:bg-[#111e33] transition cursor-pointer"
-            >
-              <RefreshCw className={cn("h-3.5 w-3.5 text-slate-400", loading && "animate-spin")} />
-              Sync Ledger
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ── BESPOKE CYBER TREASURY CARD & FAST RELOAD DOCK ──────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* LEFT: TREASURY VIRTUAL CARD (5 COLS) */}
-        <div className="lg:col-span-5 relative overflow-hidden rounded-xl border border-[#2A3441] bg-gradient-to-br from-[#151B23] via-[#14181F] to-[#0D1117] p-6 sm:p-7 shadow-sm flex flex-col justify-between text-white group">
-          {/* Card Top: Chip & Contactless */}
-          <div className="flex items-center justify-between pb-6">
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-11 rounded-lg bg-gradient-to-tr from-amber-500/90 to-amber-300/90 border border-amber-400 shadow-sm relative overflow-hidden">
-                <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-amber-700/60" />
-                <div className="absolute inset-y-0 left-1/3 w-[1px] bg-amber-700/60" />
-                <div className="absolute inset-y-0 right-1/3 w-[1px] bg-amber-700/60" />
-              </div>
-              <span className="text-[10px] font-mono tracking-widest text-slate-400">CC-NODE-01</span>
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>ACTIVE CLEARING</span>
+              <button
+                type="button"
+                onClick={() => load()}
+                aria-label="Refresh wallet"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#1D2530] text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+              >
+                <RefreshCw className={cn("h-3.5 w-3.5", loading && "animate-spin")} />
+              </button>
             </div>
           </div>
-
-          {/* Card Middle: Available Funds */}
-          <div className="my-6 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-              AVAILABLE BALANCE (GHS)
-            </span>
-            <p className="text-3xl sm:text-4xl font-bold text-white font-mono tabular-nums tracking-tight">
-              {formatGHS(balance)}
-            </p>
-            <p className="text-[11px] text-emerald-400 font-medium flex items-center gap-1 pt-1">
-              <ShieldCheck className="h-3.5 w-3.5" /> Ready for instant wholesale bundle provisioning
-            </p>
-          </div>
-
-          {/* Card Bottom: Summary Stats Strip */}
-          <div className="pt-4 border-t border-white/10 grid grid-cols-2 gap-3 text-xs">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Inflow</span>
-              <span className="font-mono font-bold text-white text-sm">{formatGHS(summary.topups)}</span>
-            </div>
-            <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Total Outflow</span>
-              <span className="font-mono font-bold text-rose-400 text-sm">{formatGHS(summary.spend)}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT: FAST TOP-UP COMMAND STATION (7 COLS) */}
-        <div className="lg:col-span-7 rounded-3xl border border-slate-200/90 dark:border-[#162740] bg-white dark:bg-[#0b1322] p-6 shadow-xl flex flex-col justify-between">
-          <form onSubmit={handleTopupSubmit} className="space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#162740]">
-              <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                  Fast Wallet Reload
-                </h3>
-              </div>
-              <span className="text-[10px] font-mono text-slate-400">MoMo / Card · Instant Credit</span>
-            </div>
 
             {/* Quick Amount Presets */}
             <div className="space-y-1.5">
@@ -375,7 +310,6 @@ export default function BillingPage() {
               )}
             </button>
           </form>
-        </div>
       </div>
 
       {/* ── SUBNAV SWITCHER (OVERVIEW | SEND & CLAIM | HISTORY) ──────────────── */}

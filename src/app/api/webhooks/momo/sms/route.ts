@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyForwarderSecret, processIncomingForwardedSms } from "@/lib/send-claim";
+import { verifyForwarderSecretAsync, processIncomingForwardedSms } from "@/lib/send-claim";
 import { apiError, handleRouteError } from "@/lib/api-helpers";
 
 export async function POST(request: NextRequest) {
@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     const querySecret = request.nextUrl.searchParams.get("secret") || request.nextUrl.searchParams.get("token");
     const token = authHeader || secretHeader || apiKeyHeader || querySecret;
 
-    if (!verifyForwarderSecret(token)) {
+    if (!(await verifyForwarderSecretAsync(token))) {
       console.warn("[MOMO_WEBHOOK] Unauthorized forwarder request. Token provided:", token ? "YES (masked)" : "NONE");
       return apiError(401, "Unauthorized SMS forwarder request. Please check your SMS forwarder secret token.");
     }

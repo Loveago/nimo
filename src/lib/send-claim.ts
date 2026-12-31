@@ -105,10 +105,21 @@ export async function updateSendClaimSettings(data: {
 export const DEFAULT_FORWARDER_SECRET = "mycedinet_forwarder_secret_2026";
 
 /**
+ * Get the configured SMS forwarder secret (SystemSetting -> env -> default)
+ */
+export async function getForwarderSecret(): Promise<string> {
+  const fromSetting = (await getSetting("send_claim_webhook_secret", "")).trim();
+  if (fromSetting) return fromSetting;
+  const fromEnv = (process.env.SMS_FORWARDER_SECRET || "").trim();
+  if (fromEnv) return fromEnv;
+  return DEFAULT_FORWARDER_SECRET;
+}
+
+/**
  * Timing-safe secret verification for SMS forwarder webhook
  */
-export function verifyForwarderSecret(providedToken?: string | null): boolean {
-  const configuredSecret = process.env.SMS_FORWARDER_SECRET || DEFAULT_FORWARDER_SECRET;
+export function verifyForwarderSecret(providedToken?: string | null, expectedSecret?: string): boolean {
+  const configuredSecret = expectedSecret || process.env.SMS_FORWARDER_SECRET || DEFAULT_FORWARDER_SECRET;
   if (!providedToken) return false;
 
   const cleanProvided = providedToken.replace(/^Bearer\s+/i, "").trim();
@@ -120,6 +131,11 @@ export function verifyForwarderSecret(providedToken?: string | null): boolean {
 
   if (bufA.length !== bufB.length) return false;
   return timingSafeEqual(bufA, bufB);
+}
+
+export async function verifyForwarderSecretAsync(providedToken?: string | null): Promise<boolean> {
+  const configuredSecret = await getForwarderSecret();
+  return verifyForwarderSecret(providedToken, configuredSecret);
 }
 
 /**

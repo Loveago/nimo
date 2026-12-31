@@ -183,12 +183,19 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
               <span>{formatGHS(user.balance || 0)}</span>
             </Link>
             <Link
-              href="/dashboard/billing"
+              href="/dashboard/billing/top-up"
               className="flex items-center gap-1 px-3 py-1.5 bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] text-white dark:text-[#0D1117] text-[11px] font-semibold transition-colors whitespace-nowrap"
-              title="Add Money"
+              title="Top Up Wallet"
             >
               <Plus className="h-3 w-3 shrink-0" />
-              <span>Add Money</span>
+              <span>Top Up</span>
+            </Link>
+            <Link
+              href="/dashboard/billing/send-claim"
+              className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white text-[11px] font-semibold transition-colors whitespace-nowrap border-l border-white/15"
+              title="Send & Claim"
+            >
+              <span>Send &amp; Claim</span>
             </Link>
           </div>
 
@@ -484,28 +491,36 @@ export function BundlePortalShell({ user, announcement, offlineNotice, popupAnno
                 </button>
               </div>
 
-              {/* Row 2: My Money Card + Add Money Pill */}
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] px-3.5 py-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B6E4F]/10 dark:bg-[#10B981]/15 text-[#0B6E4F] dark:text-[#10B981]">
-                    <Wallet className="h-5 w-5" />
+              {/* Row 2: My Money Card + Top Up & Send & Claim Pills */}
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF] dark:bg-[#151B23] px-3 py-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B6E4F]/10 dark:bg-[#10B981]/15 text-[#0B6E4F] dark:text-[#10B981]">
+                    <Wallet className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5A6270] dark:text-[#98A2B3]">
                       My Balance
                     </div>
-                    <div className="text-base font-bold font-mono tabular-nums text-[#14181F] dark:text-[#F4F6F8] truncate">
+                    <div className="text-sm sm:text-base font-bold font-mono tabular-nums text-[#14181F] dark:text-[#F4F6F8] truncate">
                       {formatGHS(user.balance || 0)}
                     </div>
                   </div>
                 </div>
-                <Link
-                  href="/dashboard/billing"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] px-3.5 py-2 text-xs font-semibold text-white dark:text-[#0D1117] shrink-0 transition-colors"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Add Money</span>
-                </Link>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Link
+                    href="/dashboard/billing/top-up"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#0B6E4F] hover:bg-[#08563D] dark:bg-[#10B981] dark:hover:bg-[#34D399] px-2.5 py-2 text-[11px] font-semibold text-white dark:text-[#0D1117] shrink-0 whitespace-nowrap transition-colors"
+                  >
+                    <Plus className="h-3 w-3" />
+                    <span>Top Up</span>
+                  </Link>
+                  <Link
+                    href="/dashboard/billing/send-claim"
+                    className="inline-flex items-center gap-1 rounded-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 px-2.5 py-2 text-[11px] font-semibold text-white shrink-0 whitespace-nowrap transition-colors"
+                  >
+                    <span>Send &amp; Claim</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
