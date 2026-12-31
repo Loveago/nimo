@@ -575,13 +575,11 @@ export function NetworkBuyForm({
                     Unavailable
                   </span>
                 ) : isPopular ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#D97706]/10 border border-[#D97706]/30 px-2 py-0.5 text-[10px] font-bold text-[#D97706] dark:text-[#F59E0B]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#D97706]/10 border border-[#D97706]/30 px-2 py-0.5 text-[10px] font-bold text-[#D97706] dark:text-[#F59E0B] shrink-0">
                     <Sparkles className="h-2.5 w-2.5" /> Popular
                   </span>
                 ) : (
-                  <span className="text-[10px] font-mono text-[#5A6270] dark:text-[#98A2B3]">
-                    {pkgBrand?.label || pkgNetwork}
-                  </span>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#0B6E4F] dark:bg-[#10B981]" />
                 )}
               </div>
 

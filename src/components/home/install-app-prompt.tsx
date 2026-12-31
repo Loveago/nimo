@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Download, MoreVertical, PlusSquare, Share, Smartphone, X } from "lucide-react";
+import { Download, MoreVertical, PlusSquare, Share, X } from "lucide-react";
+import { BrandLogo, BrandMark } from "@/components/brand-logo";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -183,9 +184,7 @@ export function InstallAppPopup() {
           className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-40 sm:w-[360px] rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FFFFFF]/95 dark:bg-[#151B23]/95 backdrop-blur-md p-4 shadow-xl"
         >
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B6E4F] dark:bg-[#10B981] text-white dark:text-[#042419]">
-              <Smartphone className="h-5 w-5" />
-            </div>
+            <BrandMark size="md" className="mt-0.5" />
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2">
                 <p className="font-display text-sm font-bold text-[#14181F] dark:text-[#F4F6F8]">
@@ -240,12 +239,10 @@ export function InstallAppPopup() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F5F0] dark:bg-[#10B981]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#0B6E4F] dark:text-[#34D399]">
-                  Browser App
-                </span>
+                <BrandLogo size="sm" />
                 <h3
                   id="install-guide-title"
-                  className="mt-2 font-display text-xl font-bold text-[#14181F] dark:text-[#F4F6F8]"
+                  className="mt-3 font-display text-xl font-bold text-[#14181F] dark:text-[#F4F6F8]"
                 >
                   Add NimohDollar to Home Screen
                 </h3>

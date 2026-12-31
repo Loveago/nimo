@@ -184,8 +184,17 @@ export function GuestBuyNow({
       TELECEL: [],
       AIRTELTIGO: [],
     };
+    const seenGb: Record<NetworkTab, Set<number>> = {
+      MTN: new Set(),
+      TELECEL: new Set(),
+      AIRTELTIGO: new Set(),
+    };
     for (const pkg of packages) {
-      grouped[normalizeTab(pkg.network)].push(pkg);
+      if (pkg.network.toUpperCase() === "AIRTELTIGO_BIGTIME") continue;
+      const tab = normalizeTab(pkg.network);
+      if (seenGb[tab].has(pkg.gbAmount)) continue;
+      seenGb[tab].add(pkg.gbAmount);
+      grouped[tab].push(pkg);
     }
     return grouped;
   }, [packages]);
@@ -265,27 +274,13 @@ export function GuestBuyNow({
             <p className="mt-1 text-sm text-[#5A6270] dark:text-[#98A2B3]">
               Pick a network, choose a plan, and pay with MoMo. No account needed.
             </p>
-            {whatsappChannelUrl && (
-              <div className="mt-3">
-                <a
-                  href={whatsappChannelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#0B6E4F]/25 dark:border-[#10B981]/30 bg-[#0B6E4F]/8 dark:bg-[#10B981]/10 hover:bg-[#0B6E4F]/15 dark:hover:bg-[#10B981]/20 px-3.5 py-2 text-xs font-semibold text-[#0B6E4F] dark:text-[#34D399] transition-colors"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-                  <span>Join our WhatsApp Channel</span>
-                  <ArrowRight className="h-3 w-3 shrink-0" />
-                </a>
-              </div>
-            )}
           </div>
 
-          {/* Network Tabs — MTN pre-selected */}
+          {/* Network Tabs — MTN pre-selected with Network Icons */}
           <div
             role="tablist"
             aria-label="Choose mobile network"
-            className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] p-1.5"
+            className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-2xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#FAF9F6] dark:bg-[#0D1117] p-1.5 w-full sm:w-auto"
           >
             {NETWORK_TABS.map((tab) => {
               const active = selectedNetwork === tab.key;
@@ -297,20 +292,19 @@ export function GuestBuyNow({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedNetwork(tab.key)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-sm font-semibold border transition-all cursor-pointer ${
                     active
                       ? tab.activeTabClass
                       : "border-transparent text-[#5A6270] dark:text-[#98A2B3] hover:text-[#14181F] dark:hover:text-[#F4F6F8] hover:bg-[#F2EFE9] dark:hover:bg-[#1D2530]"
                   }`}
                 >
-                  <span
-                    className={`h-2 w-2 rounded-full ${
-                      active ? "bg-white dark:bg-current" : tab.dotClass
-                    }`}
+                  <NetworkLogo
+                    network={tab.key}
+                    className="h-5 w-5 sm:h-6 sm:w-6 rounded-md shadow-2xs ring-1 ring-black/10 shrink-0"
                   />
-                  <span>{tab.label}</span>
+                  <span className="truncate">{tab.label}</span>
                   <span
-                    className={`text-[11px] font-mono ${
+                    className={`hidden sm:inline text-[11px] font-mono ${
                       active ? "opacity-85" : "text-[#7A828F] dark:text-[#6B7585]"
                     }`}
                   >
@@ -360,17 +354,10 @@ export function GuestBuyNow({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <NetworkLogo
-                          network={pkg.network}
-                          className="h-8 w-8 rounded-lg shadow-xs ring-1 ring-black/10 shrink-0"
-                        />
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold ${activeTabMeta.badgeClass}`}
-                        >
-                          {activeTabMeta.shortLabel}
-                        </span>
-                      </div>
+                      <NetworkLogo
+                        network={pkg.network}
+                        className="h-8 w-8 rounded-lg shadow-xs ring-1 ring-black/10 shrink-0"
+                      />
                       <span className="text-[11px] font-medium text-[#5A6270] dark:text-[#98A2B3] shrink-0">
                         No Expiry
                       </span>
@@ -689,6 +676,20 @@ export function GuestBuyNow({
             )}
           </div>
         </div>
+      )}
+
+      {/* Floating WhatsApp Channel Bubble */}
+      {whatsappChannelUrl && (
+        <a
+          href={whatsappChannelUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Join our WhatsApp Channel"
+          className="fixed bottom-20 left-4 sm:bottom-5 sm:left-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-2.5 text-xs font-bold shadow-lg ring-2 ring-white/90 dark:ring-[#0D1117] transition-all hover:scale-105 active:scale-95"
+        >
+          <MessageCircle className="h-4 w-4 shrink-0 fill-white/20" />
+          <span>WhatsApp Channel</span>
+        </a>
       )}
     </section>
   );
