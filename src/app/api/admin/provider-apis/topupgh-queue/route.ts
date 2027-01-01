@@ -6,6 +6,7 @@ import {
   getProviderRoutingConfig,
   getProviderForNetwork,
   isTopUpGhActive,
+  isTskUnverifiedQueued,
   flushDueTopUpGhOrders,
 } from "@/lib/provider-apis/router";
 import { handleRouteError } from "@/lib/api-helpers";
@@ -51,6 +52,7 @@ export async function GET() {
 
     for (const c of candidates) {
       if (isProviderFailedHeld(c.failureReason)) continue;
+      if (isTskUnverifiedQueued(c.failureReason)) continue;
       if (await isOrderAdminLocked(c.id)) continue;
       const p = await getProviderForNetwork(
         c.network,
