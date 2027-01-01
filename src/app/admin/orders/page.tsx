@@ -625,7 +625,7 @@ export default function AdminOrdersPage() {
               placeholder={
                 viewMode === "storefront"
                   ? "Search phone, reference, store…"
-                  : "Search phone number, code, user…"
+                  : "Search phone, code, user, or API error…"
               }
               value={q}
               onChange={(e) => {
