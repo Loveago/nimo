@@ -1153,6 +1153,7 @@ export async function splitMultiDispatchBatches(): Promise<void> {
   }
 }
 
+const TOPUPGH_MIN_BATCH_SIZE = 5;
 const TOPUPGH_MAX_BATCH_SIZE = 50;
 
 function getTopUpGhOldestOrderTime(orders: Array<{ createdAt?: Date | string }>): number {
@@ -1169,7 +1170,7 @@ function isTopUpGhBatchDue(
   orders: Array<{ createdAt?: Date | string }>,
   delayMinutes: number
 ): boolean {
-  if (orders.length === 0) return false;
+  if (orders.length < TOPUPGH_MIN_BATCH_SIZE) return false;
   // Auto-dispatch immediately once the queue reaches the max batch size (50 orders)
   if (orders.length >= TOPUPGH_MAX_BATCH_SIZE) return true;
   if (delayMinutes <= 0) return true;
@@ -1181,6 +1182,9 @@ function formatTopUpGhTimerMessage(
   orders: Array<{ createdAt?: Date | string }>,
   delayMinutes: number
 ): string {
+  if (orders.length < TOPUPGH_MIN_BATCH_SIZE) {
+    return `Queued for TopUpGH batch dispatch (${orders.length}/${TOPUPGH_MIN_BATCH_SIZE} min orders — waiting for at least ${TOPUPGH_MIN_BATCH_SIZE} orders; max ${TOPUPGH_MAX_BATCH_SIZE}/batch).`;
+  }
   const oldestMs = getTopUpGhOldestOrderTime(orders);
   const remainingMs = Math.max(0, delayMinutes * 60_000 - (Date.now() - oldestMs));
   const remainingMins = Math.max(1, Math.ceil(remainingMs / 60_000));
@@ -1330,7 +1334,7 @@ async function dispatchTopUpGhOrdersGroup(
       orderBy: { createdAt: "asc" },
     });
 
-    // Wait-timer mode: no minimum order count gate. Once the timer elapses, send whatever is queued.
+    // Enforce 5-min timer and min 5 orders per batch (never send singles unless admin forces it).
     if (!options.allowUnderMin && !isTopUpGhBatchDue(chunk, config.topupgh.dispatchDelayMinutes)) {
       const queueMsg = formatTopUpGhTimerMessage(chunk, config.topupgh.dispatchDelayMinutes);
       await prisma.order.updateMany({

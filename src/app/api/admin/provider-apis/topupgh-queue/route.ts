@@ -70,8 +70,9 @@ export async function GET() {
     const oldest = queued[0]?.createdAt ?? null;
     const nextDispatchMs = oldest ? oldest.getTime() + dispatchDelayMinutes * 60_000 : null;
     const dueNow =
-      queued.length > 0 &&
-      (dispatchDelayMinutes <= 0 || (nextDispatchMs !== null && Date.now() >= nextDispatchMs));
+      queued.length >= 50 ||
+      (queued.length >= 5 &&
+        (dispatchDelayMinutes <= 0 || (nextDispatchMs !== null && Date.now() >= nextDispatchMs)));
 
     return NextResponse.json({
       active: true,

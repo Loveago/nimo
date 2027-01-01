@@ -61,6 +61,7 @@ export function startProviderSyncPoller() {
       const {
         getProviderRoutingConfig,
         syncProcessingTopUpGhOrders,
+        flushDueTopUpGhOrders,
         flushTskUnverifiedFallbackQueue,
         syncProcessingGhconnectOrders,
         syncProcessingBigwindataOrders,
@@ -123,6 +124,9 @@ export function startProviderSyncPoller() {
 
       // Dedicated poller for TopUpGH orders
       if (config.topupgh.enabled && config.topupgh.apiKey && config.topupgh.apiSecret) {
+        await flushDueTopUpGhOrders().catch((err: any) =>
+          console.error("[ProviderSyncPoller] TopUpGH queue flush error:", err?.message || err)
+        );
         await syncProcessingTopUpGhOrders().catch((err: any) =>
           console.error("[ProviderSyncPoller] TopUpGH sync error:", err?.message || err)
         );

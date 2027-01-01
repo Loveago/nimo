@@ -100,7 +100,7 @@ export function TopUpGhQueueBar({ refreshToken }: { refreshToken?: Date | null }
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs sm:text-sm font-bold text-[#14181F] dark:text-[#F4F6F8]">
-                GHConnect Wait Queue
+                TopUpGH Wait Queue
               </span>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold font-mono ${
@@ -116,10 +116,12 @@ export function TopUpGhQueueBar({ refreshToken }: { refreshToken?: Date | null }
             </div>
             <p className="text-[11px] text-[#5A6270] dark:text-[#98A2B3]">
               {queue.count === 0
-                ? `No orders waiting right now (timer: ${delayMins} min).`
-                : ready
-                  ? "Timer finished — waiting orders are ready to send together."
-                  : `Sends all ${queue.count} waiting order(s) together in ${countdown} (${delayMins} min timer).`}
+                ? `No orders waiting right now (min 5, max 50/batch, ${delayMins} min timer).`
+                : queue.count < 5
+                  ? `Waiting for minimum 5 orders (${queue.count}/5) before sending batch (max 50/batch).`
+                  : ready
+                    ? "Timer finished — waiting orders are ready to send in batches of up to 50."
+                    : `Sends up to 50 waiting orders together in ${countdown} (${delayMins} min timer, min 5 orders).`}
             </p>
           </div>
         </div>
@@ -153,7 +155,7 @@ export function TopUpGhQueueBar({ refreshToken }: { refreshToken?: Date | null }
             type="button"
             onClick={() => void loadQueue()}
             disabled={loading}
-            aria-label="Refresh GHConnect queue"
+            aria-label="Refresh TopUpGH queue"
             className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#E6E1D8] dark:border-[#2A3441] bg-[#F2EFE9] dark:bg-[#1D2530] text-[#5A6270] dark:text-[#98A2B3] hover:text-[#0B6E4F] dark:hover:text-[#10B981] cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
