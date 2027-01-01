@@ -705,7 +705,7 @@ export async function changeOrderStatus(
   next: string,
   reason: string | null,
   actor: Actor,
-  opts: { force?: boolean; skipBatchRecompute?: boolean } = {}
+  opts: { force?: boolean; skipBatchRecompute?: boolean; bypassAdminLock?: boolean } = {}
 ): Promise<{ changed: boolean; override?: boolean }> {
   const order = await prisma.order.findUnique({ where: { id: orderId } });
   if (!order) throw new Error("Order not found");
@@ -714,8 +714,9 @@ export async function changeOrderStatus(
   if (order.status === target) return { changed: false };
 
   // Admin authority guard: automated system/API/poller actions must never
-  // overwrite an order whose status was manually set by an admin.
-  if (actor.id === "system") {
+  // overwrite an order whose status was manually set by an admin, unless
+  // explicitly syncing an active upstream provider reference (bypassAdminLock).
+  if (actor.id === "system" && !opts.bypassAdminLock) {
     const locked = await isOrderAdminLocked(orderId);
     if (locked) {
       return { changed: false };

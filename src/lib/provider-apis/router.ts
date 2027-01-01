@@ -1074,13 +1074,16 @@ export async function syncTskconnectOrder(
 
     if (mapped !== order.status && ["SUCCESS", "PROCESSING", "CANCELLED", "REFUNDED"].includes(mapped)) {
       const reason = `Status updated to ${mapped} from Tskconnect`;
+      const isLiveInFlight =
+        provRef.startsWith("TSKCONNECT:") &&
+        ["PENDING", "PROCESSING"].includes(order.status);
 
       await changeOrderStatus(
         order.id,
         mapped,
         reason,
         { id: "system", label: actorLabel },
-        { force: true }
+        { force: true, bypassAdminLock: isLiveInFlight }
       );
       return { changed: true, previousStatus: order.status, newStatus: mapped };
     }
